@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Contratacion.pro — ATS multiempresa con ocho agentes de IA que leen CVs, puntúan candidatos con evidencia y vigilan plazos, sin quitar la decisión final a la persona. Caso de estudio de Roger Grau, Product Engineer." />
+  <meta name="description" content="Contratacion.pro — diseño y desarrollo de un ATS multiempresa donde ocho agentes de IA proponen y la persona decide: decisiones de producto, patrones de interacción y construcción de extremo a extremo. Caso de estudio de Roger Grau, Product Engineer." />
   <meta name="author" content="Roger Grau" />
   <meta name="robots" content="index, follow" />
   <meta name="theme-color" content="#0C0C0C" />
@@ -19,7 +19,7 @@
   <meta property="og:type"        content="article" />
   <meta property="og:url"         content="https://alessvon.github.io/roger-grau-portafolio/pages/proyecto-contratacion-pro.html" />
   <meta property="og:title"       content="Contratacion.pro — un ATS donde la IA propone y la persona decide" />
-  <meta property="og:description" content="Rediseñé el proceso de selección de una agencia de reclutamiento alrededor de ocho agentes de IA, sin quitarle la decisión final a la persona." />
+  <meta property="og:description" content="Diseñé y construí un ATS donde la IA propone y la persona decide: dónde poner esa frontera fue la decisión de producto central." />
   <meta property="og:image"       content="https://alessvon.github.io/roger-grau-portafolio/img/projects/contratacion-pro.svg" />
   <meta property="og:locale"      content="es_MX" />
 
@@ -116,12 +116,12 @@
         <a href="../index.html#proyectos" class="btn btn-outline-light btn-sm px-3 mb-4">
           <i class="bi bi-arrow-left me-2" aria-hidden="true"></i>Proyectos
         </a>
-        <span class="badge-section mb-3 d-inline-block">Caso de estudio · Plataforma full-stack con IA</span>
+        <span class="badge-section mb-3 d-inline-block">Caso de estudio · Diseño y desarrollo de producto</span>
         <h1 class="display-4 fw-bold mb-3">Contratacion.pro</h1>
         <p class="lead text-muted-light cs-lead mb-0">
-          Un ATS donde la IA propone y la persona decide. Rediseñé el proceso de selección de una agencia de
-          reclutamiento alrededor de ocho agentes de IA que leen CVs, puntúan candidatos con evidencia y vigilan
-          plazos, sin quitarle nunca la decisión final a la persona.
+          Diseñé y construí un ATS donde la IA propone y la persona decide. El reto de producto no fue la IA: fue
+          decidir dónde va la frontera entre lo que se automatiza y lo que se deja al criterio de una persona, y
+          hacer que esa frontera se vea y se sienta en cada pantalla.
         </p>
       </div>
     </section>
@@ -136,11 +136,11 @@
           </div>
           <div>
             <dt>Periodo</dt>
-            <dd>Sep – Oct 2026 · 6 semanas</dd>
+            <dd>9 sep – 23 nov 2026 · 11 semanas</dd>
           </div>
           <div>
             <dt>Estado</dt>
-            <dd>En producción · etapa de piloto</dd>
+            <dd>En desarrollo activo · etapa de piloto</dd>
           </div>
           <div>
             <dt>Código</dt>
@@ -154,8 +154,10 @@
           <li><span class="glass-chip">Supabase · Postgres + RLS</span></li>
           <li><span class="glass-chip">Claude · AI SDK</span></li>
           <li><span class="glass-chip">Vercel Workflow</span></li>
+          <li><span class="glass-chip">Resend</span></li>
           <li><span class="glass-chip">Sentry</span></li>
           <li><span class="glass-chip">PostHog</span></li>
+          <li><span class="glass-chip">Vitest · PGlite</span></li>
         </ul>
       </div>
     </section>
@@ -166,19 +168,19 @@
         <div class="cs-stats">
           <div class="cs-stat">
             <div class="cs-stat__num">8</div>
-            <div class="cs-stat__label">agentes de IA con rol y permiso propio</div>
+            <div class="cs-stat__label">agentes de IA con nombre, rol y permiso propio</div>
           </div>
           <div class="cs-stat">
-            <div class="cs-stat__num">45&nbsp;mil</div>
-            <div class="cs-stat__label">líneas de TypeScript</div>
+            <div class="cs-stat__num">4</div>
+            <div class="cs-stat__label">dimensiones de match, cada una con su evidencia y su fuente citadas</div>
           </div>
           <div class="cs-stat">
-            <div class="cs-stat__num">25</div>
-            <div class="cs-stat__label">tablas de Postgres con aislamiento por organización (RLS)</div>
+            <div class="cs-stat__num">0</div>
+            <div class="cs-stat__label">cambios de datos o correos enviados por la IA sin confirmación de una persona</div>
           </div>
           <div class="cs-stat">
-            <div class="cs-stat__num">6</div>
-            <div class="cs-stat__label">semanas de idea a producto operativo (~102 commits, ~57 PR)</div>
+            <div class="cs-stat__num">11</div>
+            <div class="cs-stat__label">semanas de la idea a un producto operativo</div>
           </div>
         </div>
       </div>
@@ -189,20 +191,21 @@
       <div class="container">
         <h2 id="t-resumen" class="display-6 fw-bold mb-4 section-heading" data-num="01">Resumen</h2>
         <p class="fs-5 text-muted cs-lead">
-          <strong class="text-white">Reduje el trabajo repetitivo de reclutar</strong> —leer CVs, comparar, redactar,
-          vigilar plazos— sin perder auditabilidad ni control humano.
+          <strong class="text-white">Diseñé un flujo donde el trabajo repetitivo de reclutar lo hace la IA</strong> —leer
+          CVs y correos, comparar, redactar— y el juicio sigue siendo de la persona, con auditabilidad en cada paso.
         </p>
         <p class="text-muted cs-lead">
           Contratacion.pro es un ATS multiempresa para agencias de reclutamiento y equipos internos de talento. Reúne
-          vacantes, candidatos, clientes, pipeline, reportes y chat de equipo en un solo lugar, y añade un equipo de
-          agentes de IA que operan en cada etapa del proceso. Tres decisiones definen el producto:
+          vacantes, candidatos, clientes, pipeline, reportes, pruebas psicométricas y una <strong class="text-white">Bandeja
+          de correo</strong> en un solo lugar, ofrece un portal de solo lectura para los clientes de la agencia y añade
+          un equipo de agentes de IA que operan en cada etapa del proceso. Tres principios de diseño definen el producto:
         </p>
         <div class="row g-3 mt-2">
           <div class="col-md-4">
             <div class="cs-card">
               <span class="cs-card__kicker">01</span>
               <h3>La IA recomienda, la persona decide</h3>
-              <p>Ningún agente cambia datos sin confirmación explícita.</p>
+              <p>Ningún agente cambia datos ni envía un correo sin confirmación explícita.</p>
             </div>
           </div>
           <div class="col-md-4">
@@ -223,9 +226,9 @@
         <div class="cs-callout mt-4">
           <h3 class="mb-3">Qué demuestra este proyecto</h3>
           <ul class="mb-0 text-muted">
-            <li>Descubrimiento y estrategia de producto sobre un dominio real.</li>
-            <li>Diseño de sistemas con IA en producción, no una demo.</li>
-            <li>Ejecución de extremo a extremo: producto, UX, datos, seguridad y costos.</li>
+            <li>Criterio de producto: qué automatizar, qué recortar y por qué.</li>
+            <li>Diseño de interacción para sistemas con IA: confirmar, explicar y poder deshacer.</li>
+            <li>Ejecución de extremo a extremo, del sistema de diseño a la base de datos, en producción y no como demo.</li>
           </ul>
         </div>
       </div>
@@ -242,9 +245,10 @@
         <p class="text-muted cs-lead mb-4">
           Una agencia pequeña o mediana trabaja hoy con vacantes en una hoja de cálculo, CVs en el correo,
           conversaciones en WhatsApp y el seguimiento al cliente en la cabeza de alguien. Eso produce cuatro fallas
-          medibles: contexto fragmentado (una vacante vive en cinco herramientas), criterio inconsistente (cada persona
-          lee los CVs con reglas distintas), plazos invisibles (nadie ve a tiempo qué vacantes están por incumplir) y
-          cuellos de botella sin evidencia (la dirección no sabe dónde se atoran los procesos).
+          medibles: contexto fragmentado (una vacante vive en cinco herramientas y las solicitudes del cliente llegan por
+          correo, fuera de cualquier sistema), criterio inconsistente (cada persona lee los CVs con reglas distintas),
+          plazos invisibles (nadie ve a tiempo qué vacantes están por incumplir el acuerdo con el cliente) y cuellos de
+          botella sin evidencia (la dirección no sabe en qué etapa se atoran los procesos).
         </p>
         <h3 class="h5 fw-semibold mb-3">¿Para quién es?</h3>
         <div class="cs-table-wrap">
@@ -253,9 +257,10 @@
               <tr><th>Persona</th><th>Trabajo a resolver</th><th>Qué le duele hoy</th></tr>
             </thead>
             <tbody>
-              <tr><td><strong>Recruiter</strong></td><td>Cubrir vacantes rápido y con calidad</td><td>Filtrar CVs a mano; capturar datos repetidos</td></tr>
+              <tr><td><strong>Recruiter</strong></td><td>Cubrir vacantes rápido y con calidad</td><td>Filtrar CVs y correos a mano; capturar datos repetidos</td></tr>
               <tr><td><strong>Lead recruiter / Owner</strong></td><td>Repartir carga y cumplir al cliente</td><td>No ve riesgo de plazo ni carga por persona</td></tr>
               <tr><td><strong>Director / dueño de agencia</strong></td><td>Entender el negocio y escalar</td><td>Sin métricas de embudo; costos de IA opacos</td></tr>
+              <tr><td><strong>Cliente de la agencia</strong></td><td>Saber en qué va su vacante sin pedir reportes</td><td>Depende de correos y llamadas para enterarse</td></tr>
               <tr><td><strong>Candidato</strong></td><td>Postularse sin fricción</td><td>Formularios largos, cuentas obligatorias</td></tr>
             </tbody>
           </table>
@@ -275,16 +280,17 @@
         <h3 class="h5 fw-semibold mb-3">Qué NO construí (y por qué)</h3>
         <div class="row g-3 mb-5">
           <div class="col-md-6"><div class="cs-card"><h3>Rechazo automático de candidatos</h3><p>El riesgo legal y reputacional supera el ahorro de tiempo.</p></div></div>
-          <div class="col-md-6"><div class="cs-card"><h3>Integraciones con LinkedIn y bolsas</h3><p>Dependen de terceros y no son la ventaja competitiva.</p></div></div>
-          <div class="col-md-6"><div class="cs-card"><h3>Correo, calendario y WhatsApp</h3><p>Quedaron en la hoja de ruta hasta validar el flujo central.</p></div></div>
+          <div class="col-md-6"><div class="cs-card"><h3>Integraciones con LinkedIn y bolsas</h3><p>Dependen de terceros y no son la ventaja competitiva. Sí hay un portal de empleos propio por organización.</p></div></div>
+          <div class="col-md-6"><div class="cs-card"><h3>WhatsApp y calendario</h3><p>Quedan en la hoja de ruta. El correo, que antes estaba fuera, entró cuando el flujo central estuvo validado.</p></div></div>
           <div class="col-md-6"><div class="cs-card"><h3>Un agente "autónomo" con herramientas</h3><p>Un flujo de pasos con LLM es más barato, predecible y auditable.</p></div></div>
+          <div class="col-md-12"><div class="cs-card"><h3>Resultados de pruebas dentro del match</h3><p>Son informativos: no deciden por nadie ni los ve el candidato.</p></div></div>
         </div>
 
         <h3 class="h5 fw-semibold mb-3">Principios de producto</h3>
         <div class="row g-3">
-          <div class="col-md-4"><div class="cs-card"><i class="bi bi-person-check text-accent fs-4"></i><h3 class="mt-2">Humano en el circuito</h3><p>Las acciones que modifican datos se proponen y esperan confirmación.</p></div></div>
+          <div class="col-md-4"><div class="cs-card"><i class="bi bi-person-check text-accent fs-4"></i><h3 class="mt-2">Humano en el circuito</h3><p>Las acciones que modifican datos o envían correo se proponen y esperan confirmación.</p></div></div>
           <div class="col-md-4"><div class="cs-card"><i class="bi bi-search text-accent fs-4"></i><h3 class="mt-2">Explicable por diseño</h3><p>Todo puntaje cita su fuente: perfil, CV o descripción de la vacante.</p></div></div>
-          <div class="col-md-4"><div class="cs-card"><i class="bi bi-sliders text-accent fs-4"></i><h3 class="mt-2">Gobernable</h3><p>El administrador enciende o apaga cada agente, fija límites y define qué rol lo usa.</p></div></div>
+          <div class="col-md-4"><div class="cs-card"><i class="bi bi-sliders text-accent fs-4"></i><h3 class="mt-2">Gobernable</h3><p>El administrador enciende o apaga cada agente, fija límites diarios y define qué rol lo usa.</p></div></div>
         </div>
       </div>
     </section>
@@ -295,25 +301,32 @@
         <h2 id="t-solucion" class="display-6 fw-bold mb-4 section-heading" data-num="04">La solución</h2>
         <p class="fs-5 text-muted cs-lead mb-4">
           Un flujo único —<strong class="text-white">Vacante → Candidatos → Selección → Envío al cliente →
-          Contratación</strong>— con un agente de IA apoyando cada paso.
+          Contratación</strong>— con un agente de IA apoyando cada paso y una Bandeja donde entra el trabajo.
         </p>
 
-        <h3 class="h5 fw-semibold mb-3">Los ocho agentes</h3>
-        <div class="cs-table-wrap mb-5">
+        <h3 class="h5 fw-semibold mb-3">El equipo de agentes</h3>
+        <div class="cs-table-wrap mb-3">
           <table class="cs-table">
             <thead><tr><th>Agente</th><th>Rol</th><th>Qué hace</th></tr></thead>
             <tbody>
-              <tr><td><strong>Octo</strong></td><td>Asistente de la operación</td><td>Chat que consulta vacantes, candidatos y reportes, y orquesta al resto</td></tr>
+              <tr><td><strong>Octo</strong></td><td>Asistente de la operación</td><td>Chat que consulta vacantes, candidatos, clientes, notas y Bandeja, orquesta al resto y ejecuta acciones con tu confirmación</td></tr>
               <tr><td><strong>Lupa</strong></td><td>Lectura de CVs</td><td>Convierte un CV (PDF o Word) en un perfil estructurado; deja en blanco lo que el CV no dice</td></tr>
-              <tr><td><strong>Radar</strong></td><td>Match</td><td>Puntúa de 0 a 100 frente a cada vacante, con evidencia y brechas</td></tr>
-              <tr><td><strong>Ábaco</strong></td><td>Análisis</td><td>Compara periodos y explica qué cambió y por qué</td></tr>
-              <tr><td><strong>Pluma</strong></td><td>Redacción</td><td>Escribe la vacante desde un brief y los resúmenes para el cliente</td></tr>
+              <tr><td><strong>Radar</strong></td><td>Match y screening</td><td>Puntúa de 0 a 100 frente a cada vacante, con evidencia y brechas, y propone la acción siguiente</td></tr>
+              <tr><td><strong>Ábaco</strong></td><td>Análisis</td><td>Compara periodos y explica qué cambió y por qué; crea reportes personalizados conversando</td></tr>
+              <tr><td><strong>Pluma</strong></td><td>Redacción</td><td>Escribe la vacante desde un brief o un correo, la guía de entrevista, los resúmenes para el cliente y los borradores de seguimiento</td></tr>
               <tr><td><strong>Faro</strong></td><td>Redescubrimiento</td><td>Encuentra en el banco de talento a quienes hoy sí calzan</td></tr>
-              <tr><td><strong>Alerta</strong></td><td>Plazos</td><td>Avisa antes de que venza el plazo de cada cliente</td></tr>
-              <tr><td><strong>Escudo</strong></td><td>Seguridad</td><td>Aislamiento por organización e historial de cada acción</td></tr>
+              <tr><td><strong>Sonda</strong></td><td>Perfilamiento</td><td>Arma el formulario que pregunta lo que el CV no dice</td></tr>
+              <tr><td><strong>Prisma</strong></td><td>Lectura de pruebas</td><td>Describe en lenguaje claro lo que midió una prueba; no diagnostica ni recomienda. Apagado por defecto</td></tr>
             </tbody>
           </table>
         </div>
+        <p class="text-muted cs-lead mb-5">
+          Además hay piezas de IA sin mascota: un <strong class="text-white">clasificador de correo</strong> (etiqueta
+          cada correo entrante y nunca bloquea que se guarde), un <strong class="text-white">Octo consultivo en el
+          portal del cliente</strong> (sin herramientas, así que no puede cambiar nada) y
+          <strong class="text-white">Eco</strong>, que pregunta de vez en cuando si un agente cumplió lo esperado. Los
+          plazos y la seguridad (alertas, roles, permisos, historial) son funciones del producto, no agentes con modelo.
+        </p>
 
         <h3 class="h5 fw-semibold mb-3">Un ejemplo: cómo se calcula el match</h3>
         <p class="text-muted cs-lead mb-4">
@@ -336,24 +349,83 @@
           <li><strong class="text-white">Requisito eliminatorio:</strong> si falta, el puntaje de skills se limita a 40, aunque el resto sea excelente.</li>
           <li><strong class="text-white">Equidad:</strong> la instrucción al modelo ignora señales demográficas o protegidas; los motivos se basan solo en requisitos del puesto.</li>
         </ul>
-        <div class="cs-callout mt-4">
+        <div class="cs-callout mt-4 mb-5">
           <h3 class="mb-2">Decisión: "El LLM evalúa, el código decide"</h3>
           <p class="text-muted mb-0">
             Separar la evaluación (probabilística) del cálculo y los umbrales (deterministas) hace el resultado
             reproducible, ajustable sin reentrenar y defendible ante un cliente que pregunte "¿por qué este puntaje?".
           </p>
         </div>
+
+        <h3 class="h5 fw-semibold mb-3">Lo más reciente: la Bandeja, donde el correo se vuelve trabajo</h3>
+        <p class="text-muted cs-lead mb-4">
+          <strong class="text-white">El correo deja de ser un lugar al que hay que copiar cosas y pasa a ser una entrada
+          del flujo, con la persona confirmando cada paso.</strong> Cada persona tiene una dirección propia en el
+          dominio de la plataforma. Cuando llega un correo:
+        </p>
+        <div class="row g-3 mb-4">
+          <div class="col-md-6 col-lg-3"><div class="cs-card"><span class="cs-card__kicker">01 · RECIBE</span><h3>Se recibe y se sanea</h3><p>El webhook verifica la firma, el HTML se limpia (sin scripts ni imágenes) y los adjuntos van a un bucket privado.</p></div></div>
+          <div class="col-md-6 col-lg-3"><div class="cs-card"><span class="cs-card__kicker">02 · CLASIFICA</span><h3>Se etiqueta</h3><p>El clasificador sugiere crear candidato, crear vacante, seguimiento… Si SPF, DKIM o DMARC fallan, no hay sugerencia. El remitente lo identifica el código, no el modelo.</p></div></div>
+          <div class="col-md-6 col-lg-3"><div class="cs-card"><span class="cs-card__kicker">03 · CONFIRMA</span><h3>La persona acciona</h3><p>Se abre un formulario prellenado cuyo envío es la confirmación. Candidato, CV y postulación se crean con la <strong class="text-white">sesión de la persona</strong>, no con un permiso especial.</p></div></div>
+          <div class="col-md-6 col-lg-3"><div class="cs-card"><span class="cs-card__kicker">04 · RESPONDE</span><h3>Responde desde la misma pantalla</h3><p>Pluma deja el seguimiento como borrador real; la persona lo edita y lo envía con su clic. Hay programados, papelera y firma personal.</p></div></div>
+        </div>
+        <p class="text-muted cs-lead mb-5">
+          Octo puede atender de una vez los correos pendientes (hasta 6 por vez) con <strong class="text-white">una</strong>
+          confirmación; cada acción deja su propio chat y su aviso.
+        </p>
+
+        <h3 class="h5 fw-semibold mb-3">El resto del producto, en una línea cada uno</h3>
+        <ul class="text-muted cs-lead mb-0">
+          <li><strong class="text-white">Pruebas psicométricas y de razonamiento.</strong> Banco propio de instrumentos de ciencia abierta (seis escalas de personalidad IPIP, matrices tipo Raven generadas por reglas, series numéricas y razonamiento general). Se asignan por vacante y las rinde el candidato con enlace firmado y consentimiento. Resultados solo informativos.</li>
+          <li><strong class="text-white">Portal del cliente.</strong> Vista de solo lectura, con enlace por correo sin contraseña. El admin decide, por cliente y campo a campo, qué ve; los candidatos aparecen solo desde «Enviados».</li>
+          <li><strong class="text-white">Notas de cliente.</strong> Memoria compartida del equipo sobre cada cliente, consultable y editable con Octo.</li>
+          <li><strong class="text-white">Reportes personalizados.</strong> Se arman conversando con Octo y Ábaco, con versiones y deshacer.</li>
+          <li><strong class="text-white">Extensión del navegador.</strong> Manda a Octo la página o el texto seleccionado con una indicación; no ejecuta IA por sí sola.</li>
+          <li><strong class="text-white">Portal de empleos y postulación pública.</strong> Por organización, con consentimiento y límite de intentos.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ── DISEÑO DE LA EXPERIENCIA ──────────────────────────── -->
+    <section class="py-5 section-dark" aria-labelledby="t-diseno">
+      <div class="container">
+        <h2 id="t-diseno" class="display-6 fw-bold mb-4 section-heading" data-num="05">Diseño de la experiencia</h2>
+        <p class="fs-5 text-muted cs-lead mb-4">
+          El trabajo principal de la interfaz es <strong class="text-white">hacer visible la frontera entre lo que
+          propone la IA y lo que decide la persona.</strong> Cada patrón de abajo existe para eso.
+        </p>
+        <div class="row g-3 mb-5">
+          <div class="col-md-6 col-lg-4"><div class="cs-card"><span class="cs-card__kicker">PATRÓN 01</span><h3>La propuesta es una tarjeta, no una acción</h3><p>Cuando Octo quiere mover un candidato, crear una vacante o asignar a alguien, lo propone como tarjeta de confirmación. Nada cambia hasta que la persona aprueba.</p></div></div>
+          <div class="col-md-6 col-lg-4"><div class="cs-card"><span class="cs-card__kicker">PATRÓN 02</span><h3>El formulario prellenado es la confirmación</h3><p>Un correo con CV llega con una etiqueta sugerida y un formulario ya lleno. Revisar y enviar es el único paso; no hay un modal extra de «¿seguro?».</p></div></div>
+          <div class="col-md-6 col-lg-4"><div class="cs-card"><span class="cs-card__kicker">PATRÓN 03</span><h3>La evidencia siempre a la vista</h3><p>El match muestra puntaje, semáforo, cuatro dimensiones, la evidencia con su fuente y las brechas. Quien decide ve por qué, no solo cuánto.</p></div></div>
+          <div class="col-md-6 col-lg-4"><div class="cs-card"><span class="cs-card__kicker">PATRÓN 04</span><h3>Borradores, no envíos</h3><p>Pluma redacta el seguimiento como un borrador real en la Bandeja. La persona lo edita y lo envía con su clic.</p></div></div>
+          <div class="col-md-6 col-lg-4"><div class="cs-card"><span class="cs-card__kicker">PATRÓN 05</span><h3>Cada rol ve solo lo suyo</h3><p>Si un rol no puede hacer algo, la herramienta ni existe para él. En el portal, el admin decide campo a campo qué ve cada cliente.</p></div></div>
+          <div class="col-md-6 col-lg-4"><div class="cs-card"><span class="cs-card__kicker">PATRÓN 06</span><h3>Agentes con nombre y rol</h3><p>«Radar calcula el match» se entiende al instante. Dar identidad a cada agente hizo legible qué hace cada uno y qué no.</p></div></div>
+        </div>
+
+        <h3 class="h5 fw-semibold mb-3">Las superficies de trabajo</h3>
+        <ul class="text-muted cs-lead mb-4">
+          <li><strong class="text-white">Tablero Kanban</strong> con arrastrar y soltar para mover candidatos entre las seis etapas del pipeline.</li>
+          <li><strong class="text-white">Octo como panel lateral ampliable</strong>, con historial: acompaña la pantalla en la que estás en lugar de llevarte a otra.</li>
+          <li><strong class="text-white">Vistas guardadas por usuario</strong> y editor de texto enriquecido para las vacantes.</li>
+          <li><strong class="text-white">Bandeja</strong> como entrada única del trabajo: el correo se convierte en candidato, vacante o seguimiento sin salir de ahí.</li>
+        </ul>
+        <p class="text-muted cs-lead mb-0">
+          El sistema de diseño fue lo primero que construí (9 de septiembre), antes de cualquier pantalla de negocio, y una
+          auditoría de consistencia contra el diseño cerró el ciclo. Lo que aún me falta es medir la usabilidad con
+          reclutadores reales: hoy el criterio de diseño es una hipótesis razonada, no un resultado validado.
+        </p>
       </div>
     </section>
 
     <!-- ── DECISIONES ────────────────────────────────────────── -->
-    <section class="py-5 section-dark" aria-labelledby="t-decisiones">
+    <section class="py-5 section-light" aria-labelledby="t-decisiones">
       <div class="container">
-        <h2 id="t-decisiones" class="display-6 fw-bold mb-4 section-heading" data-num="05">Decisiones de producto e ingeniería</h2>
+        <h2 id="t-decisiones" class="display-6 fw-bold mb-4 section-heading" data-num="06">Decisiones de producto e ingeniería</h2>
         <p class="fs-5 text-muted cs-lead mb-4">
           Cada decisión importante tuvo una alternativa razonable; estas son las que más moldearon el producto.
         </p>
-        <div class="accordion accordion-flush" id="cs-decisiones">
+        <div id="cs-decisiones">
           <div class="cs-card mb-3">
             <h3>1. Flujo de pasos con LLM, no un agente autónomo</h3>
             <dl class="cs-dl mb-0">
@@ -366,50 +438,144 @@
             <h3>2. Ejecución durable con reintentos en lugar de tareas "en segundo plano"</h3>
             <dl class="cs-dl mb-0">
               <dt>Contexto</dt><dd>El cálculo de match se disparaba dentro de la propia petición, sin reintentos ni control.</dd>
-              <dt>Decisión</dt><dd>Migrar a Vercel Workflow: un flujo por postulación, pasos con reintento automático, errores fatales distinguidos de los reintentables y respeto del <code>retry-after</code> del proveedor.</dd>
-              <dt>Consecuencia</dt><dd>Cada ejecución es idempotente. Si las entradas no cambiaron, el análisis guardado se reutiliza sin llamar al modelo: ahorro directo de costo.</dd>
+              <dt>Decisión</dt><dd>Migrar a Vercel Workflow: un flujo por postulación, pasos con reintento automático, errores fatales distinguidos de los reintentables y respeto del <code>retry-after</code> del proveedor. El mismo patrón sirve hoy para recibir correo, enviarlo, programarlo y redactar documentos.</dd>
+              <dt>Consecuencia</dt><dd>Cada ejecución es idempotente. Si las entradas no cambiaron (huella de los perfiles y versión del puntaje), el análisis guardado se reutiliza sin llamar al modelo: ahorro directo de costo.</dd>
             </dl>
           </div>
           <div class="cs-card mb-3">
             <h3>3. Confirmación firmada para toda acción que modifica datos</h3>
             <dl class="cs-dl mb-0">
-              <dt>Contexto</dt><dd>Octo puede mover candidatos, crear vacantes y asignar recruiters desde el chat.</dd>
-              <dt>Decisión</dt><dd>Cada acción se propone como tarjeta y la aprobación viaja firmada; las herramientas se registran solo si el rol tiene la capacidad correspondiente.</dd>
-              <dt>Consecuencia</dt><dd>Doble guardia: el modelo no ve herramientas que el rol no puede usar, y el servidor las vuelve a verificar. Ocultar un botón no cuenta como control.</dd>
+              <dt>Contexto</dt><dd>Octo puede mover candidatos, crear vacantes, escribir notas y asignar recruiters desde el chat.</dd>
+              <dt>Decisión</dt><dd>Cada acción se propone como tarjeta y la aprobación viaja firmada; las herramientas se registran solo si el rol tiene la capacidad correspondiente. Las acciones corren con la sesión de la persona, nunca con un permiso de servicio.</dd>
+              <dt>Consecuencia</dt><dd>Doble guardia: el modelo no ve herramientas que el rol no puede usar, y el servidor las vuelve a verificar. Ocultar un botón en la interfaz no cuenta como control.</dd>
             </dl>
           </div>
           <div class="cs-card mb-3">
-            <h3>4. Filtro de alcance antes del asistente</h3>
+            <h3>4. El correo es un dato, y nada sale sin un clic</h3>
             <dl class="cs-dl mb-0">
-              <dt>Contexto</dt><dd>Un chat abierto es un canal de uso indebido y de costo.</dd>
-              <dt>Decisión</dt><dd>Un modelo pequeño y barato decide primero si el mensaje trata de la plataforma; si no, responde con un texto fijo. Hay tope de longitud por mensaje.</dd>
-              <dt>Consecuencia</dt><dd>El costo del modelo principal solo se paga por consultas legítimas.</dd>
+              <dt>Contexto</dt><dd>Recibir correo abre la puerta a instrucciones maliciosas dentro de un mensaje y a envíos no deseados.</dd>
+              <dt>Opciones</dt><dd>(a) que un agente responda solo; (b) que la IA deje borradores y la persona envíe.</dd>
+              <dt>Decisión</dt><dd>(b). El correo entra al modelo como bloque de datos, la IA solo deja borradores (con un permiso y un ajuste propios, apagado por defecto) y el envío es un acto de la persona. Los cupos diarios por persona y por organización los impone un trigger en la base, no el código de la aplicación.</dd>
+              <dt>Consecuencia</dt><dd>Un correo hostil no puede mandar nada, y el límite de envío no se salta cambiando la interfaz.</dd>
             </dl>
           </div>
           <div class="cs-card mb-3">
-            <h3>5. Una sola fuente de verdad para los permisos</h3>
+            <h3>5. Portal con proyección cerrada, no con RLS abierta al cliente</h3>
             <dl class="cs-dl mb-0">
-              <dt>Contexto</dt><dd>El acceso a agentes podía configurarse desde dos pantallas.</dd>
-              <dt>Decisión</dt><dd>Ambas escriben en la misma tabla de capacidades por rol, así nunca se contradicen. El administrador siempre conserva acceso.</dd>
-              <dt>Consecuencia</dt><dd>Modelo de acceso uniforme para los ocho agentes.</dd>
+              <dt>Contexto</dt><dd>Los clientes de la agencia quieren ver sus vacantes, pero nunca contacto, CV, fuente, SLA ni resultados de pruebas.</dd>
+              <dt>Decisión</dt><dd>La persona del cliente no pertenece a ninguna organización en la base; el servidor entrega solo una lista cerrada de campos que el admin autorizó por cliente. El asistente del portal no tiene herramientas.</dd>
+              <dt>Consecuencia</dt><dd>Agregar una columna nueva a una tabla no la expone por accidente: hay que añadirla a la lista a propósito.</dd>
+            </dl>
+          </div>
+          <div class="cs-card mb-3">
+            <h3>6. Resultados de pruebas informativos y la clave fuera de la base</h3>
+            <dl class="cs-dl mb-0">
+              <dt>Contexto</dt><dd>Un puntaje psicométrico que decide por sí solo es un riesgo legal y ético.</dd>
+              <dt>Decisión</dt><dd>Los resultados no entran al match ni los ve el candidato; la clave de respuestas de las pruebas de razonamiento vive en código versionado, no en la base; solo se usan instrumentos de licencia abierta. La interpretación de Prisma es una sugerencia pendiente de revisión humana.</dd>
+              <dt>Consecuencia</dt><dd>Una filtración de la base no revela la clave, y la plataforma no puede usarse para descartar candidatos con una prueba.</dd>
             </dl>
           </div>
           <div class="cs-card">
-            <h3>6. Seguimiento global separado de los clientes</h3>
+            <h3>7. Una sola fuente de verdad para permisos y una sección de plataforma aparte</h3>
             <dl class="cs-dl mb-0">
-              <dt>Contexto</dt><dd>El rol "admin" pertenece a una organización, no a la plataforma.</dd>
-              <dt>Decisión</dt><dd>El seguimiento entre organizaciones vive en una sección propia, con credenciales y sesión distintas, ruta configurable y registro de intentos de acceso.</dd>
-              <dt>Consecuencia</dt><dd>El dueño de la plataforma ve uso y costo por organización sin mezclar privilegios con los de un cliente.</dd>
+              <dt>Contexto</dt><dd>El acceso a agentes podía configurarse desde dos pantallas, y el rol "admin" pertenece a una organización, no a la plataforma.</dd>
+              <dt>Decisión</dt><dd>Todo acceso sale de una tabla de capacidades por rol (nadie revisa roles a mano). El seguimiento entre organizaciones vive en una sección propia con credenciales, sesión y ruta distintas, y registro de intentos de acceso.</dd>
+              <dt>Consecuencia</dt><dd>Modelo de acceso uniforme para todos los agentes, y el dueño de la plataforma ve uso y costo por organización sin mezclar privilegios con los de un cliente.</dd>
             </dl>
           </div>
         </div>
       </div>
     </section>
 
+    <!-- ── CÓMO LO CONSTRUÍ ──────────────────────────────────── -->
+    <section class="py-5 section-dark" aria-labelledby="t-proceso">
+      <div class="container">
+        <h2 id="t-proceso" class="display-6 fw-bold mb-4 section-heading" data-num="07">Cómo lo construí</h2>
+        <p class="fs-5 text-muted cs-lead mb-4">
+          Entregas pequeñas y frecuentes: cada capacidad salió como un PR independiente, de la base de datos a la
+          interfaz.
+        </p>
+        <ul class="cs-timeline mb-5">
+          <li><span class="cs-date">9 sep</span><p class="text-muted mt-1 mb-0">Fundamentos: sistema de diseño, estructura de la aplicación, esquema y RLS en Supabase.</p></li>
+          <li><span class="cs-date">9–27 sep</span><p class="text-muted mt-1 mb-0">Vacantes, candidatos, pipeline, propiedades personalizadas, roles y permisos, reportes, link público de postulación.</p></li>
+          <li><span class="cs-date">9 oct</span><p class="text-muted mt-1 mb-0">Primer agente (screening) sobre ejecución durable, asistente Octo, aviso de privacidad y seguimiento global.</p></li>
+          <li><span class="cs-date">18–27 oct</span><p class="text-muted mt-1 mb-0">Observabilidad (Sentry), Pluma, Lupa, Radar y Faro como subagentes visibles, costos por agente, Eco, portal de empleos y primeros borradores de correo.</p></li>
+          <li><span class="cs-date">4–17 nov</span><p class="text-muted mt-1 mb-0">Pruebas con Vitest y PGlite; módulo de pruebas psicométricas; notificaciones por correo; portal de clientes con Octo consultivo.</p></li>
+          <li><span class="cs-date">18–23 nov</span><p class="text-muted mt-1 mb-0">Bandeja completa (recepción, clasificación, envío, borradores), reportes personalizados, notas de cliente, Octo que ejecuta acciones de correo y extensión del navegador.</p></li>
+        </ul>
+
+        <h3 class="h5 fw-semibold mb-3">Cómo trabajé</h3>
+        <ul class="text-muted cs-lead mb-4">
+          <li><strong class="text-white">Planes antes de código.</strong> Cada módulo nació de un documento corto (alcance, datos, permisos, orden de trabajo) que se actualiza cuando se decide algo. Hay planes del screening, Ábaco, pruebas, Bandeja, notificaciones, portal, notas, extensión y reportes personalizados; calendario y reuniones están en plan, sin código.</li>
+          <li><strong class="text-white">Orden de construcción por dependencias.</strong> Primero datos y permisos, luego el núcleo del agente, después su superficie en el chat y por último su identidad visual.</li>
+          <li><strong class="text-white">El repositorio se explica a las herramientas.</strong> Un archivo de reglas que no se negocian (RLS en toda tabla, bitácora, registro de ejecuciones de IA), skills de proyecto para repetir migraciones, instrumentos y agentes, y dos subagentes de revisión de solo lectura (RLS en migraciones; privacidad en pruebas) antes de abrir un PR.</li>
+          <li><strong class="text-white">Auditoría de interfaz.</strong> Revisión de consistencia contra el diseño.</li>
+          <li><strong class="text-white">Material comercial como prueba de producto.</strong> Escribí la presentación para clientes con un apéndice de <em>límites actuales</em> para no prometer de más.</li>
+        </ul>
+        <div class="cs-callout">
+          <h3 class="mb-2">Honestidad de producto: lo que no se promete</h3>
+          <p class="text-muted mb-0">
+            El match evalúa solo inglés y está calibrado para perfiles técnicos; no hay WhatsApp, calendario ni
+            integración con LinkedIn; y el aviso de privacidad de las pruebas sigue en borrador y requiere revisión legal.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── APRENDIZAJES ──────────────────────────────────────── -->
+    <section class="py-5 section-light" aria-labelledby="t-aprendi">
+      <div class="container">
+        <h2 id="t-aprendi" class="display-6 fw-bold mb-4 section-heading" data-num="08">Qué aprendí</h2>
+        <p class="fs-5 text-muted cs-lead mb-4">
+          Las mejores decisiones fueron las que recortaron autonomía, y las peores las que dejé sin medir.
+        </p>
+        <div class="row g-3 mb-5">
+          <div class="col-md-6"><div class="cs-card"><p class="text-white mb-2" style="font-weight:600">La explicabilidad es una función de producto, no un adorno.</p><p>Mostrar evidencia y brechas generó más confianza que subir la precisión del modelo.</p></div></div>
+          <div class="col-md-6"><div class="cs-card"><p class="text-white mb-2" style="font-weight:600">Separar evaluación y decisión simplificó todo.</p><p>Con el cálculo en código pude ajustar pesos y umbrales sin tocar prompts.</p></div></div>
+          <div class="col-md-6"><div class="cs-card"><p class="text-white mb-2" style="font-weight:600">Un canal externo multiplica los riesgos, y la respuesta es la misma regla.</p><p>Al abrir el correo no inventé controles nuevos: apliqué «dato, no instrucción» y «la persona confirma» y los empujé hasta la base de datos (trigger de cupos, RLS, URL firmadas).</p></div></div>
+          <div class="col-md-6"><div class="cs-card"><p class="text-white mb-2" style="font-weight:600">Dar nombre y personalidad a los agentes ayudó a explicar el producto.</p><p>"Radar calcula el match" se entiende mucho mejor que "módulo de scoring".</p></div></div>
+          <div class="col-md-6"><div class="cs-card"><p class="text-white mb-2" style="font-weight:600">El control de costos se construye desde el primer agente.</p><p>Reutilizar análisis sin cambios y filtrar mensajes fuera de alcance ahorró llamadas desde el inicio.</p></div></div>
+          <div class="col-md-6"><div class="cs-card"><p class="text-white mb-2" style="font-weight:600">Poner las pruebas a tiempo cambió la velocidad.</p><p>Llegaron en la semana 8, y las de integración con PGlite hicieron barato refactorizar el núcleo de candidatos para reutilizarlo desde el correo.</p></div></div>
+        </div>
+
+        <h3 class="h5 fw-semibold mb-3">Qué haría distinto</h3>
+        <ul class="text-muted cs-lead mb-0">
+          <li><strong class="text-white">Evaluaciones del match, no solo pruebas de código.</strong> Hay pruebas de los núcleos, del aislamiento por RLS con PGlite y de los flujos del correo, pero no un conjunto de evaluaciones del match ni pruebas de extremo a extremo en el navegador. Lo primero que añadiría es un banco de CVs y vacantes etiquetadas para medir regresiones cuando cambie un prompt o un modelo.</li>
+          <li><strong class="text-white">Pruebas desde la primera semana.</strong> Las incorporé en la semana 8; el primer mes de código quedó sin red.</li>
+          <li><strong class="text-white">Validar con usuarios antes.</strong> Construí rápido con una hipótesis clara; las entrevistas sistemáticas con reclutadores debieron guiar la priorización de los agentes y de la Bandeja.</li>
+          <li><strong class="text-white">Pesos del match configurables.</strong> Hoy son fijos y calibrados para perfiles técnicos en inglés; es la limitación más importante para ampliar mercado.</li>
+          <li><strong class="text-white">Revisión legal de las pruebas.</strong> El aviso de privacidad de las pruebas está en borrador; debe revisarse antes de usarlas con candidatos reales.</li>
+          <li><strong class="text-white">Limpieza programada.</strong> La retención de correos corre de forma oportunista al procesar mensajes; con volumen real necesita una tarea programada.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ── RESULTADOS / MEDICIÓN ─────────────────────────────── -->
+    <section class="py-5 section-dark" aria-labelledby="t-resultados">
+      <div class="container">
+        <h2 id="t-resultados" class="display-6 fw-bold mb-4 section-heading" data-num="09">Qué estoy midiendo</h2>
+        <p class="fs-5 text-muted cs-lead mb-4">
+          El producto está en piloto y aún no tengo cifras de impacto de negocio publicables. En lugar de inventarlas,
+          dejé el producto instrumentado para producirlas:
+        </p>
+        <ul class="text-muted cs-lead mb-4">
+          <li><strong class="text-white">Embudo</strong> con conversión y tiempo promedio por etapa.</li>
+          <li><strong class="text-white">Cumplimiento de plazos</strong> por vacante y por cliente.</li>
+          <li><strong class="text-white">Aprobación de propuestas de agentes</strong> (aprobadas vs. descartadas), que mide la calidad percibida de cada agente.</li>
+          <li><strong class="text-white">Eco</strong>, que pregunta a la persona si el agente cumplió (Bien, Regular, Mal) y envía el resultado al panel de plataforma.</li>
+          <li><strong class="text-white">Trazas de cada llamada al modelo</strong> hacia PostHog, con costo, latencia y errores por agente.</li>
+        </ul>
+        <p class="text-muted cs-lead mb-0">
+          Las tres primeras cifras que quiero publicar: tiempo de revisión por CV, tiempo de captura de un candidato
+          desde un correo (con y sin la Bandeja) y vacantes en riesgo detectadas a tiempo.
+        </p>
+      </div>
+    </section>
+
     <!-- ── ARQUITECTURA ──────────────────────────────────────── -->
     <section class="py-5 section-light" aria-labelledby="t-arquitectura">
       <div class="container">
-        <h2 id="t-arquitectura" class="display-6 fw-bold mb-4 section-heading" data-num="06">Arquitectura</h2>
+        <h2 id="t-arquitectura" class="display-6 fw-bold mb-4 section-heading" data-num="10">Bajo el capó: arquitectura</h2>
         <p class="fs-5 text-muted cs-lead mb-4">
           Una aplicación Next.js sobre Supabase, donde el aislamiento entre clientes lo impone
           <strong class="text-white">la base de datos y no el código de la interfaz.</strong>
@@ -418,11 +584,12 @@
           <div class="col-lg-7">
             <ul class="text-muted cs-lead">
               <li><strong class="text-white">Aplicación:</strong> Next.js 16 (App Router) y React 19, TypeScript estricto, Tailwind 4.</li>
-              <li><strong class="text-white">Datos:</strong> Postgres en Supabase con políticas de acceso por fila ligadas a la organización. 25 tablas, 23 migraciones versionadas.</li>
-              <li><strong class="text-white">IA:</strong> modelos de Anthropic mediante el AI SDK; salidas validadas con esquemas (zod) para que ningún texto libre llegue a la base sin forma conocida.</li>
-              <li><strong class="text-white">Segundo plano:</strong> Vercel Workflow para el cálculo de match, los re-scoreos masivos y la búsqueda de Faro.</li>
-              <li><strong class="text-white">Interfaz:</strong> tablero Kanban con arrastrar y soltar, editor enriquecido para vacantes, vistas guardadas por usuario.</li>
-              <li><strong class="text-white">Observabilidad:</strong> registro central, reporte de errores con Sentry y analítica de producto con PostHog.</li>
+              <li><strong class="text-white">Datos:</strong> Postgres en Supabase con políticas de acceso por fila ligadas a la organización de la persona. Migraciones versionadas e idempotentes.</li>
+              <li><strong class="text-white">IA:</strong> modelos de Anthropic mediante el AI SDK; salidas validadas con esquemas (zod) para que ningún texto libre llegue a la base sin forma conocida. Toda llamada pasa por un registro de ejecuciones.</li>
+              <li><strong class="text-white">Segundo plano:</strong> Vercel Workflow para el cálculo de match, los re-scoreos, la búsqueda de Faro y el correo entrante, saliente y programado.</li>
+              <li><strong class="text-white">Correo:</strong> Resend para notificaciones, recepción y envío, con un solo remitente verificado y nombre visible por organización.</li>
+              <li><strong class="text-white">Interfaz:</strong> tablero Kanban con arrastrar y soltar, editor de texto enriquecido, vistas guardadas por usuario y Octo como panel lateral ampliable con historial.</li>
+              <li><strong class="text-white">Observabilidad:</strong> registro central, errores con Sentry, y analítica de producto y trazas de IA con PostHog.</li>
             </ul>
           </div>
           <div class="col-lg-5">
@@ -435,9 +602,10 @@
                   <tr><td>Datos y auth</td><td>Supabase (Postgres, RLS, Auth, Storage)</td></tr>
                   <tr><td>IA</td><td>Claude (Anthropic) vía AI SDK, zod</td></tr>
                   <tr><td>Segundo plano</td><td>Vercel Workflow</td></tr>
+                  <tr><td>Correo</td><td>Resend (webhook firmado)</td></tr>
                   <tr><td>Interfaz</td><td>dnd-kit, Tiptap, Mammoth</td></tr>
                   <tr><td>Observabilidad</td><td>Sentry, PostHog, OpenTelemetry</td></tr>
-                  <tr><td>Calidad</td><td>Biome, ESLint, TS estricto</td></tr>
+                  <tr><td>Calidad</td><td>Biome, ESLint, Vitest, PGlite, Testing Library</td></tr>
                 </tbody>
               </table>
             </div>
@@ -449,7 +617,7 @@
     <!-- ── SEGURIDAD Y COSTOS ────────────────────────────────── -->
     <section class="py-5 section-dark" aria-labelledby="t-seguridad">
       <div class="container">
-        <h2 id="t-seguridad" class="display-6 fw-bold mb-4 section-heading" data-num="07">Confianza, seguridad y costos</h2>
+        <h2 id="t-seguridad" class="display-6 fw-bold mb-4 section-heading" data-num="11">Confianza, seguridad y costos</h2>
         <p class="fs-5 text-muted cs-lead mb-4">
           Los agentes de un producto de personas necesitan <strong class="text-white">límites técnicos</strong>, no
           solo buenas intenciones.
@@ -458,12 +626,16 @@
           <table class="cs-table">
             <thead><tr><th>Riesgo</th><th>Control implementado</th></tr></thead>
             <tbody>
-              <tr><td>Acceso entre organizaciones</td><td>Políticas de acceso por fila (RLS) en las tablas de negocio</td></tr>
-              <tr><td>Instrucciones maliciosas dentro de un CV</td><td>El CV se trata como dato, no como instrucción; la salida se valida con esquema y el modelo de screening no tiene herramientas</td></tr>
+              <tr><td>Acceso entre organizaciones</td><td>Políticas de acceso por fila (RLS) en las tablas de negocio, probadas con una base en memoria (PGlite)</td></tr>
+              <tr><td>Instrucciones maliciosas dentro de un CV, un correo o una captura</td><td>El contenido externo se trata como dato, no como instrucción; la salida se valida con esquema y el modelo de screening no tiene herramientas</td></tr>
+              <tr><td>Correo falsificado o malicioso</td><td>Firma del webhook verificada antes de tocar la base; SPF/DKIM/DMARC en fallo = sin sugerencia; HTML saneado; adjuntos con URL firmada de 60 s</td></tr>
               <tr><td>Sesgo en la evaluación</td><td>El modelo ignora señales demográficas; los motivos citan solo requisitos del puesto</td></tr>
               <tr><td>Acciones no autorizadas del asistente</td><td>Herramientas filtradas por capacidad del rol, aprobación firmada y doble verificación en servidor</td></tr>
+              <tr><td>Envíos de correo no deseados</td><td>La IA solo deja borradores; cupo diario por persona y organización impuesto por trigger; 30 días de veda a una dirección que rebotó</td></tr>
               <tr><td>Uso indebido o fuera de alcance del chat</td><td>Filtro de alcance previo y tope de longitud por mensaje</td></tr>
-              <tr><td>Privacidad del candidato</td><td>Consentimiento registrado; borrado en cascada de ejecuciones y propuestas</td></tr>
+              <tr><td>Fuga hacia el cliente final</td><td>Portal con lista cerrada de campos autorizados y asistente sin herramientas</td></tr>
+              <tr><td>Privacidad del candidato</td><td>Consentimiento registrado; borrado en cascada de ejecuciones, propuestas y archivos; imágenes y adjuntos se borran con su conversación</td></tr>
+              <tr><td>Privilegios de plataforma</td><td>Sección superadmin con credenciales, sesión y ruta propias</td></tr>
               <tr><td>Costo descontrolado de IA</td><td>Interruptor por agente, límites diarios por persona y organización, reutilización de análisis sin cambios</td></tr>
             </tbody>
           </table>
@@ -472,73 +644,17 @@
           <strong class="text-white">Seguimiento del costo de la IA:</strong> cada ejecución registra agente, modelo,
           tokens de entrada y salida, latencia y errores. Con precios configurables por millón de tokens, el panel
           estima el costo por agente y por organización en ventanas de 7, 30 y 90 días, y puede alertar cuando una
-          organización supera un umbral diario.
+          organización supera un umbral diario. El administrador de cada organización tiene su propia vista de
+          <strong class="text-white">Consumo de IA</strong>, con el margen del superadmin incluido; el panel de operación
+          completo es solo del superadmin.
         </p>
-      </div>
-    </section>
-
-    <!-- ── CÓMO LO CONSTRUÍ ──────────────────────────────────── -->
-    <section class="py-5 section-light" aria-labelledby="t-proceso">
-      <div class="container">
-        <h2 id="t-proceso" class="display-6 fw-bold mb-4 section-heading" data-num="08">Cómo lo construí</h2>
-        <p class="fs-5 text-muted cs-lead mb-4">
-          Entregas pequeñas y frecuentes: cada capacidad salió como un PR independiente, de la base de datos a la
-          interfaz.
-        </p>
-        <ul class="cs-timeline">
-          <li><span class="cs-date">9 sep</span><p class="text-muted mt-1 mb-0">Fundamentos: sistema de diseño, estructura de la aplicación, esquema y RLS en Supabase.</p></li>
-          <li><span class="cs-date">9–27 sep</span><p class="text-muted mt-1 mb-0">Vacantes, candidatos, pipeline, propiedades personalizadas, roles y permisos, reportes, link público de postulación.</p></li>
-          <li><span class="cs-date">9 oct</span><p class="text-muted mt-1 mb-0">Primer agente (screening) sobre ejecución durable, consentimiento de privacidad y seguimiento global.</p></li>
-          <li><span class="cs-date">10–19 oct</span><p class="text-muted mt-1 mb-0">Octo (asistente), Pluma, Lupa, Radar como subagentes visibles; Faro; Ábaco y acceso por rol.</p></li>
-          <li><span class="cs-date">20 oct</span><p class="text-muted mt-1 mb-0">Costos por agente, análisis de producto y auditoría del asistente.</p></li>
-        </ul>
-      </div>
-    </section>
-
-    <!-- ── APRENDIZAJES ──────────────────────────────────────── -->
-    <section class="py-5 section-dark" aria-labelledby="t-aprendi">
-      <div class="container">
-        <h2 id="t-aprendi" class="display-6 fw-bold mb-4 section-heading" data-num="09">Qué aprendí</h2>
-        <p class="fs-5 text-muted cs-lead mb-4">
-          Las mejores decisiones fueron las que recortaron autonomía, y las peores las que dejé sin medir.
-        </p>
-        <div class="row g-3 mb-5">
-          <div class="col-md-6"><div class="cs-card"><p class="text-white mb-2" style="font-weight:600">La explicabilidad es una función de producto, no un adorno.</p><p>Mostrar evidencia y brechas generó más confianza que subir la precisión del modelo.</p></div></div>
-          <div class="col-md-6"><div class="cs-card"><p class="text-white mb-2" style="font-weight:600">Separar evaluación y decisión simplificó todo.</p><p>Con el cálculo en código pude ajustar pesos y umbrales sin tocar prompts.</p></div></div>
-          <div class="col-md-6"><div class="cs-card"><p class="text-white mb-2" style="font-weight:600">Dar nombre y personalidad a los agentes ayudó a explicar el producto.</p><p>"Radar calcula el match" se entiende mejor que "módulo de scoring".</p></div></div>
-          <div class="col-md-6"><div class="cs-card"><p class="text-white mb-2" style="font-weight:600">El control de costos se construye desde el primer agente.</p><p>Reutilizar análisis y filtrar mensajes fuera de alcance ahorró llamadas desde el inicio.</p></div></div>
-        </div>
-
-        <h3 class="h5 fw-semibold mb-3">Qué haría distinto</h3>
-        <ul class="text-muted cs-lead mb-0">
-          <li><strong class="text-white">Pruebas automáticas y evaluaciones.</strong> Añadiría un banco de CVs y vacantes etiquetadas para medir regresiones cuando cambie un prompt o un modelo.</li>
-          <li><strong class="text-white">Validar con usuarios antes.</strong> Construí rápido con una hipótesis clara; las entrevistas sistemáticas debieron guiar la priorización de los agentes.</li>
-          <li><strong class="text-white">Pesos del match configurables.</strong> Hoy son fijos y calibrados para perfiles técnicos en inglés; es la limitación más importante para ampliar mercado.</li>
-        </ul>
-      </div>
-    </section>
-
-    <!-- ── RESULTADOS / MEDICIÓN ─────────────────────────────── -->
-    <section class="py-5 section-light" aria-labelledby="t-resultados">
-      <div class="container">
-        <h2 id="t-resultados" class="display-6 fw-bold mb-4 section-heading" data-num="10">Qué estoy midiendo</h2>
-        <p class="fs-5 text-muted cs-lead mb-4">
-          El producto está en piloto y aún no tengo cifras de impacto de negocio publicables. En lugar de inventarlas,
-          dejé el producto instrumentado para producirlas:
-        </p>
-        <ul class="text-muted cs-lead mb-0">
-          <li><strong class="text-white">Embudo</strong> con conversión y tiempo promedio por etapa.</li>
-          <li><strong class="text-white">Cumplimiento de plazos</strong> por vacante y por cliente.</li>
-          <li><strong class="text-white">Aprobación de propuestas de agentes</strong> (aprobadas vs. descartadas), que mide la calidad percibida de cada agente.</li>
-          <li><strong class="text-white">Trazas de cada llamada al modelo</strong> hacia PostHog, con costo, latencia y errores por agente.</li>
-        </ul>
       </div>
     </section>
 
     <!-- ── HOJA DE RUTA ──────────────────────────────────────── -->
-    <section class="py-5 section-dark" aria-labelledby="t-roadmap">
+    <section class="py-5 section-light" aria-labelledby="t-roadmap">
       <div class="container">
-        <h2 id="t-roadmap" class="display-6 fw-bold mb-4 section-heading" data-num="11">Hoja de ruta</h2>
+        <h2 id="t-roadmap" class="display-6 fw-bold mb-4 section-heading" data-num="12">Hoja de ruta</h2>
         <p class="fs-5 text-muted cs-lead mb-4">
           Lo que sigue depende de lo que muestre el piloto; sin compromisos ni fechas.
         </p>
@@ -549,6 +665,7 @@
               <ul>
                 <li>Medir tiempo ahorrado en un piloto con 2–3 vacantes activas.</li>
                 <li>Banco de evaluaciones del match para cambiar de modelo sin regresiones.</li>
+                <li>Publicar la extensión del navegador y revisarla (RLS, prueba manual, Firefox): ya existe una primera versión.</li>
               </ul>
             </div>
           </div>
@@ -556,9 +673,10 @@
             <div class="cs-nnl" style="border-color:#14b8a6">
               <h3 class="text-teal">Después</h3>
               <ul>
+                <li>Calendario de entrevistas y fechas límite, donde ya trabajan los reclutadores (plan hecho).</li>
+                <li>Grabación y notas de videollamadas desde la extensión, consultables con Octo (plan en borrador).</li>
+                <li>WhatsApp dentro de la Bandeja, como tercer canal de entrada.</li>
                 <li>Agentes de entrevistas y de comunicación con candidatos.</li>
-                <li>Correo, calendario y WhatsApp, donde ya trabajan los reclutadores.</li>
-                <li>Portal del cliente para ver sus vacantes y candidatos enviados.</li>
               </ul>
             </div>
           </div>
@@ -567,7 +685,7 @@
               <h3 class="text-purple">Más adelante</h3>
               <ul>
                 <li>Match en más idiomas y sectores, con pesos configurables.</li>
-                <li>Módulos de evaluación, onboarding y seguimiento de contratados.</li>
+                <li>Onboarding, evaluación 360 y seguimiento de contratados.</li>
               </ul>
             </div>
           </div>
@@ -576,9 +694,9 @@
     </section>
 
     <!-- ── MI ROL ────────────────────────────────────────────── -->
-    <section class="py-5 section-light" aria-labelledby="t-rol">
+    <section class="py-5 section-dark" aria-labelledby="t-rol">
       <div class="container">
-        <h2 id="t-rol" class="display-6 fw-bold mb-4 section-heading" data-num="12">Mi rol</h2>
+        <h2 id="t-rol" class="display-6 fw-bold mb-4 section-heading" data-num="13">Mi rol</h2>
         <p class="fs-5 text-muted cs-lead mb-4">
           Responsable único de producto, diseño y código, de la hipótesis al despliegue.
         </p>
@@ -588,7 +706,7 @@
             <tbody>
               <tr><td><strong>Producto</strong></td><td>Definición del problema, personas, alcance y hoja de ruta; presentación comercial</td></tr>
               <tr><td><strong>Diseño</strong></td><td>Sistema de diseño, patrones de interfaz, identidad de los agentes</td></tr>
-              <tr><td><strong>Ingeniería</strong></td><td>Aplicación, base de datos, flujos de IA, observabilidad, seguridad</td></tr>
+              <tr><td><strong>Ingeniería</strong></td><td>Aplicación, base de datos, flujos de IA, correo, observabilidad, seguridad, pruebas</td></tr>
               <tr><td><strong>Operación</strong></td><td>Despliegue, monitoreo de errores, seguimiento de costos</td></tr>
             </tbody>
           </table>
