@@ -79,10 +79,15 @@
     .cs-nnl li { color: #a8a49c; font-size: .9rem; margin-bottom: .5rem; }
     /* Ciudad de agentes (escena Three.js) */
     .ciudad { margin: 0 0 3rem; border: 1px solid rgba(232,230,224,.12); border-radius: 14px; background: #161a18; overflow: hidden; }
-    .ciudad__escena { position: relative; aspect-ratio: 16 / 10; min-height: 300px; background: radial-gradient(ellipse at 50% 60%, #243229 0%, #161a18 72%); }
-    .ciudad__lienzo { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: pan-y; }
-    .ciudad__hint { position: absolute; left: 1rem; bottom: 1rem; padding: .35rem .8rem; border-radius: 999px; background: rgba(12,12,12,.7); color: #E8E6E0; font-family: "IBM Plex Mono", monospace; font-size: .7rem; letter-spacing: .5px; pointer-events: none; transition: opacity .3s; }
+    .ciudad__escena { position: relative; aspect-ratio: 16 / 10; min-height: 300px; background: radial-gradient(ellipse at 50% 78%, var(--cielo-b, #243229) 0%, var(--cielo-a, #161a18) 85%); overflow: hidden; }
+    .ciudad__lienzo { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: pan-y; z-index: 1; }
+    .ciudad__hint { position: absolute; left: 1rem; bottom: 1rem; padding: .35rem .8rem; border-radius: 999px; background: rgba(12,12,12,.7); color: #E8E6E0; font-family: "IBM Plex Mono", monospace; font-size: .7rem; letter-spacing: .5px; pointer-events: none; transition: opacity .3s; z-index: 2; }
     .ciudad__hint.is-off { opacity: 0; }
+    .ciudad__hora { position: absolute; right: 1rem; top: 1rem; z-index: 2; padding: .3rem .8rem; border-radius: 999px; background: rgba(12,12,12,.7); color: #E8E6E0; font-family: "IBM Plex Mono", monospace; font-size: .7rem; letter-spacing: 1px; text-transform: uppercase; pointer-events: none; }
+    .ciudad__astro { position: absolute; left: 8%; top: 82%; width: 46px; height: 46px; border-radius: 50%; transform: translate(-50%, -50%); pointer-events: none; background: radial-gradient(circle at 40% 40%, #fffbe0 0%, #ffd34d 60%, #ffb020 100%); box-shadow: 0 0 40px 16px rgba(255,214,102,.55); }
+    .ciudad__astro.is-luna { width: 38px; height: 38px; background: radial-gradient(circle at 38% 38%, #ffffff 0%, #e8ecf6 55%, #c3cbe0 100%); box-shadow: 0 0 36px 10px rgba(190,205,255,.35); }
+    .ciudad__estrellas { position: absolute; inset: 0; opacity: 0; pointer-events: none; background-image: radial-gradient(1.5px 1.5px at 8% 14%, #fff 60%, transparent 61%), radial-gradient(1px 1px at 17% 33%, #fff 60%, transparent 61%), radial-gradient(1.5px 1.5px at 26% 9%, #fff 60%, transparent 61%), radial-gradient(1px 1px at 34% 24%, #fff 60%, transparent 61%), radial-gradient(1.5px 1.5px at 43% 12%, #fff 60%, transparent 61%), radial-gradient(1px 1px at 52% 30%, #fff 60%, transparent 61%), radial-gradient(1.5px 1.5px at 61% 7%, #fff 60%, transparent 61%), radial-gradient(1px 1px at 69% 21%, #fff 60%, transparent 61%), radial-gradient(1.5px 1.5px at 77% 13%, #fff 60%, transparent 61%), radial-gradient(1px 1px at 84% 35%, #fff 60%, transparent 61%), radial-gradient(1.5px 1.5px at 91% 10%, #fff 60%, transparent 61%), radial-gradient(1px 1px at 95% 27%, #fff 60%, transparent 61%), radial-gradient(1px 1px at 12% 45%, #fff 60%, transparent 61%), radial-gradient(1px 1px at 88% 48%, #fff 60%, transparent 61%); }
+    .ciudad__barra-sep { width: 1px; height: 1.2rem; margin: 0 .4rem; background: rgba(232,230,224,.2); }
     /* Popover flotante: lo posiciona el script junto al edificio */
     .ciudad__pop { --c: #E8FF00; --ax: 50%; position: absolute; left: 0; top: 0; z-index: 2; width: 320px; padding: .95rem 1.1rem 1.05rem; border-radius: 12px; border: 1px solid rgba(232,230,224,.14); border-top: 3px solid var(--c); background: rgba(12,12,12,.94); box-shadow: 0 14px 40px rgba(0,0,0,.5); pointer-events: none; opacity: 0; visibility: hidden; transition: opacity .18s, visibility .18s; }
     .ciudad__pop.is-on { opacity: 1; visibility: visible; }
@@ -369,7 +374,10 @@
         <h3 class="h5 fw-semibold mb-3">Ocho agentes, una ciudad</h3>
         <figure class="ciudad" data-ciudad>
           <div class="ciudad__escena" data-ciudad-escena>
+            <div class="ciudad__estrellas" data-ciudad-estrellas aria-hidden="true"></div>
+            <div class="ciudad__astro" data-ciudad-astro aria-hidden="true"></div>
             <canvas class="ciudad__lienzo" data-ciudad-lienzo role="img" aria-label="Ciudad isométrica con ocho edificios, uno por agente: Octo, Lupa, Sonda, Radar, Pluma, Ábaco, Faro y Prisma. Una camioneta que representa un CV recorre cuatro de ellos, entre calles, plazas y otros edificios."></canvas>
+            <div class="ciudad__hora" data-ciudad-hora aria-hidden="true">Día</div>
             <div class="ciudad__hint" data-ciudad-hint>Pasa el cursor o toca un edificio</div>
             <div class="ciudad__pop" data-ciudad-pop role="tooltip" aria-hidden="true">
               <span class="ciudad__pop-rol" data-p-rol></span>
@@ -397,8 +405,14 @@
             <button type="button" class="ciudad__btn" data-agente="abaco" style="--c:#f472b6" aria-pressed="false">Ábaco</button>
             <button type="button" class="ciudad__btn" data-agente="faro" style="--c:#ff5a5a" aria-pressed="false">Faro</button>
             <button type="button" class="ciudad__btn" data-agente="prisma" style="--c:#38bdf8" aria-pressed="false">Prisma</button>
+            <span class="ciudad__barra-sep" aria-hidden="true"></span>
+            <span class="ciudad__barra-etiqueta">Hora</span>
+            <button type="button" class="ciudad__btn" data-hora="auto" aria-pressed="true">Auto</button>
+            <button type="button" class="ciudad__btn" data-hora="dia" aria-pressed="false">Día</button>
+            <button type="button" class="ciudad__btn" data-hora="atardecer" aria-pressed="false">Atardecer</button>
+            <button type="button" class="ciudad__btn" data-hora="noche" aria-pressed="false">Noche</button>
           </div>
-          <p class="ciudad__nota">Cada edificio es un agente. La camioneta es un CV: recorre Lupa, Sonda, Radar y Pluma y cambia de color con cada uno. Los otros cuatro trabajan alrededor.</p>
+          <p class="ciudad__nota">Cada edificio es un agente. La camioneta es un CV: recorre Lupa, Sonda, Radar y Pluma y cambia de color con cada uno. Los otros cuatro trabajan alrededor. La ciudad cambia de día a noche sola, o elige la hora con los botones.</p>
           <p class="ciudad__fallback">Tu navegador no pudo mostrar la escena 3D. Los ocho agentes son: Octo (asistente), Lupa (lee CVs), Sonda (perfilamiento), Radar (match), Pluma (redacción), Ábaco (análisis), Faro (redescubrimiento) y Prisma (lectura de pruebas). La IA propone y la persona decide.</p>
         </figure>
 
@@ -819,7 +833,7 @@
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
   <script src="../js/main.js?v=20260810"></script>
   <script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js" } }</script>
-  <script type="module" src="../js/ciudad-agentes.js?v=20261130"></script>
+  <script type="module" src="../js/ciudad-agentes.js?v=20261204"></script>
 
 </body>
 </html>

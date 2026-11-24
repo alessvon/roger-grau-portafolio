@@ -74,8 +74,8 @@ const AGENTES = {
 const RECORRIDO = ['lupa', 'sonda', 'radar', 'pluma'];
 /* Posición de cada edificio: fila delantera (junto a la calle) y fila trasera */
 const SITIO = {
-  lupa: [-6.6, -1.2], sonda: [-2.2, -1.2], radar: [2.2, -1.2], pluma: [6.6, -1.2],
-  faro: [-6.6, -4.6], octo: [-2.2, -4.6], abaco: [2.2, -4.6], prisma: [6.6, -4.6],
+  lupa: [-12.05, -1.2], sonda: [-2.15, -1.2], radar: [2.15, -1.2], pluma: [12.05, -1.2],
+  faro: [-9.25, -3.8], octo: [-4.95, -3.8], abaco: [4.95, -3.8], prisma: [9.25, -3.8],
 };
 
 /* ---------- Arranque ---------- */
@@ -112,18 +112,19 @@ function arrancar(raiz) {
   const escena = new THREE.Scene();
 
   /* Cámara ortográfica en ángulo isométrico */
-  const camara = new THREE.OrthographicCamera(-18, 18, 11, -11, 1, 160);
-  const OBJETIVO = new THREE.Vector3(0, 1.0, -1.35);
-  camara.position.copy(OBJETIVO).add(new THREE.Vector3(42, 42, 42));
+  const camara = new THREE.OrthographicCamera(-20, 20, 12.5, -12.5, 1, 180);
+  const OBJETIVO = new THREE.Vector3(0, 1.0, -1.65);
+  camara.position.copy(OBJETIVO).add(new THREE.Vector3(46, 46, 46));
   camara.lookAt(OBJETIVO);
 
   /* Luces: el lado +z recibe sol, el +x queda en sombra → dos tonos por volumen */
-  escena.add(new THREE.HemisphereLight(0xffffff, 0xc9d3b8, 1.5));
+  const hemi = new THREE.HemisphereLight(0xffffff, 0xc9d3b8, 1.5);
+  escena.add(hemi);
   const sol = new THREE.DirectionalLight(0xffffff, 2.6);
-  sol.position.set(-10, 22, 14);
+  sol.position.set(-12, 26, 16);
   sol.castShadow = true;
   sol.shadow.mapSize.set(4096, 4096);
-  Object.assign(sol.shadow.camera, { left: -24, right: 24, top: 22, bottom: -22, near: 1, far: 90 });
+  Object.assign(sol.shadow.camera, { left: -27, right: 27, top: 25, bottom: -25, near: 1, far: 110 });
   sol.shadow.bias = -0.0005;
   escena.add(sol);
 
@@ -134,6 +135,14 @@ function arrancar(raiz) {
     return cacheMat.get(color);
   };
   const matVentana = () => new THREE.MeshLambertMaterial({ color: 0x1b2a33, emissive: 0xfff0a8, emissiveIntensity: 0.12 });
+  const gradiente = (w, h, dibujar) => {
+    const cv = document.createElement('canvas');
+    cv.width = w; cv.height = h;
+    dibujar(cv.getContext('2d'), w, h);
+    const t = new THREE.CanvasTexture(cv);
+    t.colorSpace = THREE.SRGBColorSpace;
+    return t;
+  };
   const sombras = (m) => { m.castShadow = true; m.receiveShadow = true; return m; };
   const caja = (w, h, d, material, x = 0, y = 0, z = 0) => {
     const m = sombras(new THREE.Mesh(new THREE.BoxGeometry(w, h, d), material));
@@ -153,9 +162,9 @@ function arrancar(raiz) {
     return mv;
   };
 
-  /* ---------- Isla y calles (cuadrícula) ---------- */
+  /* ---------- Isla y calles (cuadrícula de manzanas grandes) ---------- */
   const isla = new THREE.Group();
-  const ISLA = { x: 12.4, zMin: -10.6, zMax: 7.9 };
+  const ISLA = { x: 14.0, zMin: -11.6, zMax: 8.3 };
   const ISLA_W = ISLA.x * 2, ISLA_D = ISLA.zMax - ISLA.zMin, ISLA_Z = (ISLA.zMax + ISLA.zMin) / 2;
   const capa = (w, h, d, color, y) => { const m = caja(w, h, d, mat(color), 0, y, ISLA_Z); m.castShadow = false; return m; };
   isla.add(
@@ -166,15 +175,15 @@ function arrancar(raiz) {
 
   const asfalto = mat(0x2f3136);
   const calle = (w, d, x, z) => { const c = caja(w, 0.06, d, asfalto, x, 0.03, z); c.castShadow = false; return c; };
-  const ZA = 1.6, ZB = 3.8, XE = 10.4;      // carriles de la avenida (ida y vuelta) y vueltas en U
-  const ZM = -2.9, Z0 = -6.75;              // calles entre filas de edificios
-  const XC = [-8.6, -4.4, 0, 4.4, 8.6];     // calles transversales
+  const ZA = 1.6, ZB = 3.8, XE = 13.0;      // carriles de la avenida (ida y vuelta) y vueltas en U
+  const ZM = -6.1, ZF = -10.6;              // calle entre las dos filas de manzanas y calle del fondo
+  const XC = [-7.1, 0, 7.1];                // calles transversales
 
   isla.add(calle(ISLA_W, 3.6, 0, (ZA + ZB) / 2));                       // avenida
-  isla.add(calle(ISLA_W, 1.0, 0, ZM), calle(ISLA_W, 1.4, 0, Z0));       // calles entre filas
+  isla.add(calle(ISLA_W, 1.2, 0, ZM), calle(ISLA_W, 1.2, 0, ZF));       // calles entre manzanas
   const zc0 = ISLA.zMin + 0.3, zc1 = 0.9;                                // cruces hacia el fondo
   for (const x of XC) isla.add(calle(1.1, zc1 - zc0, x, (zc0 + zc1) / 2));
-  for (const x of [-4.4, 4.4]) isla.add(calle(1.1, ISLA.zMax - 0.3 - 4.5, x, (ISLA.zMax - 0.3 + 4.5) / 2)); // cruces al frente
+  for (const x of [-7.1, 7.1]) isla.add(calle(1.1, ISLA.zMax - 0.3 - 4.5, x, (ISLA.zMax - 0.3 + 4.5) / 2)); // cruces al frente
 
   /* Camellón arbolado entre los dos sentidos de la avenida */
   const camellon = caja(ISLA_W - 1.4, 0.1, 0.5, mat(0x9ad27a), 0, 0.08, (ZA + ZB) / 2);
@@ -189,8 +198,8 @@ function arrancar(raiz) {
       isla.add(r);
     }
   };
-  rayas(ZM, -11.4, 11.4, 1.3);
-  rayas(Z0, -11.4, 11.4, 1.3);
+  rayas(ZM, -13.4, 13.4, 1.3);
+  rayas(ZF, -13.4, 13.4, 1.3);
   escena.add(isla);
 
   /* ---------- Edificios (uno por agente) ---------- */
@@ -546,9 +555,10 @@ function arrancar(raiz) {
     porClave[clave] = b;
   }
 
-  /* ---------- Edificios de relleno: la ciudad alrededor de los agentes ---------- */
+  /* ---------- Edificios de relleno: varios por manzana, alrededor de los agentes ---------- */
   const PASTEL = [0xcfd8dc, 0xd7ccc8, 0xc5cae9, 0xb2dfdb, 0xffe0b2, 0xf0f4c3, 0xf8bbd0, 0xbbdefb];
   const posVentanas = [];
+  let colorearVentanas = () => {};
   const casas = [];
   const TOLDOS = [0xef4444, 0x22c55e, 0x3b82f6, 0xf59e0b];
   let nToldo = 0;
@@ -570,7 +580,7 @@ function arrancar(raiz) {
       }
     }
     /* Detalles: puerta, toldo en comercios, equipo en azoteas, chimenea en casas */
-    g.add(caja(0.42, 0.62, 0.05, mat(0x546e7a), 0, 0.31, d / 2 + 0.03));
+    g.add(caja(Math.min(0.42, w * 0.4), 0.62, 0.05, mat(0x546e7a), 0, 0.31, d / 2 + 0.03));
     if (tipo === 'plano') {
       const toldo = caja(w * 0.8, 0.06, 0.45, mat(TOLDOS[nToldo++ % TOLDOS.length]), 0, 0.9, d / 2 + 0.22);
       toldo.rotation.x = 0.28;
@@ -590,29 +600,76 @@ function arrancar(raiz) {
       for (let c = 0; c < colsX; c++) posVentanas.push([x + w / 2 + 0.02, y, z - d / 2 + (d / colsX) * (c + 0.5), 0.05, 0.42, 0.32]);
     }
   }
-  [
-    /* fila del fondo: el "skyline" */
-    [-10.4, -8.9, 2.2, 2.2, 4.2, 'plano'], [-6.6, -8.9, 2.4, 2.2, 3.0, 'casa'], [-2.2, -8.9, 2.4, 2.2, 5.6, 'torre'],
-    [2.2, -8.9, 2.4, 2.2, 3.8, 'plano'], [6.6, -8.9, 2.4, 2.2, 5.0, 'torre'], [10.4, -8.9, 2.2, 2.2, 3.0, 'casa'],
-    /* flancos, alineados con las dos filas de agentes */
-    [-10.4, -1.2, 2.2, 2.2, 2.6, 'plano'], [-10.4, -4.6, 2.2, 2.2, 3.6, 'torre'],
-    [10.4, -1.2, 2.2, 2.2, 3.0, 'plano'], [10.4, -4.6, 2.2, 2.2, 2.4, 'casa'],
-    /* frente de la avenida: bajos, para no tapar a los agentes */
-    [-10.4, 6.2, 2.2, 1.8, 1.6, 'casa'], [-6.6, 6.2, 2.4, 1.8, 1.9, 'plano'],
-    [6.6, 6.2, 2.4, 1.8, 1.8, 'casa'], [10.4, 6.2, 2.2, 1.8, 1.6, 'casa'],
-  ].forEach(([x, z, w, d, h, tipo], i) => relleno(x, z, w, d, h, PASTEL[(i * 3) % PASTEL.length], tipo));
+
+  /* Azar con semilla fija: la ciudad es siempre la misma */
+  let semillaCiudad = 20261123;
+  const azarCiudad = () => {
+    semillaCiudad = (semillaCiudad + 0x6D2B79F5) | 0;
+    let t = Math.imul(semillaCiudad ^ (semillaCiudad >>> 15), 1 | semillaCiudad);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+  /* Parte un tramo de fachada en lotes de ancho variable */
+  const partir = (xa, xb) => {
+    const lotes = [];
+    let x = xa;
+    while (xb - x > 0.9) {
+      const resto = xb - x;
+      let w = 1.3 + azarCiudad() * 1.0;
+      if (resto - w < 1.2) w = resto;          // el sobrante se absorbe en el último lote
+      w = Math.min(w, 2.9);
+      lotes.push([x + w / 2, w - 0.15]);
+      x += w;
+    }
+    return lotes;
+  };
+  const lote = (cx, w, zc, d, hMin, hMax) => {
+    const h = hMin + azarCiudad() * (hMax - hMin);
+    const r = azarCiudad();
+    let tipo = 'plano';
+    if (h >= 3.4 && r < 0.45) tipo = 'torre';
+    else if (h <= 2.5 && w <= 2.5 && r < 0.4) tipo = 'casa';
+    relleno(cx, zc, w, d, h, PASTEL[Math.floor(azarCiudad() * PASTEL.length)], tipo);
+  };
+
+  /* Cada manzana tiene dos filas de edificios (delantera y trasera) y, detrás, una fila de skyline.
+     En cada fila un lote de 2,6 m queda reservado para un agente; el resto se llena de edificios. */
+  const BLOQUES = [[-13.65, -7.65], [-6.55, -0.55], [0.55, 6.55], [7.65, 13.65]];
+  const LADOS = [['i', 'd'], ['d', 'i'], ['i', 'd'], ['d', 'i']]; // lado del agente: [fila delantera, fila trasera]
+  BLOQUES.forEach(([x0, x1], k) => {
+    [[0, -1.2, 1.5, 2.8], [1, -3.8, 2.2, 4.2]].forEach(([fila, zc, hMin, hMax]) => {
+      const libre = LADOS[k][fila] === 'i' ? [x0 + 3.1, x1 - 0.3] : [x0 + 0.3, x1 - 3.1];
+      partir(libre[0], libre[1]).forEach(([cx, w]) => lote(cx, w, zc, 2.2, hMin, hMax));
+    });
+    partir(x0 + 0.3, x1 - 0.3).forEach(([cx, w]) => lote(cx, w, -8.2, 2.2, 3.4, 6.0)); // fila del fondo
+  });
+  /* Frente sur de la avenida: casas y comercios bajos, para no tapar a los agentes */
+  [[-13.65 + 0.3, -7.65 - 0.3], [-6.55 + 0.3, -3.9], [3.9, 6.55 - 0.3], [7.65 + 0.3, 13.65 - 0.3]].forEach(([xa, xb]) => {
+    partir(xa, xb).forEach(([cx, w]) => lote(cx, w, 6.2, 1.8, 1.3, 2.4));
+  });
+
   {
     const im = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 1, 1), new THREE.MeshBasicMaterial({ color: 0xffffff }), posVentanas.length);
     const m4 = new THREE.Matrix4(), pos = new THREE.Vector3(), esc = new THREE.Vector3(), q = new THREE.Quaternion(), col = new THREE.Color();
     let semilla = 7;
     const azar = () => { semilla = (semilla * 16807) % 2147483647; return semilla / 2147483647; };
-    const COL_OSC = [0x2a3944, 0x24323b, 0x33444f], COL_LUZ = [0xffe29a, 0xfff3c4, 0xffd36e];
+    const COL_OSC = [0x2a3944, 0x24323b, 0x33444f], COL_NOCHE = [0x131a21, 0x10161c, 0x18212a], COL_LUZ = [0xffe29a, 0xfff3c4, 0xffd36e];
+    const sorteo = [];
     posVentanas.forEach((v, i) => {
       pos.set(v[0], v[1], v[2]); esc.set(v[3], v[4], v[5]);
       im.setMatrixAt(i, m4.compose(pos, q, esc));
-      const lista = azar() < 0.3 ? COL_LUZ : COL_OSC;
-      im.setColorAt(i, col.setHex(lista[Math.floor(azar() * lista.length)]));
+      sorteo.push([azar(), Math.floor(azar() * 3)]);
     });
+    /* De día casi todas apagadas; al caer la noche se van encendiendo una a una */
+    colorearVentanas = (n) => {
+      const umbral = 0.04 + 0.66 * n;
+      sorteo.forEach(([r, k], i) => {
+        const c = r < umbral ? COL_LUZ[k] : (n > 0.5 ? COL_NOCHE[k] : COL_OSC[k]);
+        im.setColorAt(i, col.setHex(c));
+      });
+      im.instanceColor.needsUpdate = true;
+    };
+    colorearVentanas(0);
     escena.add(im);
   }
 
@@ -626,12 +683,12 @@ function arrancar(raiz) {
     const c2 = sombras(new THREE.Mesh(new THREE.ConeGeometry(0.4 * s, 0.8 * s, 6), mat(color)));
     c2.position.y = 1.5 * s;
     g.add(c1, c2);
-    g.position.set(x, 0, z);
+    g.position.set(x, 0.05, z);
     escena.add(g);
   }
   function arbusto(x, z, s = 1, color = 0xff8fab) {
     const m = sombras(new THREE.Mesh(new THREE.IcosahedronGeometry(0.4 * s, 0), mat(color)));
-    m.position.set(x, 0.3 * s, z);
+    m.position.set(x, 0.3 * s + 0.05, z);
     escena.add(m);
   }
   let chorro;
@@ -646,13 +703,15 @@ function arrancar(raiz) {
     chorro.position.set(0, 1.15, 6.4);
     escena.add(chorro);
   }
-  for (let x = -9; x <= 9.1; x += 3) arbol(x, (ZA + ZB) / 2, 0.5, 0x2fbf71);        // camellón
-  [[-3.2, 5.6, 0.9], [3.2, 5.6, 0.9, 0x7bd88f], [-3.2, 7.2, 0.8, 0x7bd88f], [3.2, 7.2, 0.8],
-    [-11.5, -8, 1.0], [-11.5, -3, 1.1, 0x7bd88f], [-11.5, 3, 1.0], [11.5, -8, 1.1, 0x7bd88f], [11.5, -3, 1.0], [11.5, 3, 1.1, 0x7bd88f],
-    [-8.6, 6.4, 0.9], [8.6, 6.4, 0.9, 0x7bd88f]]
+  for (let x = -12; x <= 12.1; x += 3) arbol(x, (ZA + ZB) / 2, 0.5, 0x2fbf71);        // camellón
+  [[-3.2, 5.6, 0.9], [3.2, 5.6, 0.9, 0x7bd88f], [-3.2, 7.2, 0.8, 0x7bd88f], [3.2, 7.2, 0.8]]
+    .forEach(([x, z, s, c]) => arbol(x, z, s, c));
+  /* patios traseros de la fila del fondo y callejones entre filas */
+  [[-11.2, -9.6, 0.7], [-5.6, -9.6, 0.7, 0x7bd88f], [-1.9, -9.6, 0.7], [3.6, -9.6, 0.7, 0x7bd88f], [9.8, -9.6, 0.7]]
     .forEach(([x, z, s, c]) => arbol(x, z, s, c));
   [[-2.4, 7.4, 0.7, 0xffd166], [2.4, 7.4, 0.7], [-2.4, 5.4, 0.6], [2.4, 5.4, 0.6, 0xffd166],
-    [-5.2, 0.4, 0.6, 0xffd166], [5.2, 0.4, 0.6], [-0.7, 0.4, 0.6], [0.7, 0.4, 0.6, 0xffd166]]
+    [-10.4, -2.5, 0.5, 0xffd166], [-1.3, -2.5, 0.5], [3.9, -2.5, 0.5, 0xffd166], [10.0, -2.5, 0.5],
+    [-8.6, -9.6, 0.6], [1.0, -9.6, 0.6, 0xffd166], [7.0, -9.6, 0.6]]
     .forEach(([x, z, s, c]) => arbusto(x, z, s, c));
 
   /* Buzón = la Bandeja por donde entra el CV */
@@ -661,13 +720,27 @@ function arrancar(raiz) {
     g.add(caja(0.1, 0.7, 0.1, mat(0x4b5563), 0, 0.35, 0));
     g.add(caja(0.55, 0.36, 0.38, mat(0x3b82f6), 0, 0.85, 0));
     g.add(caja(0.06, 0.3, 0.06, mat(0xff6b6b), 0.32, 1.0, 0.1));
-    g.position.set(-11.4, 0, 0.4);
+    g.position.set(-13.3, 0.1, 0.4);
     g.rotation.y = Math.PI / 4;
     escena.add(g);
   }
 
   /* ---------- Vehículos y rutas ---------- */
-  function construirCoche(color, escala = 1) {
+  const matFaro = new THREE.MeshLambertMaterial({ color: 0xfff6c8, emissive: 0xfff0a0, emissiveIntensity: 0.2 });
+  const matHazCoche = new THREE.MeshBasicMaterial({
+    map: gradiente(128, 64, (c, w, h) => {
+      const gx = c.createLinearGradient(0, 0, w, 0);
+      gx.addColorStop(0, 'rgba(255,255,255,0.9)');
+      gx.addColorStop(1, 'rgba(255,255,255,0)');
+      c.fillStyle = gx; c.fillRect(0, 0, w, h);
+      const gy = c.createLinearGradient(0, 0, 0, h);
+      gy.addColorStop(0, 'rgba(0,0,0,0)'); gy.addColorStop(0.5, 'rgba(0,0,0,1)'); gy.addColorStop(1, 'rgba(0,0,0,0)');
+      c.globalCompositeOperation = 'destination-in';
+      c.fillStyle = gy; c.fillRect(0, 0, w, h);
+    }),
+    color: 0xfff2b0, transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending,
+  });
+  function construirCoche(color, escala = 1, faros = false) {
     const g = new THREE.Group();
     g.add(caja(1.0, 0.4, 0.58, mat(color), -0.1, 0.4, 0));
     g.add(caja(0.42, 0.34, 0.54, mat(0xf5f0e6), 0.5, 0.37, 0));
@@ -677,6 +750,13 @@ function arrancar(raiz) {
       const r = cilindro(0.14, 0.14, 0.1, 8, rueda, x, 0.14, z);
       r.rotation.x = Math.PI / 2;
       g.add(r);
+    }
+    if (faros) {
+      for (const z of [-0.18, 0.18]) g.add(caja(0.04, 0.07, 0.1, matFaro, 0.74, 0.33, z));
+      const haz = new THREE.Mesh(new THREE.PlaneGeometry(2.0, 0.9), matHazCoche);
+      haz.rotation.x = -Math.PI / 2;
+      haz.position.set(1.75, 0.03, 0);
+      g.add(haz);
     }
     g.scale.setScalar(escala);
     return g;
@@ -710,7 +790,7 @@ function arrancar(raiz) {
   }
 
   /* La camioneta del CV: su paquete cambia de color con cada agente */
-  const van = construirCoche(0xff6b6b);
+  const van = construirCoche(0xff6b6b, 1, true);
   const COLORES_PAQUETE = [0xf5f0e6, ...RECORRIDO.map((c) => AGENTES[c].color)];
   const paquete = caja(0.46, 0.3, 0.42, new THREE.MeshLambertMaterial({ color: COLORES_PAQUETE[0] }), -0.25, 0.77, 0);
   van.add(paquete);
@@ -765,8 +845,8 @@ function arrancar(raiz) {
 
   /* Tráfico ambiente: coches que circulan por las calles entre las manzanas */
   const trafico = [
-    { coche: construirCoche(0x3b82f6, 0.85), ruta: crearRuta([[-8.6, ZM], [-4.4, ZM], [-4.4, Z0], [-8.6, Z0]]), d: 1.0, v: 1.9 },
-    { coche: construirCoche(0xf59e0b, 0.85), ruta: crearRuta([[4.4, Z0], [0, Z0], [0, ZM], [4.4, ZM]]), d: 3.5, v: 2.2 },
+    { coche: construirCoche(0x3b82f6, 0.85, true), ruta: crearRuta([[-7.1, ZM], [-0.25, ZM], [-0.25, ZF], [-7.1, ZF]]), d: 1.0, v: 1.9 },
+    { coche: construirCoche(0xf59e0b, 0.85, true), ruta: crearRuta([[7.1, ZF], [0.25, ZF], [0.25, ZM], [7.1, ZM]]), d: 3.5, v: 2.2 },
   ];
   trafico.forEach((c) => escena.add(c.coche));
   function colocarTrafico(dt, forzar) {
@@ -791,13 +871,13 @@ function arrancar(raiz) {
     m.castShadow = false;
     escena.add(m);
   };
-  const COLS = [[-12, -9.15], [-8.05, -4.95], [-3.85, -0.55], [0.55, 3.85], [4.95, 8.05], [9.15, 12]];
-  for (const [x0, x1] of COLS) for (const [z0, z1] of [[-10.3, -7.45], [-6.05, -3.4], [-2.4, 0.9]]) pad(x0, x1, z0, z1);
-  for (const [x0, x1] of [[-12, -4.95], [-3.85, 3.85], [4.95, 12]]) pad(x0, x1, 4.5, 7.6);
+  const COLS = [[-13.65, -7.65], [-6.55, -0.55], [0.55, 6.55], [7.65, 13.65]];
+  for (const [x0, x1] of COLS) for (const [z0, z1] of [[-9.9, -6.7], [-5.5, 0.9]]) pad(x0, x1, z0, z1);
+  for (const [x0, x1] of [[-13.65, -7.65], [-6.55, 6.55], [7.65, 13.65]]) pad(x0, x1, 4.5, 8.0);
 
   /* Cebras sobre la avenida, en los cruces */
   const blanco = mat(0xf5f0e6);
-  for (const cx of [-8.6, -4.4, 4.4, 8.6]) {
+  for (const cx of [-7.1, 0, 7.1]) {
     for (let z = 1.15; z <= 4.3; z += 0.42) {
       const b = caja(0.9, 0.02, 0.24, blanco, cx, 0.07, z);
       b.castShadow = false; b.receiveShadow = false;
@@ -805,6 +885,14 @@ function arrancar(raiz) {
     }
   }
 
+  const texHalo = gradiente(64, 64, (c, w, h) => {
+    const g = c.createRadialGradient(w / 2, h / 2, 0, w / 2, h / 2, w / 2);
+    g.addColorStop(0, 'rgba(255,255,255,0.95)');
+    g.addColorStop(0.35, 'rgba(255,255,255,0.35)');
+    g.addColorStop(1, 'rgba(255,255,255,0)');
+    c.fillStyle = g; c.fillRect(0, 0, w, h);
+  });
+  const halos = [];
   const metal = mat(0x374151);
   const madera = mat(0x92400e);
   const lampara = new THREE.MeshLambertMaterial({ color: 0xfff3b0, emissive: 0xffd166, emissiveIntensity: 0.9 });
@@ -815,12 +903,17 @@ function arrancar(raiz) {
     const f = new THREE.Mesh(new THREE.SphereGeometry(0.09, 6, 4), lampara);
     f.position.set(0.3, 1.35, 0);
     g.add(f);
+    const halo = new THREE.Sprite(new THREE.SpriteMaterial({ map: texHalo, color: 0xffd166, transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending }));
+    halo.scale.set(1.7, 1.7, 1);
+    halo.position.set(0.3, 1.35, 0);
+    g.add(halo);
+    halos.push(halo);
     g.position.set(x, PAD, z);
     g.rotation.y = giro;
     escena.add(g);
   }
-  [-10.8, -6.5, -2.4, 6.5, 10.8].forEach((x) => farola(x, 0.78, -Math.PI / 2));   // acera norte, brazo hacia la avenida
-  [-9.8, -6.6, -2.4, 2.4, 6.6, 9.8].forEach((x) => farola(x, 4.72, Math.PI / 2)); // acera sur
+  [-12.6, -9.4, -5.4, -2.4, 2.4, 5.4, 9.4, 12.6].forEach((x) => farola(x, 0.78, -Math.PI / 2));   // acera norte, brazo hacia la avenida
+  [-12.6, -9.4, -4.8, 4.8, 9.4, 12.6].forEach((x) => farola(x, 4.72, Math.PI / 2));              // acera sur
 
   function banco(x, z, giro) {
     const g = new THREE.Group();
@@ -831,15 +924,15 @@ function arrancar(raiz) {
     escena.add(g);
   }
   banco(-2.5, 6.4, Math.PI / 2); banco(2.5, 6.4, -Math.PI / 2); banco(0, 5.3, 0); banco(0, 7.5, Math.PI);
-  banco(-8.0, 0.42, 0); banco(8.0, 4.95, Math.PI);
+  banco(-10.9, 0.42, 0); banco(10.9, 4.95, Math.PI); banco(5.0, 0.42, 0);
 
   const verde = mat(0x15803d);
-  [[-7.4, 0.7], [-1.2, 0.7], [9.6, 0.7], [-3.1, 4.9], [5.6, 4.9]].forEach(([x, z]) => {
+  [[-11.4, 0.7], [1.6, 0.7], [11.4, 0.7], [-5.6, 4.9], [6.2, 4.9]].forEach(([x, z]) => {
     escena.add(cilindro(0.1, 0.09, 0.3, 6, verde, x, PAD + 0.15, z));
     escena.add(cilindro(0.11, 0.11, 0.04, 6, metal, x, PAD + 0.32, z));
   });
   const rojoHid = mat(0xdc2626);
-  [[-5.6, 0.75], [5.3, 4.75], [-10.0, 4.75]].forEach(([x, z]) => {
+  [[-8.4, 0.75], [8.6, 4.75], [-11.0, 4.75]].forEach(([x, z]) => {
     escena.add(cilindro(0.07, 0.08, 0.22, 6, rojoHid, x, PAD + 0.11, z));
     escena.add(cilindro(0.04, 0.04, 0.08, 6, rojoHid, x, PAD + 0.26, z));
   });
@@ -855,16 +948,16 @@ function arrancar(raiz) {
     panel.castShadow = false;
     g.add(panel);
     g.add(caja(0.9, 0.06, 0.2, madera, 0, 0.3, -0.12));
-    g.position.set(2.6, PAD, 0.45);
+    g.position.set(-4.0, PAD, 0.45);
     escena.add(g);
     const senal = new THREE.Group();
     senal.add(cilindro(0.025, 0.025, 1.3, 5, metal, 0, 0.65, 0), caja(0.26, 0.26, 0.03, mat(0x2563eb), 0, 1.35, 0));
-    senal.position.set(1.6, PAD, 0.75);
+    senal.position.set(-3.0, PAD, 0.75);
     escena.add(senal);
   }
 
   /* Coches estacionados junto a las aceras */
-  [[-10.0, 1.08, 0xa855f7, 0], [5.6, 1.08, 0xef4444, 0], [-6.0, 4.28, 0x14b8a6, Math.PI], [1.5, 4.28, 0xe5e7eb, Math.PI], [7.5, 4.28, 0x3b82f6, Math.PI]]
+  [[-11.0, 1.08, 0xa855f7, 0], [6.0, 1.08, 0xef4444, 0], [-9.0, 4.28, 0x14b8a6, Math.PI], [1.5, 4.28, 0xe5e7eb, Math.PI], [10.2, 4.28, 0x3b82f6, Math.PI]]
     .forEach(([x, z, c, giro]) => {
       const coche = construirCoche(c, 0.78);
       coche.position.set(x, 0.06, z);
@@ -921,20 +1014,21 @@ function arrancar(raiz) {
   const quietos = []; // esperan, conversan
   const camina = (i, x0, z0, x1, z1, vel, fase) => gente.push({ o: persona(i), x0, z0, x1, z1, vel, fase, largo: Math.hypot(x1 - x0, z1 - z0) });
   /* acera norte, acera sur, cebras */
-  camina(0, -11, 0.35, 11, 0.35, 0.7, 0.0);
-  camina(3, 11, 0.62, -11, 0.62, 0.55, 0.3);
-  camina(5, -9, 0.48, -1, 0.48, 0.45, 0.6);
-  camina(1, 3.6, 0.5, 11, 0.5, 0.6, 0.1);
-  camina(6, -11, 4.85, -5.5, 4.85, 0.5, 0.2);
-  camina(2, 4.5, 4.85, 11, 4.85, 0.65, 0.5);
-  camina(4, -5, 5.0, -3.9, 5.0, 0.4, 0.0);
-  camina(7, -4.4, 1.0, -4.4, 4.45, 0.6, 0.2);
-  camina(1, 8.6, 4.45, 8.6, 1.0, 0.5, 0.7);
-  camina(3, 4.4, 1.0, 4.4, 4.45, 0.55, 0.9);
+  camina(0, -13, 0.35, 13, 0.35, 0.7, 0.0);
+  camina(3, 13, 0.62, -13, 0.62, 0.55, 0.3);
+  camina(5, -12, 0.48, -6, 0.48, 0.45, 0.6);
+  camina(1, 1, 0.5, 12, 0.5, 0.6, 0.1);
+  camina(6, -13, 4.85, -8, 4.85, 0.5, 0.2);
+  camina(2, 8, 4.85, 13, 4.85, 0.65, 0.5);
+  camina(4, -6, 5.0, -4, 5.0, 0.4, 0.0);
+  camina(7, -7.1, 1.0, -7.1, 4.45, 0.6, 0.2);
+  camina(1, 7.1, 4.45, 7.1, 1.0, 0.5, 0.7);
+  camina(3, 0, 1.0, 0, 4.45, 0.55, 0.9);
+  camina(5, 10, 4.9, 12.5, 4.9, 0.45, 0.4);
   /* plaza */
   [[0, 1.55, 0.35], [2.1, 1.55, 0.35], [4.2, 1.9, -0.3]].forEach(([a0, r, w], k) => rondas.push({ o: persona(k + 2), a0, r, w }));
   /* parada de autobús y plaza: personas esperando */
-  [[2.3, 0.3, 2], [2.85, 0.45, 5], [-1.1, 5.55, 0], [1.2, 7.35, 3], [-3.0, 7.2, 6]].forEach(([x, z, i], k) => {
+  [[-4.3, 0.3, 2], [-3.75, 0.45, 5], [-1.1, 5.55, 0], [1.2, 7.35, 3], [-3.0, 7.2, 6]].forEach(([x, z, i], k) => {
     const o = persona(i + k);
     o.position.set(x, PAD, z);
     o.rotation.y = k < 2 ? -Math.PI / 2 : (k === 2 ? -Math.PI / 2 : Math.PI);
@@ -957,7 +1051,7 @@ function arrancar(raiz) {
     }
     g.traverse((o) => { o.castShadow = false; });
     escena.add(g);
-    pajaros.push({ g, alas, r: 9 + (i % 3) * 2.4, y: 6.8 + (i % 2) * 1.3, w: (0.16 + (i % 3) * 0.05) * (i % 2 ? 1 : -1), a0: i * 1.05 });
+    pajaros.push({ g, alas, r: 11 + (i % 3) * 2.6, y: 7.2 + (i % 2) * 1.3, w: (0.14 + (i % 3) * 0.04) * (i % 2 ? 1 : -1), a0: i * 1.05 });
   }
   const humo = [];
   const geoHumo = new THREE.IcosahedronGeometry(0.12, 0);
@@ -988,7 +1082,7 @@ function arrancar(raiz) {
     }
     for (const p of pajaros) {
       const a = p.a0 + t * p.w;
-      p.g.position.set(Math.cos(a) * p.r, p.y + Math.sin(t * 0.8 + p.a0) * 0.3, -1.4 + Math.sin(a) * p.r * 0.8);
+      p.g.position.set(Math.cos(a) * p.r, p.y + Math.sin(t * 0.8 + p.a0) * 0.3, -1.6 + Math.sin(a) * p.r * 0.8);
       const sg = Math.sign(p.w);
       p.g.rotation.y = Math.atan2(-Math.cos(a) * 0.8 * sg, -Math.sin(a) * sg);
       const aleteo = Math.sin(t * 9 + p.a0 * 3) * 0.7;
@@ -1007,6 +1101,88 @@ function arrancar(raiz) {
     }
   }
   vidaUrbana(0);
+
+  /* ---------- Ciclo de día y noche ---------- */
+  const elAstro = raiz.querySelector('[data-ciudad-astro]');
+  const elEstrellas = raiz.querySelector('[data-ciudad-estrellas]');
+  const elHora = raiz.querySelector('[data-ciudad-hora]');
+  const botonesHora = [...raiz.querySelectorAll('[data-hora]')];
+  const CICLO = 90;                                          // segundos que dura un día completo
+  const OBJETIVO_HORA = { dia: 0.25, atardecer: 0.49, noche: 0.75 }; // 0 = amanecer, 0.25 = mediodía, 0.5 = ocaso
+  let hora = reduce ? 0.25 : 0.2;
+  let modoHora = reduce ? 'dia' : 'auto';
+  let noche = 0;
+  let nUlt = -1;
+  let nombreHora = '';
+  const smooth = (a, b, x) => { const u = Math.min(Math.max((x - a) / (b - a), 0), 1); return u * u * (3 - 2 * u); };
+  const C = (h) => new THREE.Color(h);
+  /* Paletas: [día, hora dorada, noche] */
+  const PAL = {
+    cieloA: [C(0x6bb7e8), C(0xe9835a), C(0x070b1d)],
+    cieloB: [C(0xcfeaff), C(0xffd2a0), C(0x1b2a55)],
+    sol: [C(0xffffff), C(0xffb26b), C(0x8fa8ff)],
+    hemiC: [C(0xffffff), C(0xffd9b0), C(0x5b6cff)],
+    hemiG: [C(0xc9d3b8), C(0xb89a7a), C(0x1a2040)],
+  };
+  const tmpColor = new THREE.Color();
+  const mezcla = (arr, g, n, out) => out.copy(arr[0]).lerp(arr[1], g).lerp(arr[2], n);
+
+  function avanzarHora(dt) {
+    if (modoHora === 'auto') { if (!reduce) hora = (hora + dt / CICLO) % 1; return; }
+    const meta = OBJETIVO_HORA[modoHora];
+    const falta = (meta - hora + 1) % 1;
+    if (reduce || falta < 0.0015 || falta > 0.9985) { hora = meta; return; }
+    hora = (hora + Math.min(falta, dt * 0.2)) % 1;
+  }
+
+  function aplicarHora() {
+    const ang = hora * Math.PI * 2;
+    const s = Math.sin(ang);
+    const n = 1 - smooth(-0.18, 0.12, s);              // cuánta noche hay
+    const g = 1 - smooth(0, 0.4, Math.abs(s + 0.05));   // cuánta hora dorada hay
+    noche = n;
+
+    /* El sol y la luna recorren el mismo arco; cerca del horizonte su luz se apaga para que el cambio no se note */
+    const psi = ang % Math.PI;
+    const sp = Math.sin(psi);
+    sol.position.set(28 * Math.cos(psi), 28 * sp + 4, 12);
+    mezcla(PAL.sol, g, n, sol.color);
+    sol.intensity = ((2.6 * (1 - g) + 1.8 * g) * (1 - n) + 0.6 * n) * smooth(0, 0.1, sp);
+    mezcla(PAL.hemiC, g, n, hemi.color);
+    mezcla(PAL.hemiG, g, n, hemi.groundColor);
+    hemi.intensity = (1.5 * (1 - g) + 1.2 * g) * (1 - n) + 0.5 * n;
+
+    /* Cielo, estrellas y astro (HTML detrás del lienzo transparente) */
+    escena3d.style.setProperty('--cielo-a', '#' + mezcla(PAL.cieloA, g, n, tmpColor).getHexString());
+    escena3d.style.setProperty('--cielo-b', '#' + mezcla(PAL.cieloB, g, n, tmpColor).getHexString());
+    elEstrellas.style.opacity = (n * n).toFixed(3);
+    const esDia = hora < 0.5;
+    const prog = (esDia ? hora : hora - 0.5) / 0.5;
+    elAstro.classList.toggle('is-luna', !esDia);
+    elAstro.style.left = (8 + 84 * prog).toFixed(2) + '%';
+    elAstro.style.top = (82 - 64 * Math.sin(Math.PI * prog)).toFixed(2) + '%';
+    elAstro.style.opacity = Math.min(1, Math.sin(Math.PI * prog) * 3).toFixed(3);
+
+    /* La ciudad se enciende de noche */
+    lampara.emissiveIntensity = 0.15 + n * 1.5;
+    for (const h of halos) h.material.opacity = n * 0.75;
+    matFaro.emissiveIntensity = 0.2 + n * 1.6;
+    matHazCoche.opacity = n * 0.55;
+    for (const pj of pajaros) pj.g.visible = n < 0.55;
+    if (Math.abs(n - nUlt) > 0.01) { colorearVentanas(n); nUlt = n; }
+
+    const nombre = n > 0.55 ? 'Noche' : (g > 0.45 ? (hora > 0.75 || hora < 0.25 ? 'Amanecer' : 'Atardecer') : 'Día');
+    if (nombre !== nombreHora) { nombreHora = nombre; elHora.textContent = nombre; }
+  }
+
+  const sincronizarHora = () => botonesHora.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.hora === modoHora)));
+  botonesHora.forEach((b) => b.addEventListener('click', () => {
+    modoHora = b.dataset.hora;
+    sincronizarHora();
+    if (!corriendo) frame(0.016);
+  }));
+  sincronizarHora();
+  aplicarHora();
 
   /* ---------- Popover e interacción ---------- */
   let hover = null;
@@ -1130,6 +1306,8 @@ function arrancar(raiz) {
   let t = 0;
   function frame(dt) {
     t += dt;
+    avanzarHora(dt);
+    aplicarHora();
     const k = reduce ? 1 : 1 - Math.exp(-dt * 10);
     if (!reduce) pasoVan(dt);
     colocarVan(dt, reduce);
@@ -1146,7 +1324,7 @@ function arrancar(raiz) {
       b.g.position.y = b.elev * 0.2;
       const brillo = 0.1 * b.elev + 0.22 * b.activo;
       for (const m of b.cuerpo) m.emissiveIntensity = brillo;
-      const base = b.luzBase !== undefined ? b.luzBase : 0.12;
+      const base = (b.luzBase !== undefined ? b.luzBase : 0.12) + noche * 0.9;
       for (const m of b.luces) m.emissiveIntensity = base + b.activo * 1.0 + b.elev * 0.35;
       b.anima(t, dt, b.activo, b.elev);
     }
@@ -1162,8 +1340,8 @@ function arrancar(raiz) {
     anchoPx = w; altoPx = h;
     renderer.setSize(w, h, false);
     const asp = w / h;
-    let hh = 11.4, hw = hh * asp;
-    if (hw < 16.6) { hw = 16.6; hh = hw / asp; }
+    let hh = 12.8, hw = hh * asp;
+    if (hw < 18.6) { hw = 18.6; hh = hw / asp; }
     Object.assign(camara, { left: -hw, right: hw, top: hh, bottom: -hh });
     camara.updateProjectionMatrix();
     /* En pantallas chicas el popover no flota: se acopla debajo del lienzo */
