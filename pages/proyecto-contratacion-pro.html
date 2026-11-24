@@ -77,6 +77,44 @@
     .cs-nnl h3 { font-size: 1rem; letter-spacing: .5px; }
     .cs-nnl ul { padding-left: 1.1rem; margin: 0; }
     .cs-nnl li { color: #a8a49c; font-size: .9rem; margin-bottom: .5rem; }
+    /* Ciudad de agentes (escena Three.js) */
+    .ciudad { margin: 0 0 3rem; border: 1px solid rgba(232,230,224,.12); border-radius: 14px; background: #161a18; overflow: hidden; }
+    .ciudad__escena { position: relative; aspect-ratio: 16 / 10; min-height: 300px; background: radial-gradient(ellipse at 50% 60%, #243229 0%, #161a18 72%); }
+    .ciudad__lienzo { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: pan-y; }
+    .ciudad__hint { position: absolute; left: 1rem; bottom: 1rem; padding: .35rem .8rem; border-radius: 999px; background: rgba(12,12,12,.7); color: #E8E6E0; font-family: "IBM Plex Mono", monospace; font-size: .7rem; letter-spacing: .5px; pointer-events: none; transition: opacity .3s; }
+    .ciudad__hint.is-off { opacity: 0; }
+    /* Popover flotante: lo posiciona el script junto al edificio */
+    .ciudad__pop { --c: #E8FF00; --ax: 50%; position: absolute; left: 0; top: 0; z-index: 2; width: 320px; padding: .95rem 1.1rem 1.05rem; border-radius: 12px; border: 1px solid rgba(232,230,224,.14); border-top: 3px solid var(--c); background: rgba(12,12,12,.94); box-shadow: 0 14px 40px rgba(0,0,0,.5); pointer-events: none; opacity: 0; visibility: hidden; transition: opacity .18s, visibility .18s; }
+    .ciudad__pop.is-on { opacity: 1; visibility: visible; }
+    .ciudad__pop::after { content: ""; position: absolute; left: var(--ax); bottom: -7px; width: 12px; height: 12px; margin-left: -6px; background: rgba(12,12,12,.94); border-right: 1px solid rgba(232,230,224,.14); border-bottom: 1px solid rgba(232,230,224,.14); transform: rotate(45deg); }
+    .ciudad__pop.is-abajo { border-top-color: rgba(232,230,224,.14); border-bottom: 3px solid var(--c); }
+    .ciudad__pop.is-abajo::after { bottom: auto; top: -7px; border: 0; border-left: 1px solid rgba(232,230,224,.14); border-top: 1px solid rgba(232,230,224,.14); }
+    .ciudad__pop-rol { display: block; color: var(--c); font-family: "IBM Plex Mono", monospace; font-size: .66rem; letter-spacing: 2px; text-transform: uppercase; }
+    .ciudad__pop-nombre { display: block; margin: .15rem 0 .55rem; font-family: "Syne", sans-serif; font-weight: 800; font-size: 1.5rem; line-height: 1.1; color: #fff; }
+    .ciudad__pop-etiqueta { margin: .5rem 0 .15rem; color: var(--c); font-family: "IBM Plex Mono", monospace; font-size: .62rem; letter-spacing: 1.5px; text-transform: uppercase; }
+    .ciudad__pop-texto { margin: 0; color: #d3d0c8; font-size: .78rem; line-height: 1.45; }
+    .ciudad__pop-vacio { display: none; }
+    .ciudad__pop.is-der::after, .ciudad__pop.is-izq::after { bottom: auto; top: var(--ay, 50%); margin: -6px 0 0; }
+    .ciudad__pop.is-der::after { left: -7px; border: 0; border-left: 1px solid rgba(232,230,224,.14); border-bottom: 1px solid rgba(232,230,224,.14); }
+    .ciudad__pop.is-izq::after { left: auto; right: -7px; border: 0; border-right: 1px solid rgba(232,230,224,.14); border-top: 1px solid rgba(232,230,224,.14); }
+    .ciudad__pop.is-dock { position: static; width: auto; min-height: 11.5rem; transform: none !important; border: 0; border-top: 3px solid var(--c); border-radius: 0; background: transparent; box-shadow: none; opacity: 1; visibility: visible; pointer-events: auto; }
+    .ciudad__pop.is-dock::after { display: none; }
+    .ciudad__pop.is-dock .ciudad__pop-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: .25rem 1.5rem; }
+    .ciudad__pop.is-dock .ciudad__pop-texto { font-size: .85rem; }
+    .ciudad__pop.is-vacio .ciudad__pop-cols { display: none; }
+    .ciudad__pop.is-vacio .ciudad__pop-vacio { display: block; }
+    .ciudad__barra { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; padding: .85rem 1rem; border-top: 1px solid rgba(232,230,224,.1); }
+    .ciudad__barra-etiqueta { color: #a8a49c; font-family: "IBM Plex Mono", monospace; font-size: .68rem; letter-spacing: 1px; text-transform: uppercase; margin-right: .4rem; }
+    .ciudad__btn { --c: #E8FF00; border: 1px solid var(--c); background: transparent; color: #E8E6E0; border-radius: 999px; padding: .28rem .85rem; font-size: .82rem; cursor: pointer; transition: background .2s, color .2s; }
+    .ciudad__btn:hover, .ciudad__btn:focus-visible, .ciudad__btn[aria-pressed="true"] { background: var(--c); color: #0C0C0C; outline: none; }
+    .ciudad__btn:focus-visible { box-shadow: 0 0 0 3px rgba(232,255,0,.35); }
+    .ciudad__nota { padding: 0 1rem 1rem; margin: 0; color: #a8a49c; font-size: .8rem; }
+    .ciudad__fallback { display: none; padding: 1.25rem; margin: 0; color: #a8a49c; }
+    .ciudad--sin-webgl .ciudad__escena { display: none; }
+    .ciudad--sin-webgl .ciudad__fallback { display: block; }
+    @media (max-width: 767.98px) {
+      .ciudad__escena { aspect-ratio: 4 / 3; min-height: 260px; }
+    }
     @media (max-width: 767.98px) {
       .cs-stats { grid-template-columns: repeat(2, 1fr); }
     }
@@ -327,6 +365,42 @@
           <strong class="text-white">Eco</strong>, que pregunta de vez en cuando si un agente cumplió lo esperado. Los
           plazos y la seguridad (alertas, roles, permisos, historial) son funciones del producto, no agentes con modelo.
         </p>
+
+        <h3 class="h5 fw-semibold mb-3">Ocho agentes, una ciudad</h3>
+        <figure class="ciudad" data-ciudad>
+          <div class="ciudad__escena" data-ciudad-escena>
+            <canvas class="ciudad__lienzo" data-ciudad-lienzo role="img" aria-label="Ciudad isométrica con ocho edificios, uno por agente: Octo, Lupa, Sonda, Radar, Pluma, Ábaco, Faro y Prisma. Una camioneta que representa un CV recorre cuatro de ellos, entre calles, plazas y otros edificios."></canvas>
+            <div class="ciudad__hint" data-ciudad-hint>Pasa el cursor o toca un edificio</div>
+            <div class="ciudad__pop" data-ciudad-pop role="tooltip" aria-hidden="true">
+              <span class="ciudad__pop-rol" data-p-rol></span>
+              <strong class="ciudad__pop-nombre" data-p-nombre></strong>
+              <p class="ciudad__pop-texto ciudad__pop-vacio" data-p-vacio>Cada edificio es un agente de Contratacion.pro. Toca uno para ver qué hace y por qué existe.</p>
+              <div class="ciudad__pop-cols">
+                <div>
+                  <p class="ciudad__pop-etiqueta">Qué hace</p>
+                  <p class="ciudad__pop-texto" data-p-que></p>
+                </div>
+                <div>
+                  <p class="ciudad__pop-etiqueta">Por qué existe</p>
+                  <p class="ciudad__pop-texto" data-p-porque></p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="ciudad__barra" role="group" aria-label="Agentes de la ciudad">
+            <span class="ciudad__barra-etiqueta">Agentes</span>
+            <button type="button" class="ciudad__btn" data-agente="octo" style="--c:#ff7a3d" aria-pressed="false">Octo</button>
+            <button type="button" class="ciudad__btn" data-agente="lupa" style="--c:#14b8a6" aria-pressed="false">Lupa</button>
+            <button type="button" class="ciudad__btn" data-agente="sonda" style="--c:#3b82f6" aria-pressed="false">Sonda</button>
+            <button type="button" class="ciudad__btn" data-agente="radar" style="--c:#8b63d0" aria-pressed="false">Radar</button>
+            <button type="button" class="ciudad__btn" data-agente="pluma" style="--c:#E8FF00" aria-pressed="false">Pluma</button>
+            <button type="button" class="ciudad__btn" data-agente="abaco" style="--c:#f472b6" aria-pressed="false">Ábaco</button>
+            <button type="button" class="ciudad__btn" data-agente="faro" style="--c:#ff5a5a" aria-pressed="false">Faro</button>
+            <button type="button" class="ciudad__btn" data-agente="prisma" style="--c:#38bdf8" aria-pressed="false">Prisma</button>
+          </div>
+          <p class="ciudad__nota">Cada edificio es un agente. La camioneta es un CV: recorre Lupa, Sonda, Radar y Pluma y cambia de color con cada uno. Los otros cuatro trabajan alrededor.</p>
+          <p class="ciudad__fallback">Tu navegador no pudo mostrar la escena 3D. Los ocho agentes son: Octo (asistente), Lupa (lee CVs), Sonda (perfilamiento), Radar (match), Pluma (redacción), Ábaco (análisis), Faro (redescubrimiento) y Prisma (lectura de pruebas). La IA propone y la persona decide.</p>
+        </figure>
 
         <h3 class="h5 fw-semibold mb-3">Un ejemplo: cómo se calcula el match</h3>
         <p class="text-muted cs-lead mb-4">
@@ -744,6 +818,8 @@
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
   <script src="../js/main.js?v=20260810"></script>
+  <script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js" } }</script>
+  <script type="module" src="../js/ciudad-agentes.js?v=20261130"></script>
 
 </body>
 </html>
