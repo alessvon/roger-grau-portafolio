@@ -82,6 +82,7 @@ if (meshCanvas && meshCanvas.getContext) {
   let ACCENT = leeAcento();
   window.matchMedia('(prefers-color-scheme: light)')
     .addEventListener('change', () => { ACCENT = leeAcento(); });
+  document.addEventListener('temachange', () => { ACCENT = leeAcento(); });
 
   let dpr = 1, vw = 0, vh = 0, docH = 0;
   let cols = 0, rows = 0, offsetX = 0, offsetY = SPACING / 2;
@@ -569,9 +570,10 @@ if (window.Puntos) {
   cursor.className = 'figma-cursor';
   cursor.setAttribute('aria-hidden', 'true');
   cursor.innerHTML =
-    '<svg class="figma-cursor__arrow" viewBox="0 0 22 22">' +
-      '<path d="M2 2 L2 18.5 L6.6 14.3 L9.6 20.6 L12.6 19.2 L9.7 13 L16 13 Z" ' +
-      'fill="#E8FF00" stroke="#0C0C0C" stroke-width="1.4" stroke-linejoin="round"/>' +
+    // Flecha triangular de Figma (punta arriba a la izquierda, sin cola)
+    '<svg class="figma-cursor__arrow" viewBox="0 0 26 26">' +
+      '<path transform="translate(1.25 1.25)" d="M0.93 2.18C0.62 1.37 1.42 0.57 2.23 0.88L22.22 8.5C23.07 8.82 23.06 10.02 22.21 10.33L14.17 13.28C13.89 13.38 13.68 13.6 13.6 13.87L10.71 23.32C10.45 24.19 9.23 24.23 8.91 23.39L0.93 2.18Z" ' +
+      'fill="#E8FF00" stroke="#FFFFFF" stroke-width="1.6" stroke-linejoin="round"/>' +
     '</svg>' +
     '<span class="figma-cursor__tag">Yo</span>';
   document.body.appendChild(cursor);
@@ -603,4 +605,48 @@ if (window.Puntos) {
 
   document.addEventListener('pointerdown', () => cursor.classList.add('is-pressing'));
   document.addEventListener('pointerup', () => cursor.classList.remove('is-pressing'));
+})();
+
+
+/* ── 11. Botón de tema claro/oscuro ───────────────────────────── */
+/* Por defecto manda el sistema. Si la persona elige un tema distinto */
+/* al de su sistema, se guarda; si vuelve al del sistema, se olvida    */
+/* la elección y el sitio vuelve a seguir al dispositivo.              */
+(() => {
+  const boton = document.getElementById('theme-toggle');
+  if (!boton) return;
+  const raiz = document.documentElement;
+  const sistemaClaro = window.matchMedia('(prefers-color-scheme: light)');
+
+  const temaSistema = () => (sistemaClaro.matches ? 'light' : 'dark');
+  const temaActual = () => raiz.dataset.theme || temaSistema();
+
+  const pinta = () => {
+    const claro = temaActual() === 'light';
+    boton.innerHTML = `<i class="bi ${claro ? 'bi-moon-stars' : 'bi-sun'}" aria-hidden="true"></i>`;
+    const etiqueta = claro ? 'Cambiar a modo oscuro' : 'Cambiar a modo claro';
+    boton.setAttribute('aria-label', etiqueta);
+    boton.title = etiqueta;
+  };
+
+  boton.addEventListener('click', () => {
+    const nuevo = temaActual() === 'light' ? 'dark' : 'light';
+    try {
+      if (nuevo === temaSistema()) {
+        delete raiz.dataset.theme;
+        localStorage.removeItem('tema');
+      } else {
+        raiz.dataset.theme = nuevo;
+        localStorage.setItem('tema', nuevo);
+      }
+    } catch (e) {
+      raiz.dataset.theme = nuevo;
+    }
+    pinta();
+    document.dispatchEvent(new CustomEvent('temachange'));
+  });
+
+  sistemaClaro.addEventListener('change', pinta);
+  boton.hidden = false;
+  pinta();
 })();

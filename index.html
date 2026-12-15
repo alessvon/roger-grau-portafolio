@@ -40,7 +40,9 @@
   <!-- Google Fonts: Syne + IBM Plex Mono + Libre Baskerville -->
   <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=IBM+Plex+Mono:wght@400;500&family=Libre+Baskerville&display=swap" rel="stylesheet" />
   <!-- Estilos personalizados -->
-  <link rel="stylesheet" href="css/style.css?v=20261215" />
+  <!-- Tema elegido por la persona (si lo hay): se aplica antes de pintar para evitar un destello -->
+  <script>(()=>{try{const t=localStorage.getItem("tema");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}})();</script>
+  <link rel="stylesheet" href="css/style.css?v=20261216" />
 </head>
 
 <body>
@@ -59,6 +61,11 @@
         <a class="navbar-brand" href="index.html">ROGER GRAU</a>
 
         <!-- Botón hamburguesa (mobile) -->
+        <!-- Botón de tema claro/oscuro (main.js lo muestra y le pone el icono) -->
+        <button class="theme-toggle ms-auto ms-lg-3 me-2 me-lg-0 order-lg-last" type="button" id="theme-toggle" hidden>
+          <i class="bi bi-moon-stars" aria-hidden="true"></i>
+        </button>
+
         <button
           class="navbar-toggler border-0"
           type="button"
@@ -276,7 +283,7 @@
   <!-- Recursos de animación de Moxen (moxen.cl/recursos) -->
   <script src="js/vendor/revuelto.js?v=20261215" defer></script>
   <!-- Script principal -->
-  <script src="js/main.js?v=20261215" defer></script>
+  <script src="js/main.js?v=20261216" defer></script>
 
 </body>
 </html>
