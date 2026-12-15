@@ -245,3 +245,161 @@ $project-gradients: (
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
 }
+
+// ============================================================
+//   PROJECT GRID — Proyectos de la home
+//   Los tres proyectos visibles a la vez: el primero destacado a
+//   todo el ancho y los otros dos lado a lado. Toda la card es
+//   clicable gracias al ::after del enlace (stretched link).
+// ============================================================
+
+.project-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+
+  @include mx.respond-up(vars.$bp-md) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.project-tile {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  border-radius: 16px;
+  overflow: hidden;
+  background: vars.$color-bg-dark-2;
+  border: 1px solid vars.$color-border-light;
+  @include mx.transition(border-color, transform, box-shadow);
+
+  &:hover,
+  &:focus-within {
+    border-color: rgba(vars.$color-accent, 0.5);
+    transform: translateY(-4px);
+    box-shadow: vars.$shadow-lg;
+  }
+
+  &__media {
+    aspect-ratio: 400 / 220;
+    overflow: hidden;
+    border-bottom: 1px solid vars.$color-border-light;
+
+    img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      @include mx.transition(transform);
+    }
+  }
+
+  &:hover &__media img,
+  &:focus-within &__media img {
+    transform: scale(1.03);
+  }
+
+  &__body {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-width: 0; // deja que el texto se ajuste en vez de empujar la imagen
+    padding: clamp(1.25rem, 3vw, 2rem);
+  }
+
+  &__meta {
+    @include mx.mono-label(0.7rem, 1px);
+    color: vars.$color-text-muted-solid;
+    margin-bottom: 0.5rem;
+
+    span {
+      color: vars.$color-accent;
+      margin-right: 0.5rem;
+    }
+  }
+
+  &__title {
+    font-family: vars.$font-display;
+    font-weight: 800;
+    font-size: clamp(1.5rem, 3vw, 2rem);
+    line-height: 1.05;
+    color: vars.$color-text-light;
+    overflow-wrap: break-word;
+    margin: 0 0 0.75rem;
+  }
+
+  &__desc {
+    color: rgba(vars.$color-text-light, 0.8);
+    font-size: 0.92rem;
+    margin-bottom: 1.25rem;
+  }
+
+  &__tech {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 1.5rem;
+  }
+
+  &__cta {
+    margin-top: auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    @include mx.mono-label(0.78rem, 1px);
+    color: vars.$color-accent;
+    text-decoration: none;
+
+    // Stretched link: toda la card lleva al caso
+    &::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+    }
+
+    &:focus-visible {
+      outline: none;
+    }
+
+    i {
+      @include mx.transition(transform);
+    }
+  }
+
+  &:has(.project-tile__cta:focus-visible) {
+    outline: 2px solid vars.$color-accent;
+    outline-offset: 3px;
+  }
+
+  &:hover &__cta i {
+    transform: translateX(5px);
+  }
+
+  // Destacado: ocupa toda la fila, imagen a la derecha en escritorio
+  &--featured {
+    @include mx.respond-up(vars.$bp-md) {
+      grid-column: 1 / -1;
+    }
+
+    @include mx.respond-up(vars.$bp-lg) {
+      flex-direction: row-reverse;
+
+      .project-tile__media {
+        flex: 0 0 45%;
+        aspect-ratio: auto;
+        border-bottom: 0;
+        border-left: 1px solid vars.$color-border-light;
+      }
+
+      .project-tile__body {
+        justify-content: center;
+        padding: clamp(2rem, 4vw, 3rem);
+      }
+
+      .project-tile__title {
+        font-size: clamp(1.6rem, 2.4vw, 2.75rem);
+      }
+    }
+  }
+}

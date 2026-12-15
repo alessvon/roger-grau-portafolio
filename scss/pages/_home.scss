@@ -345,6 +345,32 @@
   flex-shrink: 0;
 }
 
+// Disponibilidad: lo primero que ve quien busca contratar
+.availability {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  padding: 0.9rem 1rem;
+  margin-bottom: 2rem;
+  border: 1px solid vars.$color-border-accent;
+  border-radius: vars.$radius-md;
+  background: rgba(vars.$color-accent, 0.04);
+  font-family: vars.$font-body;
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: vars.$color-text-light;
+
+  &__dot {
+    flex-shrink: 0;
+    width: 8px;
+    height: 8px;
+    margin-top: 0.45em;
+    border-radius: 50%;
+    background: #3ddc84;
+    box-shadow: 0 0 0 4px rgba(61, 220, 132, 0.18);
+  }
+}
+
 // Ajuste del número decorativo en la sección "Sobre mí"
 // (columna izquierda, no centrada — el número queda muy adentro)
 #sobre-mi .section-heading::before {
