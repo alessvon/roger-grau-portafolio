@@ -127,6 +127,139 @@
   }
 }
 
+// ── SOBRE MÍ: cómo trabajo, qué hago, trayectoria ─────────────
+
+.about-lead {
+  max-width: 720px;
+}
+
+.about-card {
+  height: 100%;
+  padding: 1.5rem;
+  border: 1px solid vars.$color-border-light;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.015);
+  display: flex;
+  flex-direction: column;
+  @include mx.transition(border-color);
+
+  &:hover {
+    border-color: vars.$color-border-accent;
+  }
+
+  &__kicker {
+    @include mx.mono-label(0.7rem, 2px);
+    color: vars.$color-accent;
+  }
+
+  &__title {
+    font-size: 1.1rem;
+    margin: 0.5rem 0 0.75rem;
+  }
+
+  p {
+    color: vars.$color-text-muted-solid;
+    font-size: 0.92rem;
+    margin-bottom: 0.75rem;
+  }
+
+  // Evidencia: la línea que conecta el principio con un caso real
+  &__proof {
+    margin-top: auto;
+    margin-bottom: 0 !important;
+    padding-top: 0.75rem;
+    border-top: 1px dashed vars.$color-border-light;
+    color: rgba(vars.$color-text-light, 0.8) !important;
+  }
+
+  &__list {
+    list-style: none;
+    padding: 0;
+    margin: 1rem 0 1.25rem;
+
+    li {
+      position: relative;
+      padding-left: 1.1rem;
+      margin-bottom: 0.5rem;
+      font-size: 0.9rem;
+      color: rgba(vars.$color-text-light, 0.8);
+
+      &::before {
+        content: '';
+        position: absolute;
+        left: 0;
+        top: 0.55em;
+        width: 6px;
+        height: 6px;
+        background: vars.$color-accent;
+      }
+    }
+  }
+
+  &__link {
+    margin-top: auto;
+    @include mx.mono-label(0.72rem, 1px);
+    color: vars.$color-accent;
+    text-decoration: none;
+
+    &:hover,
+    &:focus-visible {
+      color: vars.$color-accent-dark;
+      text-decoration: underline;
+    }
+  }
+}
+
+.about-timeline {
+  max-width: 760px;
+  border-left: 2px solid vars.$color-border-accent;
+
+  li {
+    position: relative;
+    padding: 0 0 2rem 1.75rem;
+
+    &:last-child {
+      padding-bottom: 0;
+    }
+
+    &::before {
+      content: '';
+      position: absolute;
+      left: -7px;
+      top: 0.35rem;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: vars.$color-accent;
+    }
+  }
+
+  &__date {
+    @include mx.mono-label(0.72rem, 1px);
+    color: vars.$color-accent;
+  }
+
+  &__title {
+    font-size: 1.25rem;
+    margin: 0.35rem 0 0.4rem;
+
+    a {
+      color: vars.$color-text-light;
+      text-decoration: none;
+
+      &:hover,
+      &:focus-visible {
+        color: vars.$color-accent;
+      }
+    }
+  }
+
+  p {
+    color: vars.$color-text-muted-solid;
+    margin: 0;
+  }
+}
+
 // ── HABILIDADES ────────────────────────────────────────────────
 
 .skill-list {
