@@ -17,10 +17,10 @@ const navbar = document.getElementById('navbar');
 
 window.addEventListener('scroll', () => {
   if (window.scrollY > 50) {
-    navbar.style.background = 'rgba(12, 12, 12, 0.97)';
-    navbar.style.boxShadow = '0 2px 20px rgba(0,0,0,0.45)';
+    navbar.style.background = 'rgb(var(--bg-rgb) / 0.97)';
+    navbar.style.boxShadow = 'var(--shadow-md)';
   } else {
-    navbar.style.background = 'rgba(12, 12, 12, 0.85)';
+    navbar.style.background = 'rgb(var(--bg-rgb) / 0.85)';
     navbar.style.boxShadow = 'none';
   }
 });
@@ -75,7 +75,13 @@ if (meshCanvas && meshCanvas.getContext) {
   const LIFT    = 16;       // elevación máxima bajo el cursor (px)
   const GROW    = 1.4;      // crecimiento extra máximo (escala)
   const HUE_EDGE = 300, HUE_SWEEP = 150, HUE_DRIFT = 0.05;
-  const ACCENT = '232, 255, 0';
+  // Color de los puntos: sale del tema (amarillo en oscuro, oliva en claro)
+  // y se actualiza si el sistema cambia de modo con la página abierta.
+  const leeAcento = () =>
+    getComputedStyle(document.documentElement).getPropertyValue('--accent-ink-rgb').trim() || '232 255 0';
+  let ACCENT = leeAcento();
+  window.matchMedia('(prefers-color-scheme: light)')
+    .addEventListener('change', () => { ACCENT = leeAcento(); });
 
   let dpr = 1, vw = 0, vh = 0, docH = 0;
   let cols = 0, rows = 0, offsetX = 0, offsetY = SPACING / 2;
@@ -351,7 +357,7 @@ if (meshCanvas && meshCanvas.getContext) {
 
     // Paso 1: puntos base (tela tenue), todos en un solo trazado
     ctx.shadowBlur = 0;
-    ctx.fillStyle = `rgba(${ACCENT}, 0.22)`;
+    ctx.fillStyle = `rgb(${ACCENT} / 0.22)`;
     ctx.beginPath();
     const lit = [];
     const now = t;
@@ -378,8 +384,8 @@ if (meshCanvas && meshCanvas.getContext) {
     for (const p of lit) {
       if (p.shape) {
         ctx.shadowBlur = 6;
-        ctx.shadowColor = `rgba(${ACCENT}, 0.9)`;
-        ctx.fillStyle = `rgba(${ACCENT}, 1)`;
+        ctx.shadowColor = `rgb(${ACCENT} / 0.9)`;
+        ctx.fillStyle = `rgb(${ACCENT} / 1)`;
         ctx.beginPath();
         ctx.arc(p.x, p.y, DOT * 1.7, 0, TAU);
         ctx.fill();
@@ -550,3 +556,51 @@ if (window.Puntos) {
     window.Puntos(raiz);
   });
 }
+
+
+/* ── 10. Cursor estilo Figma con la etiqueta «Yo» ─────────────── */
+/* Solo con mouse o trackpad: en táctil se queda el comportamiento   */
+/* nativo. La flecha sigue al puntero sin retraso (como en Figma).   */
+(() => {
+  const conMouse = window.matchMedia('(hover: hover) and (pointer: fine)');
+  if (!conMouse.matches) return;
+
+  const cursor = document.createElement('div');
+  cursor.className = 'figma-cursor';
+  cursor.setAttribute('aria-hidden', 'true');
+  cursor.innerHTML =
+    '<svg class="figma-cursor__arrow" viewBox="0 0 22 22">' +
+      '<path d="M2 2 L2 18.5 L6.6 14.3 L9.6 20.6 L12.6 19.2 L9.7 13 L16 13 Z" ' +
+      'fill="#E8FF00" stroke="#0C0C0C" stroke-width="1.4" stroke-linejoin="round"/>' +
+    '</svg>' +
+    '<span class="figma-cursor__tag">Yo</span>';
+  document.body.appendChild(cursor);
+  document.documentElement.classList.add('has-figma-cursor');
+
+  const interactivos = 'a, button, [role="button"], label, summary, input, select, textarea';
+  let x = 0, y = 0, pendiente = false;
+
+  const pinta = () => {
+    cursor.style.transform = `translate3d(${x}px, ${y}px, 0)`;
+    pendiente = false;
+  };
+
+  document.addEventListener('pointermove', e => {
+    if (e.pointerType === 'touch') return;
+    x = e.clientX;
+    y = e.clientY;
+    cursor.classList.add('is-visible');
+    cursor.classList.toggle('is-hovering', !!e.target.closest?.(interactivos));
+    if (!pendiente) {
+      pendiente = true;
+      requestAnimationFrame(pinta);
+    }
+  }, { passive: true });
+
+  // Se esconde al salir de la ventana y vuelve al entrar
+  document.documentElement.addEventListener('mouseleave', () => cursor.classList.remove('is-visible'));
+  window.addEventListener('blur', () => cursor.classList.remove('is-visible'));
+
+  document.addEventListener('pointerdown', () => cursor.classList.add('is-pressing'));
+  document.addEventListener('pointerup', () => cursor.classList.remove('is-pressing'));
+})();

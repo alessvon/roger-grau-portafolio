@@ -1,23 +1,48 @@
 @use '../abstracts/variables' as vars;
 
 // ============================================================
-//   CSS CUSTOM PROPERTIES
-//   Las variables SCSS se exponen como custom properties
-//   para acceso en tiempo de ejecución (JS, DevTools, Bootstrap)
+//   CSS CUSTOM PROPERTIES + TEMAS
+//   El tema sigue la configuración del sistema de quien visita
+//   (prefers-color-scheme). Oscuro por defecto; claro si el
+//   equipo está en modo claro.
+//
+//   Tokens de color:
+//     --bg / --surface     fondo de página / superficies (cards)
+//     --text               texto principal (también en *-rgb para alfas)
+//     --text-muted/-soft   texto secundario
+//     --accent             relleno amarillo (botones, chips, selección)
+//     --accent-ink         acento usado como texto o línea sobre el fondo
+//                          (amarillo en oscuro, oliva legible en claro)
+//     --on-accent          texto sobre el relleno amarillo
 // ============================================================
 
 :root {
+  color-scheme: dark;
+
+  --bg:              #{vars.$color-bg-dark};
+  --bg-rgb:          12 12 12;
+  --surface:         #{vars.$color-bg-dark-2};
+  --text:            #{vars.$color-text-light};
+  --text-rgb:        232 230 224;
+  --text-muted:      #{vars.$color-text-muted-solid};
+  --text-soft:       #c9c6be;
+
   --accent:          #{vars.$color-accent};
-  --accent-dark:     #{vars.$color-accent-dark};
+  --accent-hover:    #{vars.$color-accent-dark};
+  --accent-ink:      #{vars.$color-accent};
+  --accent-ink-rgb:  232 255 0;
+  --accent-ink-hover: #{vars.$color-accent-dark};
+  --on-accent:       #{vars.$color-accent-on-light};
+
+  // Alias previos (se conservan por compatibilidad)
+  --accent-dark:     var(--accent-hover);
   --accent-rgb:      232, 255, 0;
-  --accent-on-light: #{vars.$color-accent-on-light};
-
-  --bg-dark:         #{vars.$color-bg-dark};
-  --bg-dark-2:       #{vars.$color-bg-dark-2};
+  --accent-on-light: var(--on-accent);
+  --bg-dark:         var(--bg);
+  --bg-dark-2:       var(--surface);
   --bg-light:        #{vars.$color-bg-light};
-
-  --text-light:      #{vars.$color-text-light};
-  --text-muted-soft: #{vars.$color-text-muted};
+  --text-light:      var(--text);
+  --text-muted-soft: var(--text-muted);
 
   --radius-sm: #{vars.$radius-sm};
   --radius-md: #{vars.$radius-md};
@@ -27,4 +52,41 @@
   --shadow-lg: #{vars.$shadow-lg};
 
   --transition: #{vars.$transition-duration} #{vars.$ease};
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    color-scheme: light;
+
+    --bg:              #{vars.$color-bg-light};
+    --bg-rgb:          240 237 230;
+    --surface:         #fbfaf7;
+    --text:            #141414;
+    --text-rgb:        20 20 20;
+    --text-muted:      #57534b;
+    --text-soft:       #3a3833;
+
+    --accent-hover:    #d4eb00;
+    --accent-ink:      #4f5c00;
+    --accent-ink-rgb:  79 92 0;
+    --accent-ink-hover: #333b00;
+
+    --shadow-sm: 0 2px 8px  rgba(20, 20, 20, 0.08);
+    --shadow-md: 0 6px 24px rgba(20, 20, 20, 0.10);
+    --shadow-lg: 0 12px 40px rgba(20, 20, 20, 0.12);
+  }
+
+  // Clases de Bootstrap pensadas para fondo oscuro
+  .text-white {
+    color: var(--text) !important;
+  }
+
+  .navbar-dark .navbar-toggler-icon {
+    filter: invert(1);
+  }
+
+  // El relieve de texto solo tiene sentido sobre fondo oscuro
+  .cs-page .cs-lead {
+    text-shadow: none;
+  }
 }

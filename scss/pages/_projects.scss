@@ -7,7 +7,7 @@
 
 .page-hero {
   min-height: 42vh;
-  background: vars.$color-bg-dark;
+  background: var(--bg);
   padding-top: 100px;
   @include mx.dot-grid(0.08);
 
@@ -42,8 +42,8 @@
       background: linear-gradient(
         90deg,
         transparent 0%,
-        rgba(12, 12, 12, 0.66) 10%,
-        rgba(12, 12, 12, 0.66) 90%,
+        rgb(var(--bg-rgb) / 0.66) 10%,
+        rgb(var(--bg-rgb) / 0.66) 90%,
         transparent 100%
       );
     }
@@ -57,7 +57,7 @@
 
     // Texto apagado con más contraste sobre el velo (#a8a49c → #c9c6be).
     .text-muted {
-      color: #c9c6be !important;
+      color: var(--text-soft) !important;
     }
   }
 

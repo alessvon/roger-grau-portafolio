@@ -9,7 +9,7 @@
 .badge-section {
   display: inline-block;
   background: transparent;
-  color: vars.$color-accent;
+  color: var(--accent-ink);
   border: none;
   padding: 0;
   @include mx.mono-label(0.72rem, 3px);

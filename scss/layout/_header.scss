@@ -6,25 +6,25 @@
 // ============================================================
 
 #navbar {
-  background: rgba(vars.$color-bg-dark, 0.9);
+  background: rgb(var(--bg-rgb) / 0.9);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  border-bottom: 1px solid vars.$color-border-accent;
+  border-bottom: 1px solid rgb(var(--accent-ink-rgb) / 0.2);
   @include mx.transition(background-color, box-shadow);
 
   .navbar-brand {
     @include mx.mono-label(0.75rem, 2px); // ya incluye font-weight: 500
-    color: vars.$color-accent;
+    color: var(--accent-ink);
 
     &:hover {
-      color: vars.$color-accent-dark;
+      color: var(--accent-ink-hover);
     }
   }
 
   .nav-link {
     font-family: vars.$font-body;
     font-size: 0.8rem;
-    color: rgba(vars.$color-text-light, 0.6);
+    color: rgb(var(--text-rgb) / 0.6);
     font-weight: 400;
     padding: 0.4rem 0.85rem;
     border-radius: vars.$radius-sm;
@@ -32,15 +32,15 @@
 
     &:hover,
     &.active {
-      color: vars.$color-accent;
-      background: rgba(vars.$color-accent, 0.06);
+      color: var(--accent-ink);
+      background: rgb(var(--accent-ink-rgb) / 0.06);
     }
   }
 }
 
 // Números decorativos de navegación
 .nav-num {
-  color: rgba(vars.$color-accent, 0.5);
+  color: rgb(var(--accent-ink-rgb) / 0.5);
   margin-right: 0.35rem;
   font-size: 0.7rem;
 }
@@ -58,9 +58,9 @@
   height: 2px;
   width: 0;
   border-radius: 2px;
-  background: vars.$color-accent;
+  background: var(--accent);
   opacity: 0;
   pointer-events: none;
   will-change: transform, width;
-  box-shadow: 0 0 8px rgba(vars.$color-accent, 0.6);
+  box-shadow: 0 0 8px rgb(var(--accent-ink-rgb) / 0.6);
 }

@@ -19,8 +19,8 @@ body {
   font-family: vars.$font-body;
   font-size: 1rem;
   line-height: 1.7;
-  background-color: vars.$color-bg-dark;
-  color: vars.$color-text-light;
+  background-color: var(--bg);
+  color: var(--text);
   overflow-x: clip; // evita el scroll horizontal del carrusel full-bleed (100vw + scrollbar)
 }
 
@@ -32,6 +32,6 @@ main section[id] {
 
 // Selección de texto con color de acento
 ::selection {
-  background: vars.$color-accent;
-  color: vars.$color-bg-dark;
+  background: var(--accent);
+  color: var(--on-accent);
 }
