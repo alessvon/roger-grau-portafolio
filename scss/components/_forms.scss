@@ -6,9 +6,9 @@
 // ============================================================
 
 .custom-input {
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid vars.$color-border-light;
-  color: vars.$color-text-light;
+  background: rgb(var(--text-rgb) / 0.04);
+  border: 1px solid rgb(var(--text-rgb) / 0.12);
+  color: var(--text);
   border-radius: vars.$radius-sm;
   font-family: vars.$font-body;
   font-size: 0.88rem;
@@ -16,22 +16,22 @@
   @include mx.transition(border-color, background-color, box-shadow);
 
   &:focus {
-    background: rgba(vars.$color-accent, 0.03);
-    border-color: vars.$color-accent;
-    color: vars.$color-text-light;
-    box-shadow: 0 0 0 3px rgba(vars.$color-accent, 0.1);
+    background: rgb(var(--accent-ink-rgb) / 0.03);
+    border-color: var(--accent-ink);
+    color: var(--text);
+    box-shadow: 0 0 0 3px rgb(var(--accent-ink-rgb) / 0.1);
     outline: 2px solid transparent; // reemplazado por box-shadow WCAG 2.4.11
     outline-offset: 0;
   }
 
   &::placeholder {
-    color: rgba(vars.$color-text-light, 0.25);
+    color: rgb(var(--text-rgb) / 0.25);
   }
 }
 
 .form-label {
   @include mx.mono-label(0.78rem, 1px);
-  color: rgba(vars.$color-text-light, 0.6);
+  color: rgb(var(--text-rgb) / 0.6);
 }
 
 // ── Panel de contacto por WhatsApp (reemplaza al formulario) ────────
@@ -43,8 +43,8 @@
   justify-content: center;
   gap: 1rem;
   padding: clamp(1.75rem, 4vw, 3rem);
-  background: rgba(255, 255, 255, 0.03);
-  border: 1px solid vars.$color-border-light;
+  background: rgb(var(--text-rgb) / 0.03);
+  border: 1px solid rgb(var(--text-rgb) / 0.12);
   border-radius: vars.$radius-md;
 }
 
@@ -59,13 +59,24 @@
   font-family: vars.$font-display;
   font-weight: 800;
   font-size: clamp(1.4rem, 3vw, 1.9rem);
-  color: vars.$color-text-light;
+  color: var(--text);
 }
 
 .whatsapp-cta__desc {
   margin: 0 0 0.5rem;
   max-width: 44ch;
-  color: rgba(vars.$color-text-light, 0.7);
+  color: rgb(var(--text-rgb) / 0.7);
   font-size: 0.95rem;
   line-height: 1.5;
+}
+
+// Acciones secundarias bajo el botón de WhatsApp (email y CV)
+.contact-secondary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  padding-top: 1rem;
+  margin-top: 0.5rem;
+  border-top: 1px solid rgb(var(--text-rgb) / 0.12);
+  width: 100%;
 }

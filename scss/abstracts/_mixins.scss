@@ -48,7 +48,7 @@
     position: absolute;
     inset: 0;
     background-image: radial-gradient(
-      rgba(vars.$color-accent, $opacity) 1px,
+      rgb(var(--accent-ink-rgb) / #{$opacity}) 1px,
       transparent 1px
     );
     background-size: $size $size;

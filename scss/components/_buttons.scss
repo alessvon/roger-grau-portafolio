@@ -19,15 +19,15 @@
 // Botón primario — amarillo sobre negro
 .btn-accent {
   @extend %btn-base;
-  background-color: vars.$color-accent;
-  color: vars.$color-bg-dark;
+  background-color: var(--accent);
+  color: var(--on-accent);
   border: none;
   @include mx.transition(background-color, transform, box-shadow);
 
   &:hover,
   &:focus-visible {
-    background-color: vars.$color-accent-dark;
-    color: vars.$color-bg-dark;
+    background-color: var(--accent-hover);
+    color: var(--on-accent);
     transform: translateY(-2px);
     box-shadow: vars.$shadow-accent;
   }
@@ -40,14 +40,14 @@
 // Botón secundario — outline claro
 .btn-outline-light {
   @extend %btn-base;
-  border-color: rgba(vars.$color-text-light, 0.3);
-  color: vars.$color-text-light;
+  border-color: rgb(var(--text-rgb) / 0.3);
+  color: var(--text);
   @include mx.transition(border-color, color, background-color);
 
   &:hover,
   &:focus-visible {
-    border-color: vars.$color-accent;
-    color: vars.$color-accent;
+    border-color: var(--accent-ink);
+    color: var(--accent-ink);
     background: transparent;
   }
 }
@@ -55,8 +55,8 @@
 // Botón de filtro — página proyectos
 .btn-filter {
   background: transparent;
-  border: 1px solid rgba(vars.$color-text-light, 0.15);
-  color: vars.$color-text-muted;
+  border: 1px solid rgb(var(--text-rgb) / 0.15);
+  color: var(--text-muted);
   border-radius: vars.$radius-sm;
   font-family: vars.$font-body;
   font-weight: 400;
@@ -68,13 +68,13 @@
 
   &:hover,
   &.active {
-    background: vars.$color-accent;
-    border-color: vars.$color-accent;
-    color: vars.$color-bg-dark;
+    background: var(--accent);
+    border-color: var(--accent-ink);
+    color: var(--on-accent);
   }
 }
 
-.bg-accent { background-color: vars.$color-accent !important; }
+.bg-accent { background-color: var(--accent) !important; }
 
 // Variante con pulso de entrada para el CTA principal del hero
 .btn-accent--pulse {

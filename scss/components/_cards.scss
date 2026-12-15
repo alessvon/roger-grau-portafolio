@@ -26,7 +26,7 @@ $project-gradients: (
   background: #fff;
   border-radius: vars.$radius-sm;
   overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  border: 1px solid rgb(var(--text-rgb) / 0.1);
   box-shadow: none;
   @include mx.transition(transform, border-color, box-shadow);
   display: flex;
@@ -34,13 +34,13 @@ $project-gradients: (
 
   &:hover {
     transform: translateY(-5px);
-    border-color: rgba(vars.$color-accent, 0.35);
+    border-color: rgb(var(--accent-ink-rgb) / 0.35);
     box-shadow: 0 8px 30px rgba(0, 0, 0, 0.25);
   }
 
   // Variante destacada
   &--featured {
-    border-color: rgba(vars.$color-accent, 0.3);
+    border-color: rgb(var(--accent-ink-rgb) / 0.3);
   }
 }
 
@@ -81,7 +81,7 @@ $project-gradients: (
 // Categoría — monospace sobre fondo blanco
 .project-category {
   @include mx.mono-label(0.68rem, 0.5px, 400);
-  color: vars.$color-accent-on-light;
+  color: var(--on-accent);
 }
 
 // Badge de tecnología
@@ -124,7 +124,7 @@ $project-gradients: (
   background-position: right center;
   background-repeat: no-repeat;
 
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  border: 1px solid rgb(var(--text-rgb) / 0.14);
   box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
 
   // La card es un enlace a la página del proyecto
@@ -136,12 +136,12 @@ $project-gradients: (
   &:hover,
   &:focus-visible {
     text-decoration: none; // sin subrayado de enlace en ningún estado
-    border-color: rgba(vars.$color-accent, 0.5);
-    box-shadow: 0 28px 72px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(vars.$color-accent, 0.35);
+    border-color: rgb(var(--accent-ink-rgb) / 0.5);
+    box-shadow: 0 28px 72px rgba(0, 0, 0, 0.6), 0 0 0 1px rgb(var(--accent-ink-rgb) / 0.35);
   }
 
   &:focus-visible {
-    outline: 2px solid vars.$color-accent;
+    outline: 2px solid var(--accent-ink);
     outline-offset: 3px;
   }
 
@@ -162,10 +162,10 @@ $project-gradients: (
     z-index: 0;
     background: linear-gradient(
       100deg,
-      rgba(vars.$color-bg-dark, 0.95) 0%,
-      rgba(vars.$color-bg-dark, 0.82) 38%,
-      rgba(vars.$color-bg-dark, 0.35) 68%,
-      rgba(vars.$color-bg-dark, 0.05) 100%
+      rgb(var(--bg-rgb) / 0.95) 0%,
+      rgb(var(--bg-rgb) / 0.82) 38%,
+      rgb(var(--bg-rgb) / 0.35) 68%,
+      rgb(var(--bg-rgb) / 0.05) 100%
     );
   }
 }
@@ -183,7 +183,7 @@ $project-gradients: (
   font-size: 0.78rem;
   font-weight: 500;
   letter-spacing: 3px;
-  color: vars.$color-accent;
+  color: var(--accent-ink);
 }
 
 .stack-card__title {
@@ -191,12 +191,12 @@ $project-gradients: (
   font-weight: 800;
   font-size: clamp(1.9rem, 4vw, 3rem);
   line-height: 1.02;
-  color: vars.$color-text-light;
+  color: var(--text);
   margin: 0.4rem 0 0.75rem;
 }
 
 .stack-card__desc {
-  color: rgba(vars.$color-text-light, 0.8);
+  color: rgb(var(--text-rgb) / 0.8);
   font-size: 0.95rem;
   max-width: 42ch;
   margin-bottom: 1.25rem;
@@ -219,7 +219,7 @@ $project-gradients: (
   font-weight: 500;
   letter-spacing: 1px;
   text-transform: uppercase;
-  color: vars.$color-accent;
+  color: var(--accent-ink);
 
   i {
     @include mx.transition(transform);
@@ -239,9 +239,167 @@ $project-gradients: (
   font-family: vars.$font-body;
   font-size: 0.72rem;
   letter-spacing: 0.5px;
-  color: vars.$color-text-light;
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(255, 255, 255, 0.18);
+  color: var(--text);
+  background: rgb(var(--text-rgb) / 0.08);
+  border: 1px solid rgb(var(--text-rgb) / 0.18);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
+}
+
+// ============================================================
+//   PROJECT GRID — Proyectos de la home
+//   Los tres proyectos visibles a la vez: el primero destacado a
+//   todo el ancho y los otros dos lado a lado. Toda la card es
+//   clicable gracias al ::after del enlace (stretched link).
+// ============================================================
+
+.project-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+
+  @include mx.respond-up(vars.$bp-md) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.project-tile {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  border-radius: 16px;
+  overflow: hidden;
+  background: var(--surface);
+  border: 1px solid rgb(var(--text-rgb) / 0.12);
+  @include mx.transition(border-color, transform, box-shadow);
+
+  &:hover,
+  &:focus-within {
+    border-color: rgb(var(--accent-ink-rgb) / 0.5);
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-lg);
+  }
+
+  &__media {
+    aspect-ratio: 400 / 220;
+    overflow: hidden;
+    border-bottom: 1px solid rgb(var(--text-rgb) / 0.12);
+
+    img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      @include mx.transition(transform);
+    }
+  }
+
+  &:hover &__media img,
+  &:focus-within &__media img {
+    transform: scale(1.03);
+  }
+
+  &__body {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-width: 0; // deja que el texto se ajuste en vez de empujar la imagen
+    padding: clamp(1.25rem, 3vw, 2rem);
+  }
+
+  &__meta {
+    @include mx.mono-label(0.7rem, 1px);
+    color: var(--text-muted);
+    margin-bottom: 0.5rem;
+
+    span {
+      color: var(--accent-ink);
+      margin-right: 0.5rem;
+    }
+  }
+
+  &__title {
+    font-family: vars.$font-display;
+    font-weight: 800;
+    font-size: clamp(1.5rem, 3vw, 2rem);
+    line-height: 1.05;
+    color: var(--text);
+    overflow-wrap: break-word;
+    margin: 0 0 0.75rem;
+  }
+
+  &__desc {
+    color: rgb(var(--text-rgb) / 0.8);
+    font-size: 0.92rem;
+    margin-bottom: 1.25rem;
+  }
+
+  &__tech {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 1.5rem;
+  }
+
+  &__cta {
+    margin-top: auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    @include mx.mono-label(0.78rem, 1px);
+    color: var(--accent-ink);
+    text-decoration: none;
+
+    // Stretched link: toda la card lleva al caso
+    &::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+    }
+
+    &:focus-visible {
+      outline: none;
+    }
+
+    i {
+      @include mx.transition(transform);
+    }
+  }
+
+  &:has(.project-tile__cta:focus-visible) {
+    outline: 2px solid var(--accent-ink);
+    outline-offset: 3px;
+  }
+
+  &:hover &__cta i {
+    transform: translateX(5px);
+  }
+
+  // Destacado: ocupa toda la fila, imagen a la derecha en escritorio
+  &--featured {
+    @include mx.respond-up(vars.$bp-md) {
+      grid-column: 1 / -1;
+    }
+
+    @include mx.respond-up(vars.$bp-lg) {
+      flex-direction: row-reverse;
+
+      .project-tile__media {
+        flex: 0 0 45%;
+        aspect-ratio: auto;
+        border-bottom: 0;
+        border-left: 1px solid rgb(var(--text-rgb) / 0.12);
+      }
+
+      .project-tile__body {
+        justify-content: center;
+        padding: clamp(2rem, 4vw, 3rem);
+      }
+
+      .project-tile__title {
+        font-size: clamp(1.6rem, 2.4vw, 2.75rem);
+      }
+    }
+  }
 }

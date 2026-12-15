@@ -1,0 +1,74 @@
+@use '../abstracts/variables' as vars;
+
+// ============================================================
+//   CURSOR ESTILO FIGMA — flecha + etiqueta «Yo»
+//   Solo se activa con mouse (main.js añade .has-figma-cursor
+//   al <html>); en pantallas táctiles no existe.
+// ============================================================
+
+html.has-figma-cursor,
+html.has-figma-cursor * {
+  cursor: none !important;
+}
+
+.figma-cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 2147483000;
+  pointer-events: none;
+  opacity: 0;
+  will-change: transform;
+  transition: opacity 0.15s ease;
+
+  &.is-visible {
+    opacity: 1;
+  }
+
+  // La punta de la flecha está en (2,2) del SVG: se compensa para
+  // que el clic caiga exactamente donde apunta.
+  &__arrow {
+    display: block;
+    width: 22px;
+    height: 22px;
+    margin: -2px 0 0 -2px;
+    filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.5));
+    transform-origin: 2px 2px;
+    transition: transform 0.15s ease;
+  }
+
+  &__tag {
+    position: absolute;
+    top: 18px;
+    left: 14px;
+    padding: 0.2rem 0.55rem;
+    border-radius: 3px 10px 10px 10px;
+    background: var(--accent);
+    color: var(--on-accent);
+    font-family: vars.$font-body;
+    font-size: 0.72rem;
+    font-weight: 500;
+    line-height: 1.3;
+    white-space: nowrap;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
+    transition: transform 0.15s ease;
+  }
+
+  // Sobre un enlace o botón: la flecha se encoge un poco, como al pulsar
+  &.is-hovering &__arrow {
+    transform: scale(0.85);
+  }
+
+  &.is-pressing &__arrow,
+  &.is-pressing &__tag {
+    transform: scale(0.9);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .figma-cursor,
+  .figma-cursor__arrow,
+  .figma-cursor__tag {
+    transition: none;
+  }
+}

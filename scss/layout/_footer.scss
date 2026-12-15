@@ -7,10 +7,10 @@
 
 .footer-dark {
   background-color: transparent;
-  border-top: 1px solid rgba(vars.$color-accent, 0.1);
+  border-top: 1px solid rgb(var(--accent-ink-rgb) / 0.1);
 
   .text-muted {
-    color: vars.$color-text-muted-solid !important;
+    color: var(--text-muted) !important;
   }
 }
 
@@ -24,14 +24,14 @@
     font-family: vars.$font-body;
     font-size: 0.75rem;
     letter-spacing: 1px;
-    color: rgba(vars.$color-text-light, 0.4);
+    color: rgb(var(--text-rgb) / 0.4);
     text-decoration: none;
     text-transform: uppercase;
     @include mx.transition(color);
 
     &:hover,
     &:focus-visible {
-      color: vars.$color-accent;
+      color: var(--accent-ink);
     }
   }
 }
@@ -40,7 +40,7 @@
 .footer-location {
   display: block;
   margin-top: 0.5rem;
-  color: vars.$color-accent;
+  color: var(--accent-ink);
   font-family: vars.$font-body;
   font-size: 0.72rem;
   letter-spacing: 2px;

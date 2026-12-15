@@ -12,11 +12,11 @@
 .section-light,
 .section-dark {
   background-color: transparent;
-  color: vars.$color-text-light;
+  color: var(--text);
 
   // Bootstrap .text-muted usa #6c757d — insuficiente sobre negro
   .text-muted {
-    color: vars.$color-text-muted-solid !important;
+    color: var(--text-muted) !important;
   }
 }
 
@@ -30,7 +30,7 @@
     font-family: vars.$font-display;
     font-size: clamp(5rem, 12vw, 9rem);
     font-weight: 800;
-    color: rgba(vars.$color-accent, 0.06);
+    color: rgb(var(--accent-ink-rgb) / 0.06);
     position: absolute;
     top: -1rem;
     left: -1rem;
@@ -43,10 +43,10 @@
 // --- Clases de texto utilitarias — generadas con @each ---
 
 $text-colors: (
-  'accent':       vars.$color-accent,
-  'accent-soft':  rgba(vars.$color-accent, 0.7),
-  'muted-light':  rgba(vars.$color-text-light, 0.45),
-  'muted-soft':   vars.$color-text-muted,
+  'accent':       var(--accent-ink),
+  'accent-soft':  rgb(var(--accent-ink-rgb) / 0.7),
+  'muted-light':  rgb(var(--text-rgb) / 0.45),
+  'muted-soft':   var(--text-muted),
   'purple':       vars.$color-purple,
   'orange':       vars.$color-orange,
   'pink':         vars.$color-pink,
