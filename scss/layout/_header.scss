@@ -64,3 +64,35 @@
   will-change: transform, width;
   box-shadow: 0 0 8px rgb(var(--accent-ink-rgb) / 0.6);
 }
+
+// ── Botón de tema claro/oscuro ────────────────────────────────
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  border-radius: var(--radius-sm);
+  border: 1px solid rgb(var(--text-rgb) / 0.18);
+  background: transparent;
+  color: var(--text);
+  font-size: 1rem;
+  @include mx.transition(border-color, color, background-color);
+
+  &[hidden] {
+    display: none;
+  }
+
+  &:hover,
+  &:focus-visible {
+    border-color: var(--accent-ink);
+    color: var(--accent-ink);
+    background: rgb(var(--accent-ink-rgb) / 0.06);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--accent-ink);
+    outline-offset: 2px;
+  }
+}

@@ -54,8 +54,13 @@
   --transition: #{vars.$transition-duration} #{vars.$ease};
 }
 
-@media (prefers-color-scheme: light) {
-  :root {
+// ── Tema claro ────────────────────────────────────────────────
+// Se aplica en dos casos:
+//   1. la persona eligió claro con el botón  → html[data-theme="light"]
+//   2. no eligió nada y su sistema está en claro → media query, salvo
+//      que haya elegido oscuro (html[data-theme="dark"])
+@mixin tema-claro($raiz) {
+  #{$raiz} {
     color-scheme: light;
 
     --bg:              #{vars.$color-bg-light};
@@ -77,16 +82,22 @@
   }
 
   // Clases de Bootstrap pensadas para fondo oscuro
-  .text-white {
+  #{$raiz} .text-white {
     color: var(--text) !important;
   }
 
-  .navbar-dark .navbar-toggler-icon {
+  #{$raiz} .navbar-dark .navbar-toggler-icon {
     filter: invert(1);
   }
 
   // El relieve de texto solo tiene sentido sobre fondo oscuro
-  .cs-page .cs-lead {
+  #{$raiz} .cs-page .cs-lead {
     text-shadow: none;
   }
+}
+
+@include tema-claro('html[data-theme="light"]');
+
+@media (prefers-color-scheme: light) {
+  @include tema-claro('html:not([data-theme="dark"])');
 }
