@@ -705,16 +705,16 @@ if (window.Puntos) {
 
 
 /* ── 14. Cursores colaborativos en la home ──────────────────────── */
-/* Tres cursores simulados con los roles del proceso trabajan sobre   */
-/* la home como en un archivo compartido: Diseño selecciona títulos   */
-/* e imágenes, Producto comenta textos y Código «pulsa» botones y     */
-/* tecnologías. Son roles, no visitantes reales.                      */
+/* Dos cursores simulados, con nombres ficticios, trabajan sobre la   */
+/* home como en un archivo compartido: Lucía (diseño) selecciona      */
+/* títulos e imágenes y Mateo (producto) comenta textos. No son       */
+/* visitantes reales.                                                 */
 /*                                                                    */
 /* Como en un tablero compartido, cada cursor está en un punto de la  */
 /* página y se desplaza con ella. Cuando la persona cambia de sección */
 /* y se detiene, los que quedaron atrás viajan hasta ella, cada uno   */
 /* tras su propia pausa. Al trabajar se anclan al elemento y lo que   */
-/* dejan (selección, comentario, anillo) se queda pegado a él; si el  */
+/* dejan (selección, comentario) se queda pegado a él; si el          */
 /* elemento sale de la pantalla, abandonan la tarea. Se apartan del   */
 /* mouse, se pausan con la pestaña oculta y no aparecen con           */
 /* movimiento reducido.                                               */
@@ -910,37 +910,6 @@ if (window.Puntos) {
     },
   };
 
-  // Código: pulsa botones, enlaces y tecnologías
-  const toastDe = el => {
-    if (el.matches('.project-tile__tech li')) {
-      return `npm i ${el.textContent.trim().split(/[\s·]+/)[0].toLowerCase()} ✓`;
-    }
-    if (el.matches('.project-tile__cta')) return elige(['merge ✓', 'review ok ✓', 'preview listo ✓']);
-    return elige(['deploy ✓', 'build ok ✓', 'tests ✓']);
-  };
-  const codigo = {
-    objetivos: '#hero .btn, .project-tile__cta, .project-tile__tech li, .whatsapp-cta .btn',
-    async actua(c, el) {
-      await mueve(c, sobre(el, azar(0.35, 0.7), azar(0.35, 0.7)));
-      await espera(c, 200);
-      await pulsa(c, 260);
-      const r = el.getBoundingClientRect();
-      const a = enDocumento(r.left, r.top);
-      const anillo = pieza(c, 'rol-anillo', 'codigo');
-      Object.assign(anillo.style, {
-        left: `${a.x - 4}px`, top: `${a.y - 4}px`,
-        width: `${r.width + 8}px`, height: `${r.height + 8}px`,
-        borderRadius: getComputedStyle(el).borderRadius,
-      });
-      const toast = pieza(c, 'rol-toast', 'codigo');
-      toast.textContent = toastDe(el);
-      Object.assign(toast.style, { left: `${a.x + r.width / 2}px`, top: `${a.y - 30}px` });
-      await espera(c, 1600);
-      anillo.remove(); c.piezas.delete(anillo);
-      toast.remove(); c.piezas.delete(toast);
-    },
-  };
-
   // ── Ciclo de cada rol ──────────────────────────────────────────
   // Los demás cursores no deben elegir el mismo elemento a la vez
   const ocupados = new Set();
@@ -988,10 +957,10 @@ if (window.Puntos) {
     }
   };
 
+  // Nombres ficticios en las etiquetas; el color sale del rol
   const cursores = [
-    [crea('producto', 'Producto'), producto, 400, [-0.05, 0.7]],
-    [crea('diseno', 'Diseño'), diseno, 1500, [1.05, 0.35]],
-    [crea('codigo', 'Código'), codigo, 2600, [0.5, 1.05]],
+    [crea('producto', 'Mateo'), producto, 400, [-0.05, 0.7]],
+    [crea('diseno', 'Lucía'), diseno, 1500, [1.05, 0.35]],
   ];
 
   // ── Scroll: cuándo se detuvo y qué queda fuera de la vista ────────
