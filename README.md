@@ -116,7 +116,6 @@ Algunas animaciones provienen de los recursos gratuitos de **Moxen** ([moxen.cl/
 
 - **Revuelto** — título del hero que se «descifra» pasando por otros alfabetos (`js/vendor/revuelto.js`).
 - **Puntos** — carrusel de proyectos (home y página de proyectos): las tarjetas se desplazan enteras y la paginación es un «gusano» que se estira y se funde con un filtro SVG (`js/vendor/puntos.js`, `scss/components/_carousel.scss`).
-- **Subrayado** — base del subrayado elástico del navbar, adaptado a hover en `js/main.js`.
 
 ---
 

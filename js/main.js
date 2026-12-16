@@ -12,28 +12,6 @@ if (avatarImg) {
   });
 }
 
-/* ── 1. Navbar: sombra al hacer scroll ──────────────────── */
-const navbar = document.getElementById('navbar');
-
-window.addEventListener('scroll', () => {
-  if (window.scrollY > 50) {
-    navbar.style.background = 'rgb(var(--bg-rgb) / 0.97)';
-    navbar.style.boxShadow = 'var(--shadow-md)';
-  } else {
-    navbar.style.background = 'rgb(var(--bg-rgb) / 0.85)';
-    navbar.style.boxShadow = 'none';
-  }
-});
-
-/* ── 2. Cierra el menú móvil al hacer click en un link ──── */
-document.querySelectorAll('#navMenu .nav-link').forEach(link => {
-  link.addEventListener('click', () => {
-    const collapseEl = document.getElementById('navMenu');
-    const instance = bootstrap.Collapse.getInstance(collapseEl);
-    if (instance) instance.hide();
-  });
-});
-
 /* ── 3. Animación fade-in con IntersectionObserver ───────── */
 const fadeEls = document.querySelectorAll(
   '.skill-card, .project-card, .contact-info, .contact-form, .avatar-img, .quick-facts'
@@ -473,82 +451,6 @@ if (heroTitle && window.Revuelto) {
 }
 
 
-/* ── 8. Navbar: subrayado elástico que sigue al cursor ───────────── */
-/* Adaptado del recurso «Subrayado» de Moxen (moxen.cl/recursos/        */
-/* subrayado): dos resortes mueven cada extremo de la raya, así se      */
-/* estira al viajar entre links y se encoge al llegar. Aquí lo guía el  */
-/* hover (no una pestaña activa) y se retrae al salir del menú.         */
-(function () {
-  const lista = document.querySelector('#navMenu .navbar-nav');
-  if (!lista) return;
-  const soporta = window.matchMedia('(min-width: 992px) and (hover: hover)');
-  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const links = Array.from(lista.querySelectorAll('.nav-link'));
-  if (!links.length) return;
-
-  const raya = document.createElement('span');
-  raya.className = 'nav-raya';
-  raya.setAttribute('aria-hidden', 'true');
-  lista.appendChild(raya);
-
-  // cada extremo: posición, velocidad, destino y rigidez (delante tira, detrás arrastra)
-  const DELANTE = 340, DETRAS = 110, FRENO = 1.45;
-  const izq = { x: 0, v: 0, meta: 0, k: DELANTE }, der = { x: 0, v: 0, meta: 0, k: DELANTE };
-  let visible = false, raf = 0, ultimo = null;
-
-  function bordes(el) {
-    const l = lista.getBoundingClientRect(), r = el.getBoundingClientRect();
-    return [r.left - l.left, r.right - l.left];
-  }
-  function pinta() {
-    raya.style.transform = 'translateX(' + izq.x.toFixed(2) + 'px)';
-    raya.style.width = Math.max(0, der.x - izq.x).toFixed(2) + 'px';
-    raya.style.opacity = visible ? '1' : '0';
-  }
-  function paso(ts) {
-    if (ultimo === null) ultimo = ts;
-    let dt = Math.min(.05, (ts - ultimo) / 1000);
-    ultimo = ts;
-    for (; dt > 0; dt -= 1 / 240) {
-      const h = Math.min(dt, 1 / 240);
-      [izq, der].forEach(e => {
-        e.v += (-e.k * (e.x - e.meta) - FRENO * Math.sqrt(e.k) * e.v) * h;
-        e.x += e.v * h;
-      });
-    }
-    pinta();
-    const quieto = [izq, der].every(e => Math.abs(e.x - e.meta) < .1 && Math.abs(e.v) < .1);
-    if (quieto) { izq.x = izq.meta; der.x = der.meta; izq.v = der.v = 0; pinta(); raf = 0; ultimo = null; return; }
-    raf = requestAnimationFrame(paso);
-  }
-  function anima() { if (!raf) raf = requestAnimationFrame(paso); }
-
-  function va(el) {
-    const [l, r] = bordes(el);
-    const derecha = l >= der.meta;            // ¿viaja hacia la derecha?
-    if (!visible) { izq.x = der.x = (l + r) / 2; }  // nace en el centro del link
-    izq.meta = l; der.meta = r;
-    visible = true;
-    if (reduce) { izq.x = l; der.x = r; return pinta(); }
-    der.k = derecha ? DELANTE : DETRAS;
-    izq.k = derecha ? DETRAS : DELANTE;
-    anima();
-  }
-  function esconde() {
-    const centro = (izq.meta + der.meta) / 2;
-    izq.meta = der.meta = centro;             // los dos extremos se juntan y desaparece
-    visible = false;
-    if (reduce) return pinta();
-    izq.k = der.k = DELANTE;
-    anima();
-  }
-
-  links.forEach(a => a.addEventListener('pointerenter', () => { if (soporta.matches) va(a); }));
-  lista.addEventListener('pointerleave', () => { if (soporta.matches) esconde(); });
-  window.addEventListener('resize', () => { if (visible) pinta(); });
-})();
-
-
 /* ── 9. Carrusel de proyectos (recurso «Puntos» de Moxen) ────────── */
 /* Reemplaza el stack vertical: una card a la vez, con paginación       */
 /* «gusano», flechas y swipe. La lógica vive en vendor/puntos.js.       */
@@ -623,10 +525,9 @@ if (window.Puntos) {
 
   const pinta = () => {
     const claro = temaActual() === 'light';
-    boton.innerHTML = `<i class="bi ${claro ? 'bi-moon-stars' : 'bi-sun'}" aria-hidden="true"></i>`;
-    const etiqueta = claro ? 'Cambiar a modo oscuro' : 'Cambiar a modo claro';
-    boton.setAttribute('aria-label', etiqueta);
-    boton.title = etiqueta;
+    const etiqueta = claro ? 'Modo oscuro' : 'Modo claro';
+    boton.innerHTML = `<i class="bi ${claro ? 'bi-moon-stars' : 'bi-sun'}" aria-hidden="true"></i><span class="dock__label">${etiqueta}</span>`;
+    boton.setAttribute('aria-label', claro ? 'Cambiar a modo oscuro' : 'Cambiar a modo claro');
   };
 
   boton.addEventListener('click', () => {
@@ -649,4 +550,26 @@ if (window.Puntos) {
   sistemaClaro.addEventListener('change', pinta);
   boton.hidden = false;
   pinta();
+})();
+
+
+/* ── 12. Dock: marca la sección visible (solo en la home) ─────── */
+/* Los enlaces con data-seccion apuntan a secciones de esta página;   */
+/* se marca como actual la que ocupa el centro de la pantalla.        */
+(() => {
+  const enlaces = [...document.querySelectorAll('.dock [data-seccion]')];
+  const pares = enlaces
+    .map(a => [a, document.getElementById(a.dataset.seccion)])
+    .filter(([, s]) => s);
+  if (!pares.length || !('IntersectionObserver' in window)) return;
+
+  const marca = id => pares.forEach(([a, s]) => {
+    if (s.id === id) a.setAttribute('aria-current', 'true');
+    else a.removeAttribute('aria-current');
+  });
+
+  const obs = new IntersectionObserver(entradas => {
+    entradas.forEach(e => { if (e.isIntersecting) marca(e.target.id); });
+  }, { rootMargin: '-45% 0px -45% 0px' });
+  pares.forEach(([, s]) => obs.observe(s));
 })();

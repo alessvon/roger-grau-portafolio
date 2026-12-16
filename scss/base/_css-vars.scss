@@ -86,9 +86,6 @@
     color: var(--text) !important;
   }
 
-  #{$raiz} .navbar-dark .navbar-toggler-icon {
-    filter: invert(1);
-  }
 
   // El relieve de texto solo tiene sentido sobre fondo oscuro
   #{$raiz} .cs-page .cs-lead {

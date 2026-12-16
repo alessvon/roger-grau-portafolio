@@ -42,7 +42,7 @@
   <!-- Estilos personalizados -->
   <!-- Tema elegido por la persona (si lo hay): se aplica antes de pintar para evitar un destello -->
   <script>(()=>{try{const t=localStorage.getItem("tema");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}})();</script>
-  <link rel="stylesheet" href="../css/style.css?v=20261216" />
+  <link rel="stylesheet" href="../css/style.css?v=20261217" />
 </head>
 
 <body>
@@ -51,45 +51,36 @@
   <canvas id="particles-bg" aria-hidden="true"></canvas>
 
   <!-- ============================================================
-       HEADER — Barra de navegación
+       NAVEGACIÓN — dock flotante: lateral en escritorio, inferior en móvil
   ============================================================ -->
-  <header>
-    <nav class="navbar navbar-expand-lg navbar-dark fixed-top" id="navbar" aria-label="Navegación principal">
-      <div class="container">
-
-        <!-- Logo -->
-        <a class="navbar-brand" href="../index.html">ROGER GRAU</a>
-
-        <!-- Botón hamburguesa (mobile) -->
-        <!-- Botón de tema claro/oscuro (main.js lo muestra y le pone el icono) -->
-        <button class="theme-toggle ms-auto ms-lg-3 me-2 me-lg-0 order-lg-last" type="button" id="theme-toggle" hidden>
-          <i class="bi bi-moon-stars" aria-hidden="true"></i>
-        </button>
-
-        <button
-          class="navbar-toggler border-0"
-          type="button"
-          data-bs-toggle="collapse"
-          data-bs-target="#navMenu"
-          aria-controls="navMenu"
-          aria-expanded="false"
-          aria-label="Abrir menú"
-        >
-          <span class="navbar-toggler-icon"></span>
-        </button>
-
-        <!-- Links de navegación -->
-        <div class="collapse navbar-collapse" id="navMenu">
-          <ul class="navbar-nav ms-auto gap-2">
-            <li class="nav-item"><a class="nav-link active" href="sobre-mi.html" aria-current="page"><span class="nav-num">01</span> Sobre mí</a></li>
-            <li class="nav-item"><a class="nav-link" href="../index.html#proyectos"><span class="nav-num">02</span> Proyectos</a></li>
-            <li class="nav-item"><a class="nav-link" href="../index.html#contacto"><span class="nav-num">03</span> Contacto</a></li>
-          </ul>
-        </div>
-
-      </div>
-    </nav>
-  </header>
+  <nav class="dock" id="dock" aria-label="Navegación principal">
+    <a class="dock__link dock__brand" href="../index.html">
+      <span aria-hidden="true">R</span><span class="dock__label">Inicio</span>
+    </a>
+    <span class="dock__sep" aria-hidden="true"></span>
+    <ul class="dock__list">
+      <li>
+        <a class="dock__link" href="sobre-mi.html" aria-current="page">
+          <i class="bi bi-person" aria-hidden="true"></i><span class="dock__label">Sobre mí</span>
+        </a>
+      </li>
+      <li>
+        <a class="dock__link" href="../index.html#proyectos">
+          <i class="bi bi-grid-1x2" aria-hidden="true"></i><span class="dock__label">Proyectos</span>
+        </a>
+      </li>
+      <li>
+        <a class="dock__link" href="../index.html#contacto">
+          <i class="bi bi-chat-dots" aria-hidden="true"></i><span class="dock__label">Contacto</span>
+        </a>
+      </li>
+    </ul>
+    <span class="dock__sep" aria-hidden="true"></span>
+    <!-- Botón de tema claro/oscuro (main.js lo muestra y le pone el icono) -->
+    <button class="dock__link theme-toggle" type="button" id="theme-toggle" hidden>
+      <i class="bi bi-moon-stars" aria-hidden="true"></i><span class="dock__label">Cambiar tema</span>
+    </button>
+  </nav>
 
   <!-- ============================================================
        MAIN — Contenido principal
@@ -336,7 +327,7 @@
   <!-- Bootstrap Bundle JS -->
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
   <!-- Script principal -->
-  <script src="../js/main.js?v=20261216"></script>
+  <script src="../js/main.js?v=20261217"></script>
 
 </body>
 </html>
