@@ -1308,8 +1308,8 @@ body {
   height: 100%;
   padding: 1.5rem;
   border: 1px solid rgb(var(--text-rgb)/0.12);
-  border-radius: 14px;
-  background: rgb(var(--text-rgb)/0.015);
+  border-radius: 16px;
+  background: var(--surface);
   display: flex;
   flex-direction: column;
   transition: border-color 0.25s ease;
