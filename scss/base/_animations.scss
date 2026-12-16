@@ -43,15 +43,27 @@
 }
 
 // --- Clases de animación de entrada (scroll-driven via JS) ---
+// Se anima con keyframes (no con transition) para no chocar con las
+// transiciones de hover de cada tarjeta, y con `translate` (no `transform`)
+// para que los hover que usan transform sigan funcionando.
+// --reveal-delay lo pone el JS para escalonar elementos que entran juntos.
+
+@keyframes reveal-up {
+  from {
+    opacity: 0;
+    translate: 0 28px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
 
 .fade-in {
   opacity: 0;
-  transform: translateY(20px);
-  transition: opacity 0.6s vars.$ease, transform 0.6s vars.$ease;
 
   &.visible {
-    opacity: 1;
-    transform: translateY(0);
+    animation: reveal-up 0.75s vars.$ease-out var(--reveal-delay, 0s) both;
   }
 }
 
@@ -77,6 +89,79 @@
   animation: blink-cursor 1s step-end infinite;
 }
 
+// --- Transición entre páginas (View Transitions entre documentos) ---
+// Navegador sin soporte: navega como siempre. El dock lleva nombre propio
+// para quedarse quieto mientras cambia el contenido.
+
+@view-transition {
+  navigation: auto;
+}
+
+@keyframes pagina-sale {
+  to {
+    opacity: 0;
+    translate: 0 -12px;
+  }
+}
+
+@keyframes pagina-entra {
+  from {
+    opacity: 0;
+    translate: 0 16px;
+  }
+}
+
+::view-transition-old(root) {
+  animation: pagina-sale 0.22s ease-in both;
+}
+
+::view-transition-new(root) {
+  animation: pagina-entra 0.45s vars.$ease-out 0.08s both;
+}
+
+.dock {
+  view-transition-name: dock;
+}
+
+// --- Cambio de tema: círculo que nace y muere en el botón ---
+// A oscuro: el tema oscuro se EXPANDE desde el botón (la vista nueva crece).
+// A claro: el oscuro se CONTRAE hacia el botón (la vista vieja, encima, encoge).
+// El JS pone .vt-tema (+ .vt-tema--contrae al ir a claro) en <html>
+// y las variables --vt-x / --vt-y / --vt-r.
+
+@keyframes tema-expande {
+  from { clip-path: circle(0 at var(--vt-x, 50%) var(--vt-y, 50%)); }
+  to   { clip-path: circle(var(--vt-r, 150vmax) at var(--vt-x, 50%) var(--vt-y, 50%)); }
+}
+
+@keyframes tema-contrae {
+  from { clip-path: circle(var(--vt-r, 150vmax) at var(--vt-x, 50%) var(--vt-y, 50%)); }
+  to   { clip-path: circle(0 at var(--vt-x, 50%) var(--vt-y, 50%)); }
+}
+
+html.vt-tema {
+  .dock { view-transition-name: none; }
+
+  &::view-transition-old(root) {
+    animation: none;
+  }
+
+  &::view-transition-new(root) {
+    animation: tema-expande 0.6s vars.$ease-out both;
+  }
+}
+
+html.vt-tema.vt-tema--contrae {
+  &::view-transition-old(root) {
+    z-index: 1; // la vista vieja queda encima mientras encoge
+    animation: tema-contrae 0.55s cubic-bezier(0.64, 0, 0.78, 0) both; // acelera al cerrarse
+  }
+
+  &::view-transition-new(root) {
+    animation: none;
+  }
+}
+
 // --- Respeto a prefers-reduced-motion ---
 @media (prefers-reduced-motion: reduce) {
   *,
@@ -88,10 +173,17 @@
     scroll-behavior: auto !important;
   }
 
-  .fade-in {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+
+  .fade-in,
+  .fade-in.visible {
     opacity: 1;
-    transform: none;
-    transition: none;
+    translate: none;
+    animation: none;
   }
 
   .hero-animate {

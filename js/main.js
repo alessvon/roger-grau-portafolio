@@ -14,6 +14,7 @@ if (avatarImg) {
 
 /* ── 3. Animación fade-in con IntersectionObserver ───────── */
 const fadeEls = document.querySelectorAll(
+  '.section-heading, .project-tile, .about-card, .contact-item, .whatsapp-cta, ' +
   '.skill-card, .project-card, .contact-info, .contact-form, .avatar-img, .quick-facts'
 );
 
@@ -21,12 +22,15 @@ fadeEls.forEach(el => el.classList.add('fade-in'));
 
 const observer = new IntersectionObserver(
   entries => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
+    // Los que entran en el mismo instante (p. ej. una fila de tarjetas)
+    // aparecen escalonados, uno tras otro.
+    entries
+      .filter(entry => entry.isIntersecting)
+      .forEach((entry, i) => {
+        entry.target.style.setProperty('--reveal-delay', `${Math.min(i, 5) * 90}ms`);
         entry.target.classList.add('visible');
         observer.unobserve(entry.target);
-      }
-    });
+      });
   },
   { threshold: 0.12 }
 );
@@ -533,8 +537,7 @@ if (window.Puntos) {
     boton.setAttribute('aria-label', claro ? 'Cambiar a modo oscuro' : 'Cambiar a modo claro');
   };
 
-  boton.addEventListener('click', () => {
-    const nuevo = temaActual() === 'light' ? 'dark' : 'light';
+  const cambia = nuevo => {
     try {
       if (nuevo === temaSistema()) {
         delete raiz.dataset.theme;
@@ -548,6 +551,30 @@ if (window.Puntos) {
     }
     pinta();
     document.dispatchEvent(new CustomEvent('temachange'));
+  };
+
+  // Con soporte de View Transitions, el tema nuevo se revela en círculo
+  // desde el botón; sin soporte (o con movimiento reducido) cambia directo.
+  boton.addEventListener('click', () => {
+    const nuevo = temaActual() === 'light' ? 'dark' : 'light';
+    const reducir = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!document.startViewTransition || reducir) return cambia(nuevo);
+
+    const r = boton.getBoundingClientRect();
+    const x = r.left + r.width / 2;
+    const y = r.top + r.height / 2;
+    const radio = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+    raiz.style.setProperty('--vt-x', `${x}px`);
+    raiz.style.setProperty('--vt-y', `${y}px`);
+    raiz.style.setProperty('--vt-r', `${radio}px`);
+    // A oscuro se expande; a claro, el oscuro se contrae hacia el botón.
+    raiz.classList.add('vt-tema');
+    raiz.classList.toggle('vt-tema--contrae', nuevo === 'light');
+
+    const vt = document.startViewTransition(() => cambia(nuevo));
+    const limpia = () => raiz.classList.remove('vt-tema', 'vt-tema--contrae');
+    vt.ready.catch(() => {});
+    vt.finished.then(limpia, limpia);
   });
 
   sistemaClaro.addEventListener('change', pinta);
