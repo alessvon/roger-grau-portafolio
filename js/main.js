@@ -44,6 +44,10 @@ fadeEls.forEach(el => observer.observe(el));
 /* Sólo se dibuja lo visible por frame (rinde con miles de puntos).   */
 const meshCanvas = document.getElementById('particles-bg');
 
+// Cursores simulados de la portada (sección 14): la malla también se
+// ilumina bajo ellos. Coordenadas de pantalla, como el mouse.
+const punterosRol = [];
+
 if (meshCanvas && meshCanvas.getContext) {
   const ctx = meshCanvas.getContext('2d');
   const TAU = Math.PI * 2;
@@ -394,10 +398,14 @@ if (meshCanvas && meshCanvas.getContext) {
 
     // Sin cambios (sin scroll, sin puntero, sin figura animándose): no se
     // redibuja nada. Así la página en reposo no gasta CPU ni GPU.
-    const animando = pointers.length > 0 || (shapeVisible && !reduceMotion);
+    // En táctil, los cursores de la portada sustituyen a los punteros que
+    // vagan solos (si no, se juntan seis manchas de luz en pantalla)
+    const activos = !punterosRol.length ? pointers
+      : canHover ? pointers.concat(punterosRol) : punterosRol;
+    const animando = activos.length > 0 || (shapeVisible && !reduceMotion);
     if (!dirty && !animando && !pointersWere && scrollY === lastScrollY && !(shapeWasLit && !shapeVisible)) return;
     dirty = false;
-    pointersWere = pointers.length > 0;
+    pointersWere = activos.length > 0;
     lastScrollY = scrollY;
 
     if (shapeVisible) updateShape(t); else if (shapeFlags) clearShape();
@@ -422,9 +430,9 @@ if (meshCanvas && meshCanvas.getContext) {
     }
 
     // Paso 3: puntos iluminados por el cursor (sólo las celdas cercanas)
-    if (pointers.length) {
+    if (activos.length) {
       const lit = new Map();
-      for (const p of pointers) {
+      for (const p of activos) {
         const c0 = Math.max(0, Math.floor((p.x - RADIUS - offsetX) / SPACING));
         const c1 = Math.min(cols - 1, Math.ceil((p.x + RADIUS - offsetX) / SPACING));
         const r0 = Math.max(0, Math.floor((p.y + scrollY - RADIUS - offsetY) / SPACING));
@@ -693,4 +701,411 @@ if (window.Puntos) {
     clearTimeout(timers.get(el));
     timers.set(el, setTimeout(() => el.classList.remove('scroll-activo'), ESPERA));
   }, { capture: true, passive: true });
+})();
+
+
+/* ── 14. Cursores colaborativos en la home ──────────────────────── */
+/* Tres cursores simulados con los roles del proceso trabajan sobre   */
+/* la home como en un archivo compartido: Diseño selecciona títulos   */
+/* e imágenes, Producto comenta textos y Código «pulsa» botones y     */
+/* tecnologías. Son roles, no visitantes reales.                      */
+/*                                                                    */
+/* Como en un tablero compartido, cada cursor está en un punto de la  */
+/* página y se desplaza con ella. Cuando la persona cambia de sección */
+/* y se detiene, los que quedaron atrás viajan hasta ella, cada uno   */
+/* tras su propia pausa. Al trabajar se anclan al elemento y lo que   */
+/* dejan (selección, comentario, anillo) se queda pegado a él; si el  */
+/* elemento sale de la pantalla, abandonan la tarea. Se apartan del   */
+/* mouse, se pausan con la pestaña oculta y no aparecen con           */
+/* movimiento reducido.                                               */
+(() => {
+  if (!document.getElementById('hero') ||
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  const capa = document.createElement('div');   // cursores (fija)
+  capa.className = 'cursores-rol';
+  const marcas = document.createElement('div'); // lo que dejan (documento)
+  marcas.className = 'marcas-rol';
+  capa.setAttribute('aria-hidden', 'true');
+  marcas.setAttribute('aria-hidden', 'true');
+  document.body.append(marcas, capa);
+
+  const FLECHA =
+    '<svg class="cursor-rol__arrow" viewBox="0 0 26 26"><path transform="translate(1.25 1.25)" ' +
+    'd="M0.93 2.18C0.62 1.37 1.42 0.57 2.23 0.88L22.22 8.5C23.07 8.82 23.06 10.02 22.21 10.33L14.17 13.28C13.89 13.38 13.68 13.6 13.6 13.87L10.71 23.32C10.45 24.19 9.23 24.23 8.91 23.39L0.93 2.18Z" ' +
+    'stroke-width="1.6" stroke-linejoin="round"/></svg>';
+
+  const ABORTA = Symbol('aborta');
+  const azar = (a, b) => a + Math.random() * (b - a);
+  const elige = lista => lista[Math.floor(Math.random() * lista.length)];
+  const suave = t => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+
+  // ── Reloj propio: solo avanza mientras la animación corre ──────
+  let reloj = 0, ultimo = 0, corriendo = false, raf = 0;
+  const pendientes = new Set(); // { c, fin, resolver, rechazar, alAvanzar? }
+
+  const tarea = (c, dura, alAvanzar) => new Promise((resolver, rechazar) =>
+    pendientes.add({ c, fin: reloj + dura, resolver, rechazar, alAvanzar }));
+  const espera = (c, ms) => tarea(c, ms);
+
+  // ── Geometría (coordenadas de pantalla salvo que se diga) ───────
+  // Límites de un elemento; en textos, solo lo que ocupa el texto
+  const limites = el => {
+    if (el.matches('img, picture, .project-tile__media, .btn, a, li')) return el.getBoundingClientRect();
+    const r = document.createRange();
+    r.selectNodeContents(el);
+    return r.getBoundingClientRect();
+  };
+  const dock = () => document.querySelector('.dock')?.getBoundingClientRect();
+  const choca = (x, y, r, m = 24) =>
+    r && x > r.left - m && x < r.right + m && y > r.top - m && y < r.bottom + m;
+
+  // ¿El elemento está cómodo en pantalla (entero, lejos de bordes y dock)?
+  const aLaVista = el => {
+    const r = limites(el), vh = innerHeight;
+    if (!r.width || r.top < 50 || r.bottom > vh - 70 || r.height > vh * 0.6) return false;
+    return !choca(r.left + r.width / 2, r.top + r.height / 2, dock(), 0);
+  };
+  const libre = c => (c.objetivo ? !c.objetivo.isConnected || !(() => {
+    const r = limites(c.objetivo);
+    return r.bottom > 0 && r.top < innerHeight;
+  })() : false);
+
+  // Un punto fijo de la pantalla (los cursores en reposo acompañan el scroll)
+  // Un punto fijo de la página: se desplaza con el contenido, como el
+  // cursor de alguien que trabaja en otra parte del tablero
+  const enDocumento = (x, y) => ({ x: x + scrollX, y: y + scrollY });
+  const fijoEnPagina = (px, py) => () => ({ x: px - scrollX, y: py - scrollY });
+  const fijo = (x, y) => {
+    const d = enDocumento(x, y);
+    return fijoEnPagina(d.x, d.y);
+  };
+  // Un punto vivo sobre un elemento (sigue al elemento al hacer scroll)
+  const sobre = (el, fx, fy, dx = 0, dy = 0) => () => {
+    const r = limites(el);
+    return { x: r.left + r.width * fx + dx, y: r.top + r.height * fy + dy };
+  };
+
+  // Marca en el documento (queda pegada al contenido)
+  const pieza = (c, clase, rol) => {
+    const el = document.createElement('div');
+    el.className = clase;
+    el.style.setProperty('--rol', `var(--rol-${rol})`);
+    marcas.appendChild(el);
+    c.piezas.add(el);
+    return el;
+  };
+  const retira = async (c, el, ms = 400) => {
+    el.classList.add('is-saliendo');
+    await espera(c, ms);
+    el.remove();
+    c.piezas.delete(el);
+  };
+
+  // ── Cursores ───────────────────────────────────────────────────
+  const crea = (rol, nombre) => {
+    const el = document.createElement('div');
+    el.className = 'cursor-rol';
+    el.style.setProperty('--rol', `var(--rol-${rol})`);
+    el.innerHTML = `${FLECHA}<span class="cursor-rol__tag">${nombre}</span>`;
+    capa.appendChild(el);
+    return { el, rol, x: -40, y: -40, ox: 0, oy: 0, ancla: null, viaje: null, objetivo: null, arrastre: null, piezas: new Set(), pausa: azar(250, 1100) };
+  };
+
+  // Viaja en curva hasta un destino vivo y se queda anclado a él
+  const mueve = (c, destino, factor = 1) => {
+    const p = destino();
+    const dist = Math.hypot(p.x - c.x, p.y - c.y);
+    const dura = Math.min(2400, 450 + dist * 1.7) * factor;
+    // El origen se guarda en el documento: si hay scroll a mitad del
+    // viaje, la curva sale de donde de verdad estaba el cursor
+    c.viaje = { x0: c.px, y0: c.py, destino, curva: azar(-0.25, 0.25), inicio: reloj, dura };
+    c.ancla = null;
+    return tarea(c, dura).then(() => { c.viaje = null; c.ancla = destino; });
+  };
+
+  const pulsa = async (c, ms = 220) => {
+    c.el.classList.add('is-pressing');
+    await espera(c, ms);
+    c.el.classList.remove('is-pressing');
+  };
+
+  // Paseo a un punto libre de la pantalla (lejos de bordes y del dock)
+  const vaga = c => {
+    const d = dock();
+    let fx, fy, n = 0;
+    do {
+      fx = azar(0.08, 0.9);
+      fy = azar(0.14, 0.82);
+    } while (choca(fx * innerWidth, fy * innerHeight, d, 60) && ++n < 12);
+    return mueve(c, fijo(fx * innerWidth, fy * innerHeight));
+  };
+
+  // ── Lo que hace cada rol ───────────────────────────────────────
+  const nombreDe = el => {
+    if (el.matches('.project-tile__media, img')) return 'Imagen';
+    const t = el.textContent.trim().replace(/\s+/g, ' ');
+    return t.length > 16 ? `${t.slice(0, 15)}…` : t;
+  };
+
+  // Diseño: selecciona arrastrando de esquina a esquina
+  const diseno = {
+    objetivos: '.hero-title-line, .section-heading, .project-tile__title, .project-tile__media, .whatsapp-cta__title',
+    async actua(c, el) {
+      await mueve(c, sobre(el, 0, 0, -8, -5));
+      await espera(c, 250);
+      c.el.classList.add('is-pressing');
+      const r = limites(el);
+      const sel = pieza(c, 'rol-seleccion', 'diseno');
+      sel.innerHTML = '<i></i><i></i><i></i><i></i><b></b>';
+      c.arrastre = { ...enDocumento(r.left - 8, r.top - 5), sel };
+      await mueve(c, sobre(el, 1, 1, 8, 5), 0.8);
+      c.arrastre = null;
+      c.el.classList.remove('is-pressing');
+      const f = limites(el);
+      sel.querySelector('b').textContent =
+        `${nombreDe(el)} · ${Math.round(f.width + 16)} × ${Math.round(f.height + 10)}`;
+      sel.classList.add('is-lista');
+      await espera(c, 500);
+      await vaga(c);
+      await espera(c, 1400);
+      await retira(c, sel);
+    },
+  };
+
+  // Producto: deja un comentario según lo que esté leyendo
+  const NOTAS = [
+    ['.hero-desc', ['¿Lo validamos con usuarios?', 'Menos texto, más claro', 'Esto es lo que más convierte 👀']],
+    ['.project-tile__desc', ['¿Qué métrica movió esto?', 'Este caso cierra muy bien', 'Contar el antes y el después']],
+    ['.project-tile__meta', ['¿Ya salió del piloto?', 'Fechas al día ✔']],
+    ['.whatsapp-cta__desc', ['Respuesta en menos de 24 h 🙌', 'CTA claro, me gusta']],
+  ];
+  const producto = {
+    objetivos: NOTAS.map(([s]) => s).join(', '),
+    async actua(c, el) {
+      await mueve(c, sobre(el, azar(0.2, 0.8), azar(0.25, 0.75)));
+      await pulsa(c);
+      const nota = pieza(c, 'rol-comentario is-escribiendo', 'producto');
+      const p = enDocumento(c.x, c.y);
+      const aLaIzquierda = c.x > innerWidth * 0.6;
+      // Abajo en la pantalla se abre hacia arriba (si no, la tapa el dock)
+      if (c.y > innerHeight * 0.6) {
+        nota.classList.add('is-arriba');
+        nota.style.top = `${p.y - 10}px`;
+      } else {
+        nota.style.top = `${p.y + 18}px`;
+      }
+      if (aLaIzquierda) nota.style.right = `${document.documentElement.clientWidth - p.x + 8}px`;
+      else nota.style.left = `${p.x + 14}px`;
+      const texto = elige(NOTAS.find(([s]) => el.matches(s))[1]);
+      for (const letra of texto) {
+        nota.textContent += letra;
+        await espera(c, azar(35, 75));
+      }
+      nota.classList.remove('is-escribiendo');
+      await espera(c, 600);
+      await vaga(c);
+      await espera(c, 1600);
+      await retira(c, nota);
+    },
+  };
+
+  // Código: pulsa botones, enlaces y tecnologías
+  const toastDe = el => {
+    if (el.matches('.project-tile__tech li')) {
+      return `npm i ${el.textContent.trim().split(/[\s·]+/)[0].toLowerCase()} ✓`;
+    }
+    if (el.matches('.project-tile__cta')) return elige(['merge ✓', 'review ok ✓', 'preview listo ✓']);
+    return elige(['deploy ✓', 'build ok ✓', 'tests ✓']);
+  };
+  const codigo = {
+    objetivos: '#hero .btn, .project-tile__cta, .project-tile__tech li, .whatsapp-cta .btn',
+    async actua(c, el) {
+      await mueve(c, sobre(el, azar(0.35, 0.7), azar(0.35, 0.7)));
+      await espera(c, 200);
+      await pulsa(c, 260);
+      const r = el.getBoundingClientRect();
+      const a = enDocumento(r.left, r.top);
+      const anillo = pieza(c, 'rol-anillo', 'codigo');
+      Object.assign(anillo.style, {
+        left: `${a.x - 4}px`, top: `${a.y - 4}px`,
+        width: `${r.width + 8}px`, height: `${r.height + 8}px`,
+        borderRadius: getComputedStyle(el).borderRadius,
+      });
+      const toast = pieza(c, 'rol-toast', 'codigo');
+      toast.textContent = toastDe(el);
+      Object.assign(toast.style, { left: `${a.x + r.width / 2}px`, top: `${a.y - 30}px` });
+      await espera(c, 1600);
+      anillo.remove(); c.piezas.delete(anillo);
+      toast.remove(); c.piezas.delete(toast);
+    },
+  };
+
+  // ── Ciclo de cada rol ──────────────────────────────────────────
+  // Los demás cursores no deben elegir el mismo elemento a la vez
+  const ocupados = new Set();
+  const abandona = c => {
+    for (const t of [...pendientes]) {
+      if (t.c === c) { pendientes.delete(t); t.rechazar(ABORTA); }
+    }
+    // Se queda donde estaba en la página; si quedó fuera de la vista,
+    // el bucle lo hará viajar hasta la sección en la que está la persona
+    // (c.px/c.py: su lugar en la página en el último cuadro; c.x/c.y aún
+    // no reflejan un scroll que acaba de ocurrir)
+    c.viaje = null;
+    c.ancla = fijoEnPagina(c.px, c.py);
+    c.arrastre = null;
+    c.el.classList.remove('is-pressing');
+    for (const el of c.piezas) {
+      el.classList.add('is-saliendo');
+      setTimeout(() => el.remove(), 400);
+    }
+    c.piezas.clear();
+  };
+
+  const vive = async (c, rol, retraso) => {
+    c.ancla = fijo(c.x, c.y);
+    await espera(c, retraso);
+    c.el.classList.add('is-visible');
+    for (;;) {
+      try {
+        await vaga(c);
+        await espera(c, azar(600, 1800));
+        const candidatos = [...document.querySelectorAll(rol.objetivos)]
+          .filter(el => !ocupados.has(el) && aLaVista(el));
+        if (candidatos.length) {
+          c.objetivo = elige(candidatos);
+          ocupados.add(c.objetivo);
+          await rol.actua(c, c.objetivo);
+        }
+        await espera(c, azar(1500, 3500));
+      } catch (e) {
+        if (e !== ABORTA) throw e;
+      } finally {
+        ocupados.delete(c.objetivo);
+        c.objetivo = null;
+      }
+    }
+  };
+
+  const cursores = [
+    [crea('producto', 'Producto'), producto, 400, [-0.05, 0.7]],
+    [crea('diseno', 'Diseño'), diseno, 1500, [1.05, 0.35]],
+    [crea('codigo', 'Código'), codigo, 2600, [0.5, 1.05]],
+  ];
+
+  // ── Scroll: cuándo se detuvo y qué queda fuera de la vista ────────
+  let ultimoScroll = 0;
+  window.addEventListener('scroll', () => { ultimoScroll = performance.now(); }, { passive: true });
+  const fuera = (x, y) => {
+    if (typeof x === 'object') ({ x, y } = x);
+    return x < -10 || x > innerWidth + 10 || y < -10 || y > innerHeight + 10;
+  };
+
+  // ── Mouse: los cursores se apartan si se les acerca ──────────────
+  let mx = -9999, my = -9999;
+  document.addEventListener('pointermove', e => {
+    if (e.pointerType === 'touch') return;
+    mx = e.clientX; my = e.clientY;
+  }, { passive: true });
+  document.documentElement.addEventListener('mouseleave', () => { mx = my = -9999; });
+
+  // ── Bucle ────────────────────────────────────────────────────────
+  const cuadro = t => {
+    const dt = Math.min(50, ultimo ? t - ultimo : 16);
+    ultimo = t;
+    reloj += dt;
+
+    const quieto = performance.now() - ultimoScroll;
+    for (const [c] of cursores) {
+      if (libre(c)) abandona(c); // su elemento salió de la pantalla
+      // Se quedó atrás (o iba hacia un punto que ya no se ve): cuando la
+      // persona deja de hacer scroll, tras su propia pausa, la alcanza
+      else if (!c.objetivo && c.el.classList.contains('is-visible') &&
+               (c.viaje ? fuera(c.viaje.destino()) : fuera(c.x, c.y))) {
+        if (quieto > c.pausa) {
+          c.pausa = azar(250, 1100);
+          abandona(c);
+        }
+      }
+    }
+
+    for (const tarea of [...pendientes]) {
+      tarea.alAvanzar?.();
+      if (reloj >= tarea.fin) {
+        pendientes.delete(tarea);
+        tarea.resolver();
+      }
+    }
+
+    punterosRol.length = 0;
+    for (const [c] of cursores) {
+      if (c.viaje) {
+        const v = c.viaje, p = v.destino();
+        const t = suave(Math.min(1, (reloj - v.inicio) / v.dura)), u = 1 - t;
+        const x0 = v.x0 - scrollX, y0 = v.y0 - scrollY; // origen, en pantalla
+        const dist = Math.hypot(p.x - x0, p.y - y0) || 1;
+        const cx = (x0 + p.x) / 2 - ((p.y - y0) / dist) * v.curva * dist;
+        const cy = (y0 + p.y) / 2 + ((p.x - x0) / dist) * v.curva * dist;
+        c.x = u * u * x0 + 2 * u * t * cx + t * t * p.x;
+        c.y = u * u * y0 + 2 * u * t * cy + t * t * p.y;
+      } else if (c.ancla) {
+        const p = c.ancla();
+        c.x = p.x;
+        c.y = p.y;
+      }
+
+      // Esquiva: empuja el cursor lejos del mouse y vuelve solo
+      const dx = c.x + c.ox - mx, dy = c.y + c.oy - my, d = Math.hypot(dx, dy);
+      if (d < 110 && d > 0.1) {
+        const f = (110 - d) / 110;
+        c.ox += (dx / d) * f * 6;
+        c.oy += (dy / d) * f * 6;
+      }
+      c.ox *= 0.92;
+      c.oy *= 0.92;
+
+      // La capa está en el documento: el scroll nativo los desplaza sin
+      // retraso y aquí solo se corrige su posición en la página
+      const x = c.x + c.ox, y = c.y + c.oy;
+      c.px = c.x + scrollX;
+      c.py = c.y + scrollY;
+      c.el.style.transform = `translate3d(${x + scrollX}px, ${y + scrollY}px, 0)`;
+      if (c.arrastre) {
+        const { x: x0, y: y0, sel } = c.arrastre;
+        const p = enDocumento(c.x, c.y);
+        Object.assign(sel.style, {
+          left: `${Math.min(x0, p.x)}px`, top: `${Math.min(y0, p.y)}px`,
+          width: `${Math.abs(p.x - x0)}px`, height: `${Math.abs(p.y - y0)}px`,
+        });
+      }
+      if (c.el.classList.contains('is-visible')) punterosRol.push({ x, y });
+    }
+    raf = requestAnimationFrame(cuadro);
+  };
+
+  const decide = () => {
+    if (!document.hidden && !corriendo) {
+      corriendo = true;
+      ultimo = 0;
+      raf = requestAnimationFrame(cuadro);
+    } else if (document.hidden && corriendo) {
+      corriendo = false;
+      cancelAnimationFrame(raf);
+      punterosRol.length = 0; // la malla deja de iluminarse bajo ellos
+    }
+  };
+  document.addEventListener('visibilitychange', decide);
+
+  // Empiezan cuando el título ya se descifró; entran desde los bordes
+  window.addEventListener('load', () => {
+    for (const [c, rol, retraso, [fx, fy]] of cursores) {
+      c.x = fx * innerWidth;
+      c.y = fy * innerHeight;
+      c.px = c.x + scrollX;
+      c.py = c.y + scrollY;
+      vive(c, rol, 1400 + retraso);
+    }
+    decide();
+  });
 })();
