@@ -117,6 +117,45 @@ main section[id] {
   color: var(--on-accent);
 }
 
+@property --sb-thumb {
+  syntax: "<color>";
+  inherits: false;
+  initial-value: transparent;
+}
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--sb-thumb) transparent;
+}
+
+.scroll-activo {
+  --sb-thumb: var(--text);
+}
+
+html {
+  transition: --sb-thumb 0.5s ease;
+}
+html.scroll-activo {
+  transition-duration: 0.15s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    transition: none;
+  }
+}
+@supports not (scrollbar-color: auto) {
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--sb-thumb);
+    border-radius: 999px;
+  }
+}
 h1, h2, h3,
 .display-2, .display-4, .display-6 {
   font-family: "Syne", sans-serif;
@@ -1102,11 +1141,15 @@ html.has-figma-cursor * {
   text-decoration: none;
   transition: background-color 0.25s ease, color 0.25s ease, transform 0.25s ease;
 }
-.dock__link:hover, .dock__link:focus-visible {
-  color: var(--text);
-  background: rgb(var(--text-rgb)/0.08);
+@media (hover: hover) and (pointer: fine) {
+  .dock__link:hover {
+    color: var(--text);
+    background: rgb(var(--text-rgb)/0.08);
+  }
 }
 .dock__link:focus-visible {
+  color: var(--text);
+  background: rgb(var(--text-rgb)/0.08);
   outline: 2px solid var(--accent-ink);
   outline-offset: 2px;
 }
@@ -1176,7 +1219,13 @@ html.has-figma-cursor * {
     transform: translate(-6px, -50%);
     transition: opacity 0.15s ease, transform 0.15s ease;
   }
-  .dock__link:hover .dock__label, .dock__link:focus-visible .dock__label {
+  .dock__link:focus-visible .dock__label {
+    opacity: 1;
+    transform: translate(0, -50%);
+  }
+}
+@media (min-width: 992px) and (hover: hover) and (pointer: fine) {
+  .dock__link:hover .dock__label {
     opacity: 1;
     transform: translate(0, -50%);
   }
