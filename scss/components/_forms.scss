@@ -34,24 +34,24 @@
   color: rgb(var(--text-rgb) / 0.6);
 }
 
-// ── Panel de contacto por WhatsApp (reemplaza al formulario) ────────
+// ── Panel único de contacto: WhatsApp como acción principal ────────
 .whatsapp-cta {
-  height: 100%;
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
-  justify-content: center;
+  align-items: center;
   gap: 1rem;
+  margin: 0;
   padding: clamp(1.75rem, 4vw, 3rem);
+  font-style: normal;
+  text-align: center;
   background: rgb(var(--text-rgb) / 0.03);
   border: 1px solid rgb(var(--text-rgb) / 0.12);
   border-radius: vars.$radius-md;
-}
 
-.whatsapp-cta__icon {
-  font-size: 2.6rem;
-  line-height: 1;
-  color: #25d366; // verde de WhatsApp, para reconocerlo al instante
+  .availability {
+    margin-bottom: 0.5rem;
+    text-align: left;
+  }
 }
 
 .whatsapp-cta__title {
@@ -70,13 +70,20 @@
   line-height: 1.5;
 }
 
-// Acciones secundarias bajo el botón de WhatsApp (email y CV)
+// Acciones secundarias bajo el botón de WhatsApp (email, LinkedIn, GitHub)
 .contact-secondary {
   display: flex;
   flex-wrap: wrap;
+  justify-content: center;
   gap: 0.75rem;
-  padding-top: 1rem;
+  padding-top: 1.25rem;
   margin-top: 0.5rem;
   border-top: 1px solid rgb(var(--text-rgb) / 0.12);
   width: 100%;
+}
+
+.contact-location {
+  margin: 0;
+  font-size: 0.82rem;
+  color: rgb(var(--text-rgb) / 0.6);
 }

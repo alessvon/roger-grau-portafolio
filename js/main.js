@@ -14,8 +14,8 @@ if (avatarImg) {
 
 /* ── 3. Animación fade-in con IntersectionObserver ───────── */
 const fadeEls = document.querySelectorAll(
-  '.section-heading, .project-tile, .about-card, .contact-item, .whatsapp-cta, ' +
-  '.skill-card, .project-card, .contact-info, .contact-form, .avatar-img, .quick-facts'
+  '.section-heading, .project-tile, .about-card, .whatsapp-cta, ' +
+  '.skill-card, .project-card, .contact-form, .avatar-img, .quick-facts'
 );
 
 fadeEls.forEach(el => el.classList.add('fade-in'));
