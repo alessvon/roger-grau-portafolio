@@ -41,7 +41,7 @@
     .cs-meta dt { color: var(--accent-ink); font-family: "IBM Plex Mono", monospace; font-size: .68rem; letter-spacing: 2px; text-transform: uppercase; margin-bottom: .2rem; }
     .cs-meta dd { margin: 0; color: var(--text); font-size: .95rem; }
     .cs-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
-    .cs-stat { border: 1px solid rgb(var(--accent-ink-rgb) / .18); border-radius: 14px; padding: 1.5rem 1.25rem; background: rgb(var(--accent-ink-rgb) / .03); }
+    .cs-stat { border: 1px solid rgb(var(--accent-ink-rgb) / .18); border-radius: 16px; padding: 1.5rem 1.25rem; background: var(--surface); }
     .cs-stat__num { font-family: "Syne", sans-serif; font-weight: 800; font-size: clamp(1.5rem, 3.4vw, 2.3rem); color: var(--accent-ink); line-height: 1.05; }
     .cs-stat__label { color: var(--text-muted); font-size: .82rem; margin-top: .5rem; }
     .cs-callout { border-left: 3px solid var(--accent-ink); background: rgb(var(--accent-ink-rgb) / .04); border-radius: 0 12px 12px 0; padding: 1.25rem 1.5rem; }
@@ -52,7 +52,7 @@
     .cs-table tbody tr:hover { background: rgb(var(--accent-ink-rgb) / .03); }
     .cs-table strong { color: var(--text); }
     .cs-table-wrap { overflow-x: auto; border: 1px solid rgb(var(--text-rgb) / .1); border-radius: 14px; }
-    .cs-card { border: 1px solid rgb(var(--text-rgb) / .12); border-radius: 14px; padding: 1.5rem; height: 100%; background: rgb(var(--text-rgb) / .015); }
+    .cs-card { border: 1px solid rgb(var(--text-rgb) / .12); border-radius: 16px; padding: 1.5rem; height: 100%; background: var(--surface); }
     .cs-card__kicker { color: var(--accent-ink); font-family: "IBM Plex Mono", monospace; font-size: .7rem; letter-spacing: 2px; }
     .cs-card h3 { font-size: 1.1rem; margin: .4rem 0 .6rem; }
     .cs-card p { color: var(--text-muted); font-size: .92rem; margin: 0; }
@@ -79,24 +79,24 @@
     <ul class="dock__list">
       <li>
         <a class="dock__link" href="../index.html#proyectos" aria-current="page">
-          <i class="bi bi-grid-1x2" aria-hidden="true"></i><span class="dock__label">Proyectos</span>
+          <svg class="dock__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8.5 7V5.5A1.5 1.5 0 0 1 10 4h4a1.5 1.5 0 0 1 1.5 1.5V7"/></svg><span class="dock__label">Proyectos</span>
         </a>
       </li>
       <li>
         <a class="dock__link" href="sobre-mi.html">
-          <i class="bi bi-person" aria-hidden="true"></i><span class="dock__label">Sobre mí</span>
+          <svg class="dock__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0"/></svg><span class="dock__label">Sobre mí</span>
         </a>
       </li>
       <li>
         <a class="dock__link" href="../index.html#contacto">
-          <i class="bi bi-chat-dots" aria-hidden="true"></i><span class="dock__label">Contacto</span>
+          <svg class="dock__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11.5a7.5 7.5 0 0 1-10.9 6.7L4.5 19.5l1.3-4.3A7.5 7.5 0 1 1 20 11.5z"/></svg><span class="dock__label">Contacto</span>
         </a>
       </li>
     </ul>
     <span class="dock__sep" aria-hidden="true"></span>
     <!-- Botón de tema claro/oscuro (main.js lo muestra y le pone el icono) -->
     <button class="dock__link theme-toggle" type="button" id="theme-toggle" hidden>
-      <i class="bi bi-moon-stars" aria-hidden="true"></i><span class="dock__label">Cambiar tema</span>
+      <svg class="dock__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19.5 14.5A7.5 7.5 0 1 1 9.5 4.5a6 6 0 0 0 10 10z"/></svg><span class="dock__label">Cambiar tema</span>
     </button>
   </nav>
 
