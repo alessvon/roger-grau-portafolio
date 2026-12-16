@@ -677,3 +677,20 @@ if (window.Puntos) {
   }, { rootMargin: '-45% 0px -45% 0px' });
   pares.forEach(([, s]) => obs.observe(s));
 })();
+
+
+/* ── 13. Barras de scroll: visibles solo mientras se desplaza ─── */
+/* El listener en fase de captura recibe también el scroll de los    */
+/* contenedores internos (el evento no burbujea).                    */
+(() => {
+  const ESPERA = 900; // ms sin scroll antes de ocultar la barra
+  const timers = new WeakMap();
+
+  document.addEventListener('scroll', e => {
+    const el = e.target === document ? document.documentElement : e.target;
+    if (!(el instanceof Element)) return;
+    el.classList.add('scroll-activo');
+    clearTimeout(timers.get(el));
+    timers.set(el, setTimeout(() => el.classList.remove('scroll-activo'), ESPERA));
+  }, { capture: true, passive: true });
+})();

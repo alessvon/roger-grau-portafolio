@@ -67,13 +67,18 @@ $dock-btn: 44px;        // tamaño táctil mínimo de cada botón
   text-decoration: none;
   @include mx.transition(background-color, color, transform);
 
-  &:hover,
-  &:focus-visible {
-    color: var(--text);
-    background: rgb(var(--text-rgb) / 0.08);
+  // En pantallas táctiles el :hover queda "pegado" tras tocar el botón
+  // (p. ej. el de tema), así que solo se aplica con un puntero real
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
+      color: var(--text);
+      background: rgb(var(--text-rgb) / 0.08);
+    }
   }
 
   &:focus-visible {
+    color: var(--text);
+    background: rgb(var(--text-rgb) / 0.08);
     outline: 2px solid var(--accent-ink);
     outline-offset: 2px;
   }
@@ -151,10 +156,16 @@ $dock-btn: 44px;        // tamaño táctil mínimo de cada botón
     transform: translate(-6px, -50%);
     transition: opacity 0.15s ease, transform 0.15s ease;
 
-    .dock__link:hover &,
     .dock__link:focus-visible & {
       opacity: 1;
       transform: translate(0, -50%);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .dock__link:hover & {
+        opacity: 1;
+        transform: translate(0, -50%);
+      }
     }
   }
 }

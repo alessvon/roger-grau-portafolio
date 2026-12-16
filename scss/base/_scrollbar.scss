@@ -1,0 +1,57 @@
+// ============================================================
+//   BARRAS DE SCROLL MINIMALISTAS
+//   Finas, con el carril transparente (si tuviera color propio, al
+//   cambiar de tema se desfasa de la animación en círculo) y el pulgar negro
+//   (tema claro) o blanco (tema oscuro). Invisibles en reposo: main.js pone la
+//   clase .scroll-activo en el elemento que se desplaza (html
+//   para la página) y la quita poco después de que se detiene.
+// ============================================================
+
+// Color del "pulgar" como propiedad registrada para poder animarlo
+@property --sb-thumb {
+  syntax: '<color>';
+  inherits: false;
+  initial-value: transparent;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--sb-thumb) transparent;
+}
+
+.scroll-activo {
+  --sb-thumb: var(--text); // casi negro en claro, casi blanco en oscuro
+}
+
+// Solo la barra de la página aparece y se desvanece con suavidad
+// (en `*` pisaría las transiciones propias de cada elemento)
+html {
+  transition: --sb-thumb 0.5s ease;
+
+  &.scroll-activo {
+    transition-duration: 0.15s;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    transition: none;
+  }
+}
+
+// Safari no entiende scrollbar-color: misma idea con ::-webkit-scrollbar
+@supports not (scrollbar-color: auto) {
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: var(--sb-thumb);
+    border-radius: 999px;
+  }
+}
