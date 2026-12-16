@@ -155,9 +155,12 @@
     anima(abierta, 900, () => {
       estado = 'abierto';
       cerrar.focus({ preventScroll: true });
+      guia.programa();
     });
   };
-  const cierra = (enfoca = true) => {
+  // porGuia: la cierra Lucía (ella misma se despide después)
+  const cierra = (enfoca = true, porGuia = false) => {
+    if (!porGuia) guia.cancela();
     estado = 'cerrando';
     pliego.classList.remove('is-abierto');
     plano.inert = true;
@@ -167,6 +170,94 @@
       if (enfoca) tirador.focus({ preventScroll: true });
     }, posa);
   };
+
+  // ── Lucía viene a buscarte ──────────────────────────────────────
+  // Tras 10 s en el plano aparece el cursor de Lucía, cruza la pantalla
+  // hasta «Volver a la página», lo pulsa y la hoja vuelve a su sitio.
+  // Si cierras tú antes, no aparece. Con movimiento reducido no ocurre.
+  const guia = (() => {
+    if (reducir) return { programa() {}, cancela() {} };
+    const FLECHA =
+      '<svg class="cursor-rol__arrow" viewBox="0 0 26 26" aria-hidden="true"><path transform="translate(1.25 1.25)" ' +
+      'd="M0.93 2.18C0.62 1.37 1.42 0.57 2.23 0.88L22.22 8.5C23.07 8.82 23.06 10.02 22.21 10.33L14.17 13.28C13.89 13.38 13.68 13.6 13.6 13.87L10.71 23.32C10.45 24.19 9.23 24.23 8.91 23.39L0.93 2.18Z" ' +
+      'stroke-width="1.6" stroke-linejoin="round"/></svg>';
+    const ESPERA = 10000;
+    let reloj = 0, vuelta = 0, el = null;
+
+    const pausa = ms => new Promise(r => setTimeout(r, ms));
+    const pon = p => { el.style.transform = `translate3d(${p.x}px, ${p.y}px, 0)`; };
+    const despide = () => {
+      const e = el;
+      el = null;
+      if (!e) return;
+      e.classList.remove('is-visible');
+      setTimeout(() => e.remove(), 450);
+    };
+    const cancela = () => { clearTimeout(reloj); vuelta++; despide(); };
+
+    // Viaje en curva (como los demás cursores), acelerando y frenando
+    const viaja = (desde, destino, dura, mia) => new Promise(listo => {
+      const inicio = performance.now();
+      const curva = (Math.random() < 0.5 ? -1 : 1) * 0.22;
+      const paso = t => {
+        if (mia !== vuelta || !el) return listo(false);
+        const k = Math.min(1, (t - inicio) / dura);
+        const e = k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
+        const h = destino();
+        const dx = h.x - desde.x, dy = h.y - desde.y;
+        const c = { x: desde.x + dx / 2 - dy * curva, y: desde.y + dy / 2 + dx * curva };
+        const u = 1 - e;
+        pon({ x: u * u * desde.x + 2 * u * e * c.x + e * e * h.x, y: u * u * desde.y + 2 * u * e * c.y + e * e * h.y });
+        if (k < 1) requestAnimationFrame(paso);
+        else listo(true);
+      };
+      requestAnimationFrame(paso);
+    });
+
+    const llega = async () => {
+      const mia = vuelta;
+      if (estado !== 'abierto') return;
+      el = document.createElement('div');
+      el.className = 'cursor-rol cursor-rol--guia';
+      el.setAttribute('aria-hidden', 'true');
+      el.style.setProperty('--rol', 'var(--rol-diseno)');
+      el.innerHTML = `${FLECHA}<span class="cursor-rol__tag">Lucía</span>`;
+      document.body.append(el);
+      const tag = el.querySelector('.cursor-rol__tag');
+
+      // Entra por la izquierda, a media altura, y va al botón
+      const desde = { x: -30, y: innerHeight * (0.55 + Math.random() * 0.25) };
+      pon(desde);
+      requestAnimationFrame(() => el?.classList.add('is-visible'));
+      const boton = () => {
+        const r = cerrar.getBoundingClientRect();
+        return { x: r.left + r.width * 0.42, y: r.top + r.height * 0.55 };
+      };
+      if (!(await viaja(desde, boton, 1700, mia))) return;
+
+      tag.textContent = 'Lucía: ¡volvamos a la página!';
+      await pausa(900);
+      if (mia !== vuelta || estado !== 'abierto') return;
+
+      // Clic: el cursor se encoge y el botón se marca un instante
+      el.classList.add('is-pressing');
+      cerrar.classList.add('is-pulsado');
+      await pausa(220);
+      el?.classList.remove('is-pressing');
+      cerrar.classList.remove('is-pulsado');
+      if (mia !== vuelta || estado !== 'abierto') return;
+
+      cierra(true, true);
+      tag.textContent = 'Lucía';
+      await pausa(1000);
+      if (mia === vuelta) despide();
+    };
+
+    return {
+      programa() { cancela(); reloj = setTimeout(llega, ESPERA); },
+      cancela,
+    };
+  })();
 
   // ── Arrastre ─────────────────────────────────────────────────
   let inicio = null;
@@ -259,7 +350,7 @@
   // real antes de que empiece (este script corre antes del load)
   const TITULO = [...hero.querySelectorAll('.hero-title-line')].map(l => l.textContent.trim());
 
-  const calca = () => {
+  const dibujaCalco = () => {
     ajustaAlto();
     robots.reinicia();
     const base = plano.getBoundingClientRect();
@@ -536,11 +627,26 @@
     else robots.situa('medidor', xCota - 50, yMedidor);
   };
 
+  // Se mide con las animaciones de entrada de la página anuladas un
+  // instante (html.calcando): así cada pieza va a su posición final aunque
+  // la tarjeta real esté a medio aparecer. El plano no anima nada.
+  const calca = () => {
+    const html = document.documentElement;
+    html.classList.add('calcando');
+    try { dibujaCalco(); } finally { html.classList.remove('calcando'); }
+  };
+
   // Se calca al cargar (tras el «descifrado» del título), al agarrar la hoja,
-  // al abrirla y al cambiar el tamaño
+  // al abrirla y cuando cambia el ancho (en mobile el alto cambia al hacer
+  // scroll, cuando se esconde la barra del navegador: eso no rehace nada)
   addEventListener('load', () => setTimeout(calca, 1600));
-  let esperaCalco = 0;
-  addEventListener('resize', () => { clearTimeout(esperaCalco); esperaCalco = setTimeout(calca, 150); });
+  let esperaCalco = 0, anchoCalcado = innerWidth;
+  addEventListener('resize', () => {
+    if (innerWidth === anchoCalcado) return;
+    anchoCalcado = innerWidth;
+    clearTimeout(esperaCalco);
+    esperaCalco = setTimeout(calca, 150);
+  });
 
   // ── Robots pixel ──────────────────────────────────────────────
   // Cada robot es un canvas de 14 × 11. Cuerpo común + piernas + herramienta.
