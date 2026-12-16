@@ -25,6 +25,11 @@ html.has-figma-cursor * {
     opacity: 1;
   }
 
+  // Contorno de la flecha: blanco en oscuro, casi negro en claro
+  &__arrow path {
+    stroke: var(--cursor-edge); // pisa el stroke blanco del SVG
+  }
+
   // La punta de la flecha está en (2,2) del SVG: se compensa para
   // que el clic caiga exactamente donde apunta.
   &__arrow {

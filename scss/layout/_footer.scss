@@ -24,7 +24,7 @@
     font-family: vars.$font-body;
     font-size: 0.75rem;
     letter-spacing: 1px;
-    color: rgb(var(--text-rgb) / 0.4);
+    color: var(--text-muted);
     text-decoration: none;
     text-transform: uppercase;
     @include mx.transition(color);

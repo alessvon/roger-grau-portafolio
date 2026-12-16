@@ -81,7 +81,7 @@ $project-gradients: (
 // Categoría — monospace sobre fondo blanco
 .project-category {
   @include mx.mono-label(0.68rem, 0.5px, 400);
-  color: var(--on-accent);
+  color: vars.$color-accent-on-light;
 }
 
 // Badge de tecnología

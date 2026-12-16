@@ -53,7 +53,7 @@
 .hero-subtitle {
   font-family: vars.$font-body;
   font-size: clamp(0.9rem, 1.5vw + 0.3rem, 1.2rem);
-  color: rgb(var(--text-rgb) / 0.5);
+  color: var(--text-muted);
   letter-spacing: 2px;
   text-transform: uppercase;
 }
@@ -191,7 +191,7 @@
         top: 0.55em;
         width: 6px;
         height: 6px;
-        background: var(--accent);
+        background: var(--accent-ink);
       }
     }
   }
@@ -230,7 +230,7 @@
       width: 12px;
       height: 12px;
       border-radius: 50%;
-      background: var(--accent);
+      background: var(--accent-ink);
     }
   }
 
