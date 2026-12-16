@@ -938,22 +938,21 @@ a.stack-card__cta:hover i, a.stack-card__cta:focus-visible i {
 }
 
 .whatsapp-cta {
-  height: 100%;
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
-  justify-content: center;
+  align-items: center;
   gap: 1rem;
+  margin: 0;
   padding: clamp(1.75rem, 4vw, 3rem);
+  font-style: normal;
+  text-align: center;
   background: rgb(var(--text-rgb)/0.03);
   border: 1px solid rgb(var(--text-rgb)/0.12);
   border-radius: 8px;
 }
-
-.whatsapp-cta__icon {
-  font-size: 2.6rem;
-  line-height: 1;
-  color: #25d366;
+.whatsapp-cta .availability {
+  margin-bottom: 0.5rem;
+  text-align: left;
 }
 
 .whatsapp-cta__title {
@@ -975,11 +974,18 @@ a.stack-card__cta:hover i, a.stack-card__cta:focus-visible i {
 .contact-secondary {
   display: flex;
   flex-wrap: wrap;
+  justify-content: center;
   gap: 0.75rem;
-  padding-top: 1rem;
+  padding-top: 1.25rem;
   margin-top: 0.5rem;
   border-top: 1px solid rgb(var(--text-rgb)/0.12);
   width: 100%;
+}
+
+.contact-location {
+  margin: 0;
+  font-size: 0.82rem;
+  color: rgb(var(--text-rgb)/0.6);
 }
 
 html.has-figma-cursor,
@@ -1580,38 +1586,6 @@ body {
   letter-spacing: 0.5px;
 }
 
-.contact-info {
-  font-style: normal;
-  color: var(--text);
-}
-.contact-info h3 {
-  font-family: "Syne", sans-serif;
-  color: var(--text);
-}
-
-.contact-item {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  margin-bottom: 1rem;
-  font-size: 0.88rem;
-  font-family: "IBM Plex Mono", monospace;
-}
-.contact-item a {
-  color: var(--text);
-  text-decoration: none;
-  transition: color 0.25s ease;
-}
-.contact-item a:hover, .contact-item a:focus-visible {
-  color: var(--accent-ink);
-}
-
-.contact-icon {
-  color: var(--accent-ink);
-  font-size: 1rem;
-  flex-shrink: 0;
-}
-
 .availability {
   display: flex;
   align-items: flex-start;
@@ -1736,12 +1710,6 @@ body {
   .avatar-emoji-fallback {
     width: 160px;
     height: 160px;
-  }
-  .contact-info {
-    text-align: center;
-  }
-  .contact-item {
-    justify-content: center;
   }
   .footer-nav {
     gap: 1rem;
