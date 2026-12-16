@@ -94,6 +94,13 @@ $dock-btn: 44px;        // tamaño táctil mínimo de cada botón
   }
 }
 
+// Íconos de trazo fino (SVG en línea, heredan el color del enlace)
+.dock__icon {
+  width: 1.25rem;
+  height: 1.25rem;
+  flex-shrink: 0;
+}
+
 // Monograma «R» que lleva al inicio
 .dock__brand {
   font-family: vars.$font-display;
