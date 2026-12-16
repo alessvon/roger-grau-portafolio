@@ -16,7 +16,6 @@
   --cursor-edge: #FFFFFF;
   --rol-producto: #a78bfa;
   --rol-diseno: #22d3ee;
-  --rol-codigo: #ff7a6b;
   --rol-tinta: #141414;
   --accent-dark: var(--accent-hover);
   --accent-rgb: 232, 255, 0;
@@ -52,7 +51,6 @@ html[data-theme=light] {
   --cursor-edge: #141414;
   --rol-producto: #7c3aed;
   --rol-diseno: #0e7490;
-  --rol-codigo: #d93a2b;
   --rol-tinta: #ffffff;
   --shadow-sm: 0 2px 8px rgba(20, 20, 20, 0.08);
   --shadow-md: 0 6px 24px rgba(20, 20, 20, 0.10);
@@ -86,7 +84,6 @@ html[data-theme=light] .cs-page .cs-lead {
     --cursor-edge: #141414;
     --rol-producto: #7c3aed;
     --rol-diseno: #0e7490;
-    --rol-codigo: #d93a2b;
     --rol-tinta: #ffffff;
     --shadow-sm: 0 2px 8px rgba(20, 20, 20, 0.08);
     --shadow-md: 0 6px 24px rgba(20, 20, 20, 0.10);
@@ -1249,53 +1246,10 @@ html.has-figma-cursor * {
   border-radius: 14px 14px 14px 4px;
 }
 
-.rol-anillo {
-  position: absolute;
-  border: 2px solid var(--rol);
-  animation: rol-anillo 0.7s ease-out both;
-}
-
-.rol-toast {
-  position: absolute;
-  padding: 0.15rem 0.5rem;
-  border-radius: 999px;
-  background: var(--rol);
-  color: var(--rol-tinta);
-  font-family: "IBM Plex Mono", monospace;
-  font-size: 0.68rem;
-  font-weight: 500;
-  white-space: nowrap;
-  animation: rol-toast 1.6s ease-out both;
-}
-
 @keyframes rol-aparece {
   from {
     opacity: 0;
     transform: scale(0.9) translateY(4px);
-  }
-}
-@keyframes rol-anillo {
-  from {
-    opacity: 1;
-    transform: scale(1);
-  }
-  to {
-    opacity: 0;
-    transform: scale(1.12);
-  }
-}
-@keyframes rol-toast {
-  0% {
-    opacity: 0;
-    transform: translate(-50%, 6px);
-  }
-  15%, 70% {
-    opacity: 1;
-    transform: translate(-50%, 0);
-  }
-  100% {
-    opacity: 0;
-    transform: translate(-50%, -14px);
   }
 }
 @media (max-width: 575.98px) {

@@ -35,10 +35,9 @@
   --on-accent:       #{vars.$color-accent-on-light};
   --cursor-edge:     #FFFFFF;     // contorno de la flecha del cursor
 
-  // Cursores simulados de la portada (roles: producto, diseño, código)
+  // Cursores simulados de la portada (Mateo: producto, Lucía: diseño)
   --rol-producto:    #a78bfa;
   --rol-diseno:      #22d3ee;
-  --rol-codigo:      #ff7a6b;
   --rol-tinta:       #141414;     // texto sobre la etiqueta del rol
 
   // Alias previos (se conservan por compatibilidad)
@@ -92,7 +91,6 @@
     // Roles más profundos para contrastar con el crema
     --rol-producto:    #7c3aed;
     --rol-diseno:      #0e7490;
-    --rol-codigo:      #d93a2b;
     --rol-tinta:       #ffffff;
 
     --shadow-sm: 0 2px 8px  rgba(20, 20, 20, 0.08);
