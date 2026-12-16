@@ -42,7 +42,7 @@
   <!-- Estilos personalizados -->
   <!-- Tema elegido por la persona (si lo hay): se aplica antes de pintar para evitar un destello -->
   <script>(()=>{try{const t=localStorage.getItem("tema");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}})();</script>
-  <link rel="stylesheet" href="css/style.css?v=20261221" />
+  <link rel="stylesheet" href="css/style.css?v=20261222" />
 </head>
 
 <body>
@@ -89,6 +89,41 @@
 
     <!-- ── HERO ─────────────────────────────────────────────── -->
     <section id="hero" class="d-flex align-items-center min-vh-100" aria-label="Presentación">
+      <!-- Esquina de página que se levanta: debajo, el plano del sitio
+           con robots trabajando (js/plano.js). Sin JS queda la esquina
+           doblada quieta. -->
+      <div class="pliego" id="pliego">
+        <div class="plano" id="plano" inert>
+          <div class="plano__sombra-pliegue"></div>
+          <!-- Calco 1:1 del hero: js/plano.js mide cada elemento real y lo
+               dibuja aquí en su sitio, como wireframe con cotas y ejes -->
+          <div class="plano__calco"></div>
+          <div class="plano__robots">
+            <canvas class="plano__robot" data-robot="martillo" width="14" height="11"></canvas>
+            <canvas class="plano__robot" data-robot="carga" width="14" height="11"></canvas>
+            <canvas class="plano__robot" data-robot="soldador" width="14" height="11"></canvas>
+            <canvas class="plano__robot" data-robot="medidor" width="14" height="11"></canvas>
+          </div>
+          <div class="plano__lamina">
+            <div class="plano__cabecera">
+              <span>Plano 01 · Hero · alzado 1:1</span>
+              <span>roger-grau / index.html</span>
+            </div>
+            <dl class="plano__cajetin">
+              <div><dt>Proyecto</dt><dd>Portfolio RG</dd></div>
+              <div><dt>Plano</dt><dd>01 · Home</dd></div>
+              <div><dt>Escala</dt><dd>1 : 1 px</dd></div>
+              <div><dt>Rev.</dt><dd>2026</dd></div>
+            </dl>
+          </div>
+          <button class="plano__cerrar" type="button">Volver a la página</button>
+        </div>
+        <div class="pliego__sombra">
+          <div class="pliego__solapa"><i class="pliego__papel"></i></div>
+        </div>
+        <button class="pliego__tirador" type="button" aria-controls="plano" aria-expanded="false"
+                aria-label="Levantar la página y ver el plano del sitio"></button>
+      </div>
       <div class="container text-center text-white">
         <h1 id="hero-title" class="display-2 fw-bold mb-3 hero-animate hero-animate--delay-1">
           <span class="hero-title-line">Roger</span>
@@ -246,6 +281,8 @@
   <script src="js/vendor/revuelto.js?v=20261215" defer></script>
   <!-- Script principal -->
   <script src="js/main.js?v=20261221" defer></script>
+  <!-- Esquina que se levanta y plano del sitio con robots -->
+  <script src="js/plano.js?v=20261222" defer></script>
 
 </body>
 </html>
