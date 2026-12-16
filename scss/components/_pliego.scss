@@ -1,0 +1,452 @@
+@use '../abstracts/variables' as vars;
+
+// ============================================================
+//   PLIEGO: la esquina del hero que se levanta
+//   La página se dobla por una línea (el pliegue). js/plano.js
+//   calcula cada cuadro dos polígonos y los pone como clip-path:
+//     .plano          → lo que queda al descubierto: el plano del
+//                       sitio, con robots pixel trabajando
+//     .pliego__solapa → el reverso de la página doblada
+//   Sin JS se ve la esquina doblada quieta (los clip-path de abajo).
+//   Coordenadas: px dentro del hero.
+// ============================================================
+
+$plano-azul:  #123f86;
+$plano-tinta: #e8f1ff;
+$esquina:     84px; // esquina doblada sin JS
+
+.pliego {
+  position: absolute;
+  // Llega hasta el borde izquierdo de la pantalla: el body deja un margen
+  // para el dock y el plano también tiene que taparlo (JS mide --desborde)
+  inset: 0 0 0 calc(-1 * var(--desborde, 0px));
+  z-index: 3;            // encima del contenido del hero
+  overflow: hidden;      // la solapa nunca sale del hero
+  pointer-events: none;
+  user-select: none;     // tirar de la esquina no selecciona texto
+}
+
+// Desde que se tira de la hoja hasta que vuelve a su sitio, los cursores
+// de Lucía y Mateo (y sus marcas) y el dock se esconden: pertenecen a la
+// página. El plano dibuja el dock en su sitio, como un elemento más.
+.cursores-rol,
+.marcas-rol,
+.dock {
+  transition: opacity 0.3s ease, visibility 0s linear 0s;
+}
+
+html.plano-abierto {
+  .cursores-rol,
+  .marcas-rol,
+  .dock {
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.15s ease, visibility 0s linear 0.15s;
+  }
+}
+
+// ── El plano ────────────────────────────────────────────────
+.plano {
+  position: absolute;
+  inset: 0;
+  clip-path: polygon(calc(100% - #{$esquina}) 0, 100% 0, 100% #{$esquina});
+  background-color: $plano-azul;
+  background-image:
+    linear-gradient(rgb(255 255 255 / 0.09) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(255 255 255 / 0.09) 1px, transparent 1px),
+    linear-gradient(rgb(255 255 255 / 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(255 255 255 / 0.04) 1px, transparent 1px);
+  background-size: 64px 64px, 64px 64px, 16px 16px, 16px 16px;
+  color: $plano-tinta;
+  font-family: vars.$font-body;
+
+  .pliego.is-abierto & {
+    pointer-events: auto;
+  }
+}
+
+// Sombra que la página levantada proyecta sobre el plano, junto al pliegue
+.plano__sombra-pliegue {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 2;
+  width: 70px;
+  height: 6000px;
+  margin-top: -3000px;
+  transform-origin: 0 50%;
+  background: linear-gradient(90deg, rgb(0 0 0 / 0.45), transparent);
+  pointer-events: none;
+}
+
+.plano__lamina {
+  position: absolute;
+  inset: clamp(14px, 3.5vw, 40px);
+  left: calc(var(--desborde, 0px) + clamp(14px, 3.5vw, 40px)); // libre del dock real
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: clamp(10px, 2vw, 18px);
+  border: 1.5px solid rgb(232 241 255 / 0.85);
+  outline: 1px solid rgb(232 241 255 / 0.35);
+  outline-offset: 5px;
+  pointer-events: none;
+}
+
+.plano__cabecera {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-right: 10.5rem; // sitio para «Volver a la página»
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid rgb(232 241 255 / 0.5);
+  font-size: 0.68rem;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+
+  // En pantallas pequeñas ese lado lo ocupa «Volver a la página»
+  @media (max-width: 575.98px) {
+    padding-right: 9rem;
+
+    span {
+      overflow: hidden;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+    }
+
+    span + span {
+      display: none;
+    }
+  }
+}
+
+// ── Calco 1:1 del hero ──────────────────────────────────────
+// js/plano.js crea aquí una pieza por cada elemento real del hero, en
+// su misma posición y tamaño. Todo en px relativos a .plano.
+.plano__calco,
+.plano__robots {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.calco {
+  position: absolute;
+}
+
+// Etiqueta técnica (nombre del elemento, tipografía, medida)
+.calco-etq {
+  position: absolute;
+  font-size: 0.56rem;
+  line-height: 1;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: rgb(232 241 255 / 0.75);
+}
+
+// Caja del elemento: contorno a trazos, esquinas marcadas
+.calco-caja {
+  border: 1px dashed rgb(232 241 255 / 0.55);
+
+  // Marcas de esquina (como los registros de un plano)
+  &::before,
+  &::after {
+    content: '';
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    border: 0 solid $plano-tinta;
+  }
+
+  &::before {
+    top: -4px;
+    left: -4px;
+    border-width: 1.5px 0 0 1.5px;
+  }
+
+  &::after {
+    right: -4px;
+    bottom: -4px;
+    border-width: 0 1.5px 1.5px 0;
+  }
+}
+
+// Texto en contorno con la tipografía real (JS copia la fuente)
+.calco-texto {
+  color: transparent;
+  -webkit-text-stroke: 1px $plano-tinta;
+  white-space: nowrap;
+
+  &--fino {             // textos pequeños: trazo lleno y tenue
+    color: rgb(232 241 255 / 0.85);
+    -webkit-text-stroke: 0;
+  }
+}
+
+// Línea base de un texto
+.calco-base {
+  height: 0;
+  border-top: 1px solid rgb(232 241 255 / 0.35);
+}
+
+// Renglón de párrafo: barra rayada
+.calco-linea {
+  border: 1px solid rgb(232 241 255 / 0.6);
+  background: repeating-linear-gradient(-45deg,
+    rgb(232 241 255 / 0.35) 0 1px, transparent 1px 5px);
+}
+
+// Botón: misma forma; el principal relleno de rayado
+.calco-boton {
+  display: grid;
+  place-items: center;
+  border: 1.5px dashed $plano-tinta;
+  color: $plano-tinta;
+  white-space: nowrap;
+
+  &.is-lleno {
+    border-style: solid;
+    background: repeating-linear-gradient(45deg,
+      rgb(232 241 255 / 0.2) 0 1px, transparent 1px 6px);
+  }
+}
+
+// Ejes y guías verticales a todo lo alto
+.calco-eje {
+  top: 0;
+  bottom: 0;
+  width: 0;
+  border-left: 1px dashed rgb(232 241 255 / 0.4);
+
+  &.is-eje {           // eje de simetría: trazo y punto
+    border-left: 0;
+    width: 1px;
+    background: repeating-linear-gradient(to bottom,
+      rgb(232 241 255 / 0.55) 0 14px, transparent 14px 18px,
+      rgb(232 241 255 / 0.55) 18px 20px, transparent 20px 24px);
+  }
+}
+
+// Cotas: línea con remates y la medida en el medio
+.calco-cota {
+  --c: #{$plano-tinta};
+
+  &.is-h {
+    height: 0;
+    border-top: 1px solid var(--c);
+  }
+
+  &.is-v {
+    width: 0;
+    border-left: 1px solid var(--c);
+  }
+
+  // Remates a 45°, como en arquitectura
+  &::before,
+  &::after {
+    content: '';
+    position: absolute;
+    width: 9px;
+    height: 1px;
+    background: var(--c);
+    transform: rotate(-45deg);
+  }
+
+  &.is-h::before { top: -1px; left: -5px; }
+  &.is-h::after { top: -1px; right: -5px; }
+  &.is-v::before { top: 0; left: -5px; }
+  &.is-v::after { bottom: 0; left: -5px; }
+
+  span {
+    position: absolute;
+    padding: 0 4px;
+    background: $plano-azul;
+    font-size: 0.58rem;
+    white-space: nowrap;
+  }
+
+  &.is-h span {
+    top: -0.36rem;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+
+  &.is-v span {
+    top: 50%;
+    left: 0;
+    writing-mode: vertical-rl;
+    transform: translate(-50%, -50%);
+  }
+}
+
+// Nota con línea de referencia hacia un elemento
+.calco-ref {
+  height: 0;
+  border-top: 1px solid rgb(232 241 255 / 0.7);
+
+  &::before {          // punto en el extremo que toca el elemento
+    content: '';
+    position: absolute;
+    top: -3px;
+    left: -3px;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: $plano-tinta;
+  }
+}
+
+// Las piezas aparecen trazándose al abrir
+.pliego.is-abierto .calco,
+.pliego.is-arrastrando .calco {
+  animation: calco-traza 0.6s ease-out both;
+  animation-delay: calc(var(--i, 0) * 35ms);
+}
+
+@keyframes calco-traza {
+  from { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pliego .calco {
+    animation: none !important;
+  }
+}
+
+// Cajetín (bloque de datos del plano), abajo a la derecha
+.plano__cajetin {
+  align-self: flex-end;
+  margin-top: auto !important;
+  display: grid;
+  grid-template-columns: auto auto;
+  margin: 0;
+  border: 1px solid rgb(232 241 255 / 0.8);
+  font-size: 0.6rem;
+
+  div {
+    display: contents;
+  }
+
+  dt,
+  dd {
+    margin: 0;
+    padding: 2px 8px;
+    border-bottom: 1px solid rgb(232 241 255 / 0.35);
+  }
+
+  dt {
+    border-right: 1px solid rgb(232 241 255 / 0.35);
+    opacity: 0.7;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+}
+
+.plano__cerrar {
+  position: absolute;
+  top: clamp(22px, 4.5vw, 52px);
+  right: clamp(22px, 4.5vw, 52px);
+  padding: 0.35rem 0.8rem;
+  border: 1.5px solid $plano-tinta;
+  border-radius: 999px;
+  background: $plano-azul;
+  color: $plano-tinta;
+  font-family: vars.$font-body;
+  font-size: 0.72rem;
+  opacity: 0;
+  transition: opacity 0.3s ease, background-color 0.2s ease, color 0.2s ease;
+
+  .pliego.is-abierto & {
+    opacity: 1;
+  }
+
+  &:hover,
+  &:focus-visible {
+    background: $plano-tinta;
+    color: $plano-azul;
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+}
+
+// Robots pixel (cada canvas mide 14 × 11 px y se amplía sin suavizar)
+.plano__robot {
+  position: absolute;
+  z-index: 1;
+  width: 42px;
+  height: 33px;
+  image-rendering: pixelated;
+  // JS los coloca sobre los elementos del calco (left/top en px)
+  top: 0;
+  left: 0;
+}
+
+// ── La página levantada ─────────────────────────────────────
+.pliego__sombra {
+  position: absolute;
+  inset: 0;
+  filter: drop-shadow(-4px 5px 6px rgb(0 0 0 / 0.4)); // fuera del clip-path, si no se recortaría
+}
+
+.pliego__solapa {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  clip-path: polygon(calc(100% - #{$esquina}) 0, 100% #{$esquina}, calc(100% - #{$esquina}) #{$esquina});
+  background: color-mix(in srgb, var(--surface) 70%, var(--text) 30%);
+}
+
+// Sombreado del reverso: oscuro junto al pliegue, claro en la punta.
+// JS lo coloca sobre el pliegue y lo orienta hacia la punta.
+.pliego__papel {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: var(--largo, 120px);
+  height: 6000px;
+  margin-top: -3000px;
+  transform-origin: 0 50%;
+  background: linear-gradient(90deg,
+    rgb(0 0 0 / 0.35) 0%,
+    rgb(0 0 0 / 0.08) 40%,
+    rgb(255 255 255 / 0.18) 100%);
+}
+
+// Zona para agarrar la punta (solo con JS)
+.pliego__tirador {
+  display: none;
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 56px;
+  height: 56px;
+  margin: -28px 0 0 -28px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  pointer-events: auto;
+  touch-action: none;   // el arrastre no desplaza la página
+  cursor: grab;
+
+  .pliego--js & {
+    display: block;
+  }
+
+  .pliego.is-arrastrando & {
+    cursor: grabbing;
+  }
+
+  .pliego.is-abierto & {
+    display: none;
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: -6px;
+  }
+}
