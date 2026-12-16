@@ -62,9 +62,16 @@ if (meshCanvas && meshCanvas.getContext) {
   const leeAcento = () =>
     getComputedStyle(document.documentElement).getPropertyValue('--accent-ink-rgb').trim() || '232 255 0';
   let ACCENT = leeAcento();
-  window.matchMedia('(prefers-color-scheme: light)')
-    .addEventListener('change', () => { ACCENT = leeAcento(); });
-  document.addEventListener('temachange', () => { ACCENT = leeAcento(); });
+  const alCambiarTema = () => { ACCENT = leeAcento(); buildLayers(); dirty = true; };
+  window.matchMedia('(prefers-color-scheme: light)').addEventListener('change', alCambiarTema);
+  document.addEventListener('temachange', alCambiarTema);
+
+  // Capas pre-renderizadas: la malla base se pinta UNA vez en un canvas
+  // aparte y cada frame se copia con un solo drawImage (antes: miles de
+  // arcos por frame). El brillo de la figura es un sprite (sin shadowBlur).
+  let baseLayer = null, baseCtx = null;
+  let glowSprite = null, GLOW_HALF = 0;
+  let dirty = true, lastScrollY = -1;
 
   let dpr = 1, vw = 0, vh = 0, docH = 0;
   let cols = 0, rows = 0, offsetX = 0, offsetY = SPACING / 2;
@@ -72,6 +79,7 @@ if (meshCanvas && meshCanvas.getContext) {
   // Figura (mano 🖐) animada, anclada al hero (coords de documento)
   const SHAPE_RES = 200;
   let shapeFlags = null;         // Uint8Array(cols*rows): 1 = punto del contorno
+  let shapeLit = [];             // celdas encendidas en este frame ({ idx, x, y })
   let shapeCandidates = [];      // celdas dentro de la zona de la mano
   let shapeBox = null;           // { x, y, w, h } en coords de documento
   let shapeCanvas = null, shapeCtx = null;
@@ -105,8 +113,50 @@ if (meshCanvas && meshCanvas.getContext) {
     rows = Math.max(1, Math.ceil(docH / SPACING) + 1);
     offsetX = (vw - (cols - 1) * SPACING) / 2;
     shapeFlags = new Uint8Array(cols * rows);
+    shapeLit = [];
     setupShapeZone();
+    buildLayers();
+    dirty = true;
     renderFrame(performance.now()); // repinta al instante (evita canvas en blanco)
+  };
+
+  // Pinta la malla base (una fila de más para el desplazamiento sub-fila)
+  // y el sprite con brillo de los puntos de la figura.
+  const buildLayers = () => {
+    if (!vw) return;
+    const h = vh + SPACING * 2;
+    if (!baseLayer) {
+      baseLayer = document.createElement('canvas');
+      baseCtx = baseLayer.getContext('2d');
+    }
+    baseLayer.width = Math.round(vw * dpr);
+    baseLayer.height = Math.round(h * dpr);
+    baseCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    baseCtx.clearRect(0, 0, vw, h);
+    baseCtx.fillStyle = `rgb(${ACCENT} / 0.22)`;
+    baseCtx.beginPath();
+    for (let y = 0; y < h; y += SPACING) {
+      for (let c = 0; c < cols; c++) {
+        const x = offsetX + c * SPACING;
+        baseCtx.moveTo(x + DOT, y);
+        baseCtx.arc(x, y, DOT, 0, TAU);
+      }
+    }
+    baseCtx.fill();
+
+    const blur = 6, rad = DOT * 1.7;
+    GLOW_HALF = Math.ceil(rad + blur * 2);
+    if (!glowSprite) glowSprite = document.createElement('canvas');
+    glowSprite.width = glowSprite.height = Math.ceil(GLOW_HALF * 2 * dpr);
+    const g = glowSprite.getContext('2d');
+    g.setTransform(dpr, 0, 0, dpr, 0, 0);
+    g.clearRect(0, 0, GLOW_HALF * 2, GLOW_HALF * 2);
+    g.shadowBlur = blur * dpr;
+    g.shadowColor = `rgb(${ACCENT} / 0.9)`;
+    g.fillStyle = `rgb(${ACCENT} / 1)`;
+    g.beginPath();
+    g.arc(GLOW_HALF, GLOW_HALF, rad, 0, TAU);
+    g.fill();
   };
 
   // Define la zona de la mano (encima del título) en coords de documento
@@ -239,6 +289,7 @@ if (meshCanvas && meshCanvas.getContext) {
         (!inside(sx - k, sy) || !inside(sx + k, sy) ||
          !inside(sx, sy - k) || !inside(sx, sy + k))) {
         shapeFlags[cand.idx] = 1;
+        shapeLit.push(cand);
       }
     }
   };
@@ -265,14 +316,17 @@ if (meshCanvas && meshCanvas.getContext) {
     for (const cand of marqueeCandidates) {
       const sx = Math.min(W - 1, Math.max(0, ((cand.x - bx) / bw * W) | 0));
       const sy = Math.min(H - 1, Math.max(0, ((cand.y - by) / bh * H) | 0));
-      if (inside(sx, sy)) shapeFlags[cand.idx] = 1;   // relleno → letras sólidas
+      if (inside(sx, sy)) {                        // relleno → letras sólidas
+        shapeFlags[cand.idx] = 1;
+        shapeLit.push(cand);
+      }
     }
   };
 
   // Recalcula qué celdas se encienden en este frame (mano o letrero)
   const updateShape = (t) => {
     if (!shapeFlags) return;
-    shapeFlags.fill(0);
+    clearShape();
     if (!shapeBox || !shapeCtx) return;
 
     if (reduceMotion) { sampleHand(t); return; } // mano estática, sin letrero
@@ -306,6 +360,12 @@ if (meshCanvas && meshCanvas.getContext) {
   // ── Bucle de dibujo ───────────────────────────────────────
   const r2 = RADIUS * RADIUS;
   let raf = 0;
+  let shapeWasLit = false, pointersWere = false;
+
+  const clearShape = () => {
+    for (const cand of shapeLit) shapeFlags[cand.idx] = 0;
+    shapeLit.length = 0;
+  };
 
   const renderFrame = (t) => {
     const scrollY = window.scrollY || window.pageYOffset || 0;
@@ -329,52 +389,66 @@ if (meshCanvas && meshCanvas.getContext) {
     }
 
     // ¿La zona de la mano está visible? Sólo entonces la animamos.
-    const shapeVisible = shapeBox &&
+    const shapeVisible = !!shapeBox &&
       shapeBox.y + shapeBox.h > scrollY && shapeBox.y < scrollY + vh;
-    if (shapeVisible) updateShape(t); else if (shapeFlags) shapeFlags.fill(0);
+
+    // Sin cambios (sin scroll, sin puntero, sin figura animándose): no se
+    // redibuja nada. Así la página en reposo no gasta CPU ni GPU.
+    const animando = pointers.length > 0 || (shapeVisible && !reduceMotion);
+    if (!dirty && !animando && !pointersWere && scrollY === lastScrollY && !(shapeWasLit && !shapeVisible)) return;
+    dirty = false;
+    pointersWere = pointers.length > 0;
+    lastScrollY = scrollY;
+
+    if (shapeVisible) updateShape(t); else if (shapeFlags) clearShape();
+    shapeWasLit = shapeLit.length > 0;
 
     ctx.clearRect(0, 0, vw, vh);
 
-    const rr0 = Math.max(0, Math.floor((scrollY - offsetY) / SPACING) - 1);
-    const rr1 = Math.min(rows - 1, Math.ceil((scrollY + vh - offsetY) / SPACING) + 1);
+    // Paso 1: malla base pre-renderizada, desplazada con el scroll
+    if (baseLayer) {
+      let frac = (scrollY - offsetY) % SPACING;
+      if (frac < 0) frac += SPACING;
+      const y = Math.round(-frac * dpr) / dpr;
+      ctx.drawImage(baseLayer, 0, y, vw, baseLayer.height / dpr);
+    }
 
-    // Paso 1: puntos base (tela tenue), todos en un solo trazado
-    ctx.shadowBlur = 0;
-    ctx.fillStyle = `rgb(${ACCENT} / 0.22)`;
-    ctx.beginPath();
-    const lit = [];
-    const now = t;
-    for (let r = rr0; r <= rr1; r++) {
-      const sy = offsetY + r * SPACING - scrollY;
-      const rowBase = r * cols;
-      for (let c = 0; c < cols; c++) {
-        const x = offsetX + c * SPACING;
-        if (shapeFlags[rowBase + c]) { lit.push({ x, y: sy, shape: 1 }); continue; }
-        let f = 0;
-        for (const p of pointers) {
-          const dx = x - p.x, dy = sy - p.y;
-          const d2 = dx * dx + dy * dy;
-          if (d2 < r2) { const fi = 1 - Math.sqrt(d2) / RADIUS; if (fi > f) f = fi; }
-        }
-        if (f > 0) { lit.push({ x, y: sy, f }); continue; }
-        ctx.moveTo(x + DOT, sy);
-        ctx.arc(x, sy, DOT, 0, TAU);
+    // Paso 2: puntos encendidos de la figura (sprite con brillo)
+    if (shapeLit.length) {
+      const s = GLOW_HALF * 2;
+      for (const cand of shapeLit) {
+        ctx.drawImage(glowSprite, cand.x - GLOW_HALF, cand.y - scrollY - GLOW_HALF, s, s);
       }
     }
-    ctx.fill();
 
-    // Paso 2: puntos iluminados (cursor y figura)
-    for (const p of lit) {
-      if (p.shape) {
-        ctx.shadowBlur = 6;
-        ctx.shadowColor = `rgb(${ACCENT} / 0.9)`;
-        ctx.fillStyle = `rgb(${ACCENT} / 1)`;
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, DOT * 1.7, 0, TAU);
-        ctx.fill();
-      } else {
+    // Paso 3: puntos iluminados por el cursor (sólo las celdas cercanas)
+    if (pointers.length) {
+      const lit = new Map();
+      for (const p of pointers) {
+        const c0 = Math.max(0, Math.floor((p.x - RADIUS - offsetX) / SPACING));
+        const c1 = Math.min(cols - 1, Math.ceil((p.x + RADIUS - offsetX) / SPACING));
+        const r0 = Math.max(0, Math.floor((p.y + scrollY - RADIUS - offsetY) / SPACING));
+        const r1 = Math.min(rows - 1, Math.ceil((p.y + scrollY + RADIUS - offsetY) / SPACING));
+        for (let r = r0; r <= r1; r++) {
+          const sy = offsetY + r * SPACING - scrollY;
+          for (let c = c0; c <= c1; c++) {
+            const idx = r * cols + c;
+            if (shapeFlags[idx]) continue;
+            const x = offsetX + c * SPACING;
+            const dx = x - p.x, dy = sy - p.y;
+            const d2 = dx * dx + dy * dy;
+            if (d2 >= r2) continue;
+            const f = 1 - Math.sqrt(d2) / RADIUS;
+            const prev = lit.get(idx);
+            if (!prev || f > prev.f) lit.set(idx, { x, y: sy, f });
+          }
+        }
+      }
+      // Borra el punto base bajo cada punto que se eleva
+      for (const p of lit.values()) ctx.clearRect(p.x - DOT - 1, p.y - DOT - 1, DOT * 2 + 2, DOT * 2 + 2);
+      for (const p of lit.values()) {
         const f = p.f;
-        const hue = ((HUE_EDGE - f * HUE_SWEEP + now * HUE_DRIFT) % 360 + 360) % 360;
+        const hue = ((HUE_EDGE - f * HUE_SWEEP + t * HUE_DRIFT) % 360 + 360) % 360;
         const light = 45 + f * 25;
         const a = Math.min(1, f * 1.25);
         const col = `hsla(${hue.toFixed(0)}, 100%, ${light.toFixed(0)}%, ${a.toFixed(3)})`;
@@ -385,8 +459,8 @@ if (meshCanvas && meshCanvas.getContext) {
         ctx.arc(p.x, p.y - f * LIFT, DOT * (1 + f * GROW), 0, TAU);
         ctx.fill();
       }
+      ctx.shadowBlur = 0;
     }
-    ctx.shadowBlur = 0;
   };
 
   const loop = (t) => {
