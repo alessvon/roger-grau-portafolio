@@ -41,7 +41,7 @@
     .cs-meta dt { color: var(--accent-ink); font-family: "IBM Plex Mono", monospace; font-size: .68rem; letter-spacing: 2px; text-transform: uppercase; margin-bottom: .2rem; }
     .cs-meta dd { margin: 0; color: var(--text); font-size: .95rem; }
     .cs-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
-    .cs-stat { border: 1px solid rgb(var(--accent-ink-rgb) / .18); border-radius: 14px; padding: 1.5rem 1.25rem; background: rgb(var(--accent-ink-rgb) / .03); }
+    .cs-stat { border: 1px solid rgb(var(--accent-ink-rgb) / .18); border-radius: 16px; padding: 1.5rem 1.25rem; background: var(--surface); }
     .cs-stat__num { font-family: "Syne", sans-serif; font-weight: 800; font-size: clamp(1.8rem, 4vw, 2.6rem); color: var(--accent-ink); line-height: 1; }
     .cs-stat__label { color: var(--text-muted); font-size: .82rem; margin-top: .5rem; }
     .cs-callout { border-left: 3px solid var(--accent-ink); background: rgb(var(--accent-ink-rgb) / .04); border-radius: 0 12px 12px 0; padding: 1.25rem 1.5rem; }
@@ -52,14 +52,14 @@
     .cs-table tbody tr:hover { background: rgb(var(--accent-ink-rgb) / .03); }
     .cs-table strong { color: var(--text); }
     .cs-table-wrap { overflow-x: auto; border: 1px solid rgb(var(--text-rgb) / .1); border-radius: 14px; }
-    .cs-card { border: 1px solid rgb(var(--text-rgb) / .12); border-radius: 14px; padding: 1.5rem; height: 100%; background: rgb(var(--text-rgb) / .015); }
+    .cs-card { border: 1px solid rgb(var(--text-rgb) / .12); border-radius: 16px; padding: 1.5rem; height: 100%; background: var(--surface); }
     .cs-card__kicker { color: var(--accent-ink); font-family: "IBM Plex Mono", monospace; font-size: .7rem; letter-spacing: 2px; }
     .cs-card h3 { font-size: 1.1rem; margin: .4rem 0 .6rem; }
     .cs-card p { color: var(--text-muted); font-size: .92rem; margin: 0; }
     .cs-dl dt { font-family: "IBM Plex Mono", monospace; font-size: .68rem; letter-spacing: 1px; text-transform: uppercase; color: var(--accent-ink); margin-top: .6rem; }
     .cs-dl dd { margin: 0 0 .2rem; color: var(--text-soft); font-size: .92rem; }
     .cs-steps { counter-reset: step; list-style: none; padding: 0; margin: 0; }
-    .cs-steps li { position: relative; padding: 1.1rem 1.25rem 1.1rem 3.75rem; border: 1px solid rgb(var(--text-rgb) / .12); border-radius: 12px; margin-bottom: .75rem; background: rgb(var(--text-rgb) / .015); }
+    .cs-steps li { position: relative; padding: 1.1rem 1.25rem 1.1rem 3.75rem; border: 1px solid rgb(var(--text-rgb) / .12); border-radius: 12px; margin-bottom: .75rem; background: var(--surface); }
     .cs-steps li::before { counter-increment: step; content: counter(step); position: absolute; left: 1.1rem; top: 1rem; width: 1.9rem; height: 1.9rem; border-radius: 50%; background: var(--accent); color: var(--on-accent); font-family: "Syne", sans-serif; font-weight: 800; display: flex; align-items: center; justify-content: center; }
     .cs-dot { display: inline-block; width: .7rem; height: .7rem; border-radius: 50%; margin-right: .4rem; vertical-align: middle; }
     .cs-timeline { list-style: none; padding: 0; margin: 0; border-left: 2px solid rgb(var(--accent-ink-rgb) / .25); }
