@@ -1269,6 +1269,14 @@ html.has-figma-cursor * {
   pointer-events: none;
   user-select: none;
 }
+.pliego.pliego--js {
+  inset: auto;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  z-index: 1010;
+}
 
 .cursores-rol,
 .marcas-rol,
@@ -1304,8 +1312,8 @@ html.plano-abierto .dock {
   left: 0;
   z-index: 2;
   width: 70px;
-  height: 6000px;
-  margin-top: -3000px;
+  height: 16000px;
+  margin-top: -8000px;
   transform-origin: 0 50%;
   background: linear-gradient(90deg, rgba(0, 0, 0, 0.45), transparent);
   pointer-events: none;
@@ -1490,6 +1498,22 @@ html.plano-abierto .dock {
   transform: translate(-50%, -50%);
 }
 
+.calco-corte {
+  height: 0;
+  border-top: 1px dashed rgba(232, 241, 255, 0.45);
+}
+
+.calco-media {
+  border: 1px solid rgba(232, 241, 255, 0.8);
+  background: linear-gradient(to bottom right, transparent calc(50% - 0.6px), rgba(232, 241, 255, 0.45) 50%, transparent calc(50% + 0.6px)), linear-gradient(to top right, transparent calc(50% - 0.6px), rgba(232, 241, 255, 0.45) 50%, transparent calc(50% + 0.6px));
+}
+
+.calco-boton.is-enlace {
+  border: 0;
+  border-bottom: 1px dashed #e8f1ff;
+  border-radius: 0 !important;
+}
+
 .calco-ref {
   height: 0;
   border-top: 1px solid rgba(232, 241, 255, 0.7);
@@ -1508,7 +1532,7 @@ html.plano-abierto .dock {
 .pliego.is-abierto .calco,
 .pliego.is-arrastrando .calco {
   animation: calco-traza 0.6s ease-out both;
-  animation-delay: calc(var(--i, 0) * 35ms);
+  animation-delay: calc(min(var(--i, 0), 40) * 30ms);
 }
 
 @keyframes calco-traza {
@@ -1547,7 +1571,8 @@ html.plano-abierto .dock {
 }
 
 .plano__cerrar {
-  position: absolute;
+  position: fixed;
+  z-index: 3;
   top: clamp(22px, 4.5vw, 52px);
   right: clamp(22px, 4.5vw, 52px);
   padding: 0.35rem 0.8rem;
@@ -1601,8 +1626,8 @@ html.plano-abierto .dock {
   top: 0;
   left: 0;
   width: var(--largo, 120px);
-  height: 6000px;
-  margin-top: -3000px;
+  height: 16000px;
+  margin-top: -8000px;
   transform-origin: 0 50%;
   background: linear-gradient(90deg, rgba(0, 0, 0, 0.35) 0%, rgba(0, 0, 0, 0.08) 40%, rgba(255, 255, 255, 0.18) 100%);
 }

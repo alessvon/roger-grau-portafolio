@@ -1,11 +1,13 @@
 /* ============================================================
-   plano.js — La esquina del hero que se levanta
+   plano.js — La esquina de la página que se levanta
    ------------------------------------------------------------
-   Se agarra la punta de la esquina doblada y se tira: la página
-   se dobla siguiendo la mano y deja ver debajo un plano del
-   sitio con robots pixel trabajando. Al soltar lejos, la página
-   se levanta del todo; si no, vuelve a su sitio. Un toque (o
-   Enter) también la abre; «Volver a la página» o Esc la cierra.
+   Se agarra la punta de la esquina doblada (arriba a la derecha
+   del documento) y se tira: la página entera se dobla siguiendo
+   la mano y deja ver debajo su plano, un calco 1:1 de todas las
+   secciones con robots pixel trabajando. Al soltar lejos, la hoja
+   se levanta del todo y el plano se recorre con scroll; si no,
+   vuelve a su sitio. Un toque (o Enter) también la abre;
+   «Volver a la página» o Esc la cierra.
 
    Geometría: C es la esquina de la página (arriba a la derecha)
    y P la punta que se arrastra. El pliegue es la mediatriz del
@@ -25,6 +27,20 @@
   const reducir = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   pliego.classList.add('pliego--js');
+
+  // La hoja es la página entera: el pliego sale del hero y pasa a ser una
+  // capa del documento, de arriba abajo (justo antes de <main>, para que
+  // la esquina sea lo primero al tabular). Sin JS se queda en el hero.
+  const heroEl = pliego.parentElement;
+  const principal = document.querySelector('main') || heroEl;
+  principal.before(pliego);
+
+  // Alto de la capa = alto del documento (medido sin la propia capa)
+  const ajustaAlto = () => {
+    pliego.style.height = '0px';
+    pliego.style.height = `${document.documentElement.scrollHeight}px`;
+  };
+  ajustaAlto();
 
   // ── Geometría ──────────────────────────────────────────────────
   const medida = () => ({ W: pliego.clientWidth, H: pliego.clientHeight });
@@ -84,7 +100,7 @@
     return { x: W - a * (1 + 0.07 * f), y: a * (1 + 0.07 * g) };
   };
   const abierta = () => {
-    // La punta más allá de la esquina opuesta: todo el hero queda descubierto
+    // La punta más allá de la esquina opuesta: toda la página queda descubierta
     const { W, H } = medida();
     return { x: W - 2.15 * W, y: 2.15 * H };
   };
@@ -115,27 +131,28 @@
       P = abierta();
     }
     pinta(P);
-    raf = visible && !document.hidden ? requestAnimationFrame(cuadro) : 0;
+    raf = activo() ? requestAnimationFrame(cuadro) : 0;
   };
-  const sigue = () => { if (!raf && visible && !document.hidden) raf = requestAnimationFrame(cuadro); };
+  // Se anima con la esquina a la vista o mientras la hoja se mueve o está levantada
+  const activo = () => !document.hidden && (visible || estado !== 'reposo');
+  const sigue = () => { if (!raf && activo()) raf = requestAnimationFrame(cuadro); };
 
   // Los cursores de Lucía y Mateo (y sus marcas) se esconden en cuanto se
   // toca la hoja y no vuelven hasta que la home está otra vez en su sitio
   const ocultaCursores = si => document.documentElement.classList.toggle('plano-abierto', si);
   const enSuSitio = () => { estado = 'reposo'; robots.detiene(); ocultaCursores(false); };
 
-  let scrollAlAbrir = 0;
   const abre = () => {
     if (estado === 'reposo') calca(); // con teclado (al arrastrar ya se calcó)
     estado = 'abriendo';
-    scrollAlAbrir = scrollY;
+    sigue();
     pliego.classList.add('is-abierto');
     ocultaCursores(true);
     getSelection()?.removeAllRanges();
     plano.inert = false;
     tirador.setAttribute('aria-expanded', 'true');
     robots.arranca();
-    anima(abierta, 750, () => {
+    anima(abierta, 900, () => {
       estado = 'abierto';
       cerrar.focus({ preventScroll: true });
     });
@@ -190,12 +207,12 @@
       inicio.movido = true;
       P = local(e);
     }
-    const { W, H } = medida();
+    const { W } = medida();
     const tirado = Math.hypot(W - P.x, P.y);
     const movido = inicio?.movido;
     inicio = null;
-    // Un toque abre; un tirón largo también; uno corto vuelve a su sitio
-    if (!movido || tirado > Math.min(W, H) * 0.5) {
+    // Un toque abre; un tirón largo (media pantalla) también; uno corto vuelve
+    if (!movido || tirado > Math.min(W, innerHeight) * 0.5) {
       abre();
     } else {
       estado = 'cerrando';
@@ -214,46 +231,37 @@
     if (e.key === 'Escape' && (estado === 'abierto' || estado === 'abriendo')) cierra();
   });
 
-  // Al hacer scroll con el plano abierto, la página vuelve a su sitio
-  addEventListener('scroll', () => {
-    if ((estado === 'abierto' || estado === 'abriendo') && Math.abs(scrollY - scrollAlAbrir) > 30) {
-      cierra(false);
-    }
-  }, { passive: true });
+  // Con el plano abierto se puede hacer scroll: se recorre toda la página.
 
-  // El plano llega hasta el borde izquierdo: mide el margen que el body
-  // deja para el dock (en mobile el dock va abajo y no hay margen)
+  // Margen que el body deja a la izquierda para el dock (en mobile el dock
+  // va abajo y no hay): el marco del plano empieza después
   const mideDesborde = () => {
-    const hero = pliego.parentElement.getBoundingClientRect();
-    const body = document.body.getBoundingClientRect();
-    pliego.style.setProperty('--desborde', `${Math.max(0, hero.left - body.left)}px`);
+    pliego.style.setProperty('--desborde', `${Math.max(0, principal.getBoundingClientRect().left)}px`);
   };
   mideDesborde();
 
-  // Solo se anima con el hero a la vista y la pestaña visible
-  // (si el hero sale de la vista a media animación, se termina de golpe:
-  // si no, los cursores se quedarían ocultos hasta volver arriba)
-  new IntersectionObserver(([e]) => {
-    visible = e.isIntersecting;
-    if (!visible && tween) { const fin = tween.fin; P = tween.hacia(performance.now()); tween = null; fin?.(); }
-    sigue();
-  }).observe(pliego);
+  // En reposo solo se anima mientras la esquina (arriba del hero) está a la vista
+  new IntersectionObserver(([e]) => { visible = e.isIntersecting; sigue(); }).observe(heroEl);
   document.addEventListener('visibilitychange', sigue);
-  addEventListener('resize', () => { mideDesborde(); pinta(P); });
+  addEventListener('resize', () => { mideDesborde(); ajustaAlto(); pinta(P); });
+  addEventListener('load', ajustaAlto);
   sigue();
 
-  // ── Calco 1:1 del hero ──────────────────────────────────────────
+  // ── Calco 1:1 de la página ──────────────────────────────────────
   // Mide cada elemento real que cubre la hoja y lo redibuja en su sitio
   // como wireframe: textos en contorno con su tipografía, renglones,
-  // botones, contenedor, eje, cotas y el dock. Se rehace al abrir y al
-  // cambiar el tamaño, así que siempre coincide con lo que hay encima.
+  // botones, imágenes, tarjetas, secciones, eje, cotas y el dock. Se
+  // rehace al abrir y al cambiar el tamaño, así que siempre coincide con
+  // lo que hay encima. El hero lleva además su detalle de acotado.
   const calco = pliego.querySelector('.plano__calco');
-  const hero = pliego.parentElement;
+  const hero = heroEl;
   // El título se «descifra» con glifos de otros alfabetos: guardamos el texto
   // real antes de que empiece (este script corre antes del load)
   const TITULO = [...hero.querySelectorAll('.hero-title-line')].map(l => l.textContent.trim());
 
   const calca = () => {
+    ajustaAlto();
+    robots.reinicia();
     const base = plano.getBoundingClientRect();
     const rel = r => ({ x: r.left - base.left, y: r.top - base.top, w: r.width, h: r.height,
       r: r.right - base.left, b: r.bottom - base.top });
@@ -310,9 +318,10 @@
     const izq = cont.x + parseFloat(csC.paddingLeft);
     const der = cont.r - parseFloat(csC.paddingRight);
     const eje = (izq + der) / 2;
-    pieza('calco-eje', izq, 0);
-    pieza('calco-eje', der, 0);
-    pieza('calco-eje is-eje', eje, 0);
+    const qHero = rel(hero.getBoundingClientRect());
+    pieza('calco-eje', izq, qHero.y, null, qHero.h);
+    pieza('calco-eje', der, qHero.y, null, qHero.h);
+    pieza('calco-eje is-eje', eje, qHero.y, null, qHero.h);
 
     // Título: cada línea en contorno, con su caja, línea base y medida
     const cajasTitulo = lineas.map((linea, n) => {
@@ -388,13 +397,15 @@
     const xCota = Math.min(derecha + 40, base.width - 30);
     cota(xCota, t0.y, xCota, abajo, px(abajo - t0.y));
 
-    // Dock: la píldora y cada enlace en su sitio, con su nota
+    // Dock: la píldora y cada enlace donde están con la página arriba del
+    // todo (es fijo: se dibuja en su sitio sobre la primera pantalla)
+    const arriba = q => ({ ...q, y: q.y - scrollY, b: q.b - scrollY });
     let cajaDock = null;
     if (dock) {
-      cajaDock = rel(dock.getBoundingClientRect());
+      cajaDock = arriba(rel(dock.getBoundingClientRect()));
       caja(cajaDock, getComputedStyle(dock).borderRadius);
       dock.querySelectorAll('.dock__link').forEach(a => {
-        const q = rel(a.getBoundingClientRect());
+        const q = arriba(rel(a.getBoundingClientRect()));
         pieza('calco-boton', q.x, q.y, q.w, q.h).style.borderRadius = '50%';
       });
       if (cajaDock.x < base.width / 3 && cajaDock.h > cajaDock.w) {
@@ -407,7 +418,110 @@
       }
     }
 
+    // ── El resto de la página, sección a sección ──
+    const desborde = parseFloat(pliego.style.getPropertyValue('--desborde')) || 0;
+    const xMargen = desborde ? desborde + 16 : 7;   // cotas de alto de cada sección
+    const visibleQ = q => q.w > 2 && q.h > 2;
+    // Texto que se ve (sin lo que solo es para lectores de pantalla)
+    const textoVisible = el => {
+      const copia = el.cloneNode(true);
+      copia.querySelectorAll('.visually-hidden').forEach(n => n.remove());
+      return copia.textContent.replace(/\s+/g, ' ').trim();
+    };
+    const secciones = [...document.querySelectorAll('main > section, body > footer')];
+    const resto = secciones.filter(s => s !== hero);
+    const en = sel => resto.flatMap(s => [...s.querySelectorAll(sel)])
+      .filter(el => !el.closest('.visually-hidden, .pliego'));
+
+    // Renglones de un bloque de texto: una barra rayada por línea
+    const renglonesDe = el => {
+      const lineas = [];
+      for (const r of textoDe(el).getClientRects()) {
+        const q = rel(r);
+        if (q.w < 2) continue;
+        const igual = lineas.find(l => Math.abs(l.y - q.y) < q.h / 2);
+        if (igual) { igual.x = Math.min(igual.x, q.x); igual.r = Math.max(igual.r, q.r); }
+        else lineas.push({ ...q });
+      }
+      lineas.forEach(l => pieza('calco-linea', l.x, l.y + l.h * 0.32, l.r - l.x, l.h * 0.36));
+      return lineas.length;
+    };
+
+    // Secciones: corte a todo el ancho, nombre y cota de alto en el margen
+    secciones.forEach(sec => {
+      const q = rel(sec.getBoundingClientRect());
+      if (!visibleQ(q)) return;
+      const nombre = sec.id ? `section#${sec.id}` : sec.tagName.toLowerCase();
+      pieza('calco-corte', 0, q.y, base.width, null);
+      if (sec !== hero) etq(xMargen + 12, q.y + 10, nombre);
+      cota(xMargen, q.y + 4, xMargen, q.b - 4, px(q.h));
+    });
+
+    // Tarjetas y bloques: caja con su medida
+    en('article, .whatsapp-cta, form').forEach(el => {
+      const q = rel(el.getBoundingClientRect());
+      if (!visibleQ(q)) return;
+      caja(q, getComputedStyle(el).borderRadius);
+      etq(q.x, q.y - 12, `${el.tagName.toLowerCase()} · ${Math.round(q.w)} × ${Math.round(q.h)}`);
+    });
+
+    // Imágenes: el rectángulo con aspas, como en los planos
+    en('img, video').forEach(el => {
+      const q = rel(el.getBoundingClientRect());
+      if (visibleQ(q)) pieza('calco-media', q.x, q.y, q.w, q.h);
+    });
+
+    // Titulares: el texto en contorno con su tipografía, en su caja
+    const titulares = en('h2, h3, h4').map(el => {
+      const q = rel(el.getBoundingClientRect());
+      if (!visibleQ(q)) return null;
+      const t = pieza('calco-texto', q.x, q.y, q.w, null, textoVisible(el));
+      const cs = copiaFuente(t, el);
+      Object.assign(t.style, { whiteSpace: 'normal', textAlign: cs.textAlign });
+      if (parseFloat(cs.fontSize) < 22) t.classList.add('calco-texto--fino');
+      const m = rel(textoDe(el).getBoundingClientRect());
+      caja(m);
+      return { el, ...m };
+    }).filter(Boolean);
+
+    // Textos: renglones
+    en('p, li:not(.project-tile__tech li), figcaption, blockquote, address')
+      .filter(el => !el.querySelector('p, li') && !el.closest('.btn'))
+      .forEach(renglonesDe);
+
+    // Botones, etiquetas y enlaces destacados: su forma con el texto
+    en('.btn, .badge-section, .project-tile__cta, .project-tile__tech li, footer nav a').forEach(el => {
+      const q = rel(el.getBoundingClientRect());
+      if (!visibleQ(q)) return;
+      const lleno = el.matches('.btn-accent');
+      const b = pieza(`calco-boton${lleno ? ' is-lleno' : ''}`, q.x, q.y, q.w, q.h, textoVisible(el));
+      const cs = copiaFuente(b, el);
+      b.style.borderRadius = cs.borderRadius;
+      if (parseFloat(cs.borderTopWidth) === 0 && !lleno) b.classList.add('is-enlace');
+    });
+
+    // Campos de formulario
+    en('input:not([type="hidden"]), textarea, select').forEach(el => {
+      const q = rel(el.getBoundingClientRect());
+      if (visibleQ(q)) pieza('calco-boton', q.x, q.y, q.w, q.h, el.placeholder || el.name || '');
+    });
+
     // Robots: cada uno trabaja sobre un elemento del calco
+    // (en cada sección, uno en su titular; en cada tarjeta, uno que la recorre)
+    const oficios = ['soldador', 'martillo', 'medidor'];
+    resto.forEach((sec, n) => {
+      const h = titulares.find(t => sec.contains(t.el) && t.el.matches('h2'));
+      if (!h) return;
+      const oficio = oficios[n % oficios.length];
+      if (oficio === 'martillo') robots.extra('martillo', h.r - 46, h.y - 31);
+      else if (h.r + 52 < base.width) robots.extra(oficio, h.r + 8, h.y + h.h / 2 - 20, { mira: -1 });
+      else robots.extra(oficio, h.x - 50, h.y + h.h / 2 - 20);
+    });
+    en('article').forEach(el => {
+      const q = rel(el.getBoundingClientRect());
+      if (visibleQ(q) && q.w > 120) robots.extra('carga', q.x + 8, q.y - 31, { desde: q.x + 8, hasta: q.r - 50 });
+    });
+
     robots.situa('martillo', t0.r - 70, t0.y - 33 + 2);
     // El soldador al final del subtítulo; si no cabe al lado, encima
     if (sub && sub.r + 52 < base.width) robots.situa('soldador', sub.r + 6, sub.y + sub.h / 2 - 20, { mira: -1 });
@@ -497,20 +611,51 @@
     };
 
     let f = 0, reloj = 0;
-    const tic = () => { f++; lista.forEach(r => dibuja(r, f)); };
+    const tic = () => { f++; lista.forEach(r => !r.canvas.hidden && dibuja(r, f)); };
     lista.forEach(r => dibuja(r, 0));
+
+    // Los cuatro del hero son fijos; el resto de secciones pide robots extra,
+    // que se reutilizan entre calcos
+    const fijos = [...lista];
+    const extras = [];
+    const capa = pliego.querySelector('.plano__robots');
+    let usados = 0;
+
+    const ubica = (r, x, y, { mira = 1, desde, hasta } = {}) => {
+      Object.assign(r, { x, y, mira, desde: 0, hasta: 0 });
+      if (desde != null) Object.assign(r, { desde, hasta, x: Math.min(Math.max(x, desde), hasta) });
+      dibuja(r, f);
+      coloca(r);
+    };
 
     return {
       arranca() { if (!reloj && !reducir) reloj = setInterval(tic, 140); },
       detiene() { clearInterval(reloj); reloj = 0; },
       // Coloca un robot (px dentro del plano). mira: -1 lo gira hacia la izquierda;
       // desde/hasta: tramo por el que camina el que carga
-      situa(tipo, x, y, { mira = 1, desde, hasta } = {}) {
-        const r = lista.find(l => l.tipo === tipo);
-        if (!r) return;
-        Object.assign(r, { x, y, mira });
-        if (desde != null) Object.assign(r, { desde, hasta, x: Math.min(Math.max(r.x, desde), hasta) });
-        coloca(r);
+      situa(tipo, x, y, opciones) {
+        const r = fijos.find(l => l.tipo === tipo);
+        if (r) ubica(r, x, y, opciones);
+      },
+      extra(tipo, x, y, opciones) {
+        let r = extras[usados++];
+        if (!r) {
+          const canvas = document.createElement('canvas');
+          canvas.className = 'plano__robot';
+          canvas.width = 14;
+          canvas.height = 11;
+          capa.append(canvas);
+          r = { canvas, ctx: canvas.getContext('2d'), dir: 1 };
+          extras.push(r);
+          lista.push(r);
+        }
+        r.tipo = tipo;
+        r.canvas.hidden = false;
+        ubica(r, x, y, opciones);
+      },
+      reinicia() {
+        usados = 0;
+        extras.forEach(r => { r.canvas.hidden = true; });
       },
     };
   })();
