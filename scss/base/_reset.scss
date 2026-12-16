@@ -24,10 +24,10 @@ body {
   overflow-x: clip; // evita el scroll horizontal del carrusel full-bleed (100vw + scrollbar)
 }
 
-// Offset para navbar fijo al hacer scroll a secciones
+// Aire al saltar a una sección (el dock no tapa la parte superior)
 section[id],
 main section[id] {
-  scroll-margin-top: vars.$navbar-height;
+  scroll-margin-top: 1.5rem;
 }
 
 // Selección de texto con color de acento

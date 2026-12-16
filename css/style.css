@@ -51,10 +51,6 @@ html[data-theme=light] .text-white {
   color: var(--text) !important;
 }
 
-html[data-theme=light] .navbar-dark .navbar-toggler-icon {
-  filter: invert(1);
-}
-
 html[data-theme=light] .cs-page .cs-lead {
   text-shadow: none;
 }
@@ -79,9 +75,6 @@ html[data-theme=light] .cs-page .cs-lead {
   }
   html:not([data-theme=dark]) .text-white {
     color: var(--text) !important;
-  }
-  html:not([data-theme=dark]) .navbar-dark .navbar-toggler-icon {
-    filter: invert(1);
   }
   html:not([data-theme=dark]) .cs-page .cs-lead {
     text-shadow: none;
@@ -109,7 +102,7 @@ body {
 
 section[id],
 main section[id] {
-  scroll-margin-top: 80px;
+  scroll-margin-top: 1.5rem;
 }
 
 ::selection {
@@ -965,89 +958,149 @@ html.has-figma-cursor * {
     transition: none;
   }
 }
-#navbar {
-  background: rgb(var(--bg-rgb)/0.9);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border-bottom: 1px solid rgb(var(--accent-ink-rgb)/0.2);
-  transition: background-color 0.25s ease, box-shadow 0.25s ease;
+.dock {
+  position: fixed;
+  z-index: 1030;
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.45rem;
+  border-radius: 999px;
+  background: rgb(var(--bg-rgb)/0.72);
+  border: 1px solid rgb(var(--text-rgb)/0.12);
+  box-shadow: var(--shadow-lg);
+  backdrop-filter: blur(14px) saturate(140%);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  left: 50%;
+  bottom: max(1.25rem, env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  flex-direction: row;
 }
-#navbar .navbar-brand {
-  font-family: "IBM Plex Mono", monospace;
-  font-size: 0.75rem;
-  font-weight: 500;
-  letter-spacing: 2px;
-  text-transform: uppercase;
-  color: var(--accent-ink);
-}
-#navbar .navbar-brand:hover {
-  color: var(--accent-ink-hover);
-}
-#navbar .nav-link {
-  font-family: "IBM Plex Mono", monospace;
-  font-size: 0.8rem;
-  color: rgb(var(--text-rgb)/0.6);
-  font-weight: 400;
-  padding: 0.4rem 0.85rem;
-  border-radius: 4px;
-  transition: color 0.25s ease, background-color 0.25s ease;
-}
-#navbar .nav-link:hover, #navbar .nav-link.active {
-  color: var(--accent-ink);
-  background: rgb(var(--accent-ink-rgb)/0.06);
+@media (min-width: 992px) {
+  .dock {
+    left: 1.25rem;
+    bottom: auto;
+    top: 50%;
+    transform: translateY(-50%);
+    flex-direction: column;
+  }
 }
 
-.nav-num {
-  color: rgb(var(--accent-ink-rgb)/0.5);
-  margin-right: 0.35rem;
-  font-size: 0.7rem;
+.dock__list {
+  display: flex;
+  flex-direction: inherit;
+  align-items: center;
+  gap: 0.35rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
-#navMenu .navbar-nav {
+.dock__link {
   position: relative;
-}
-
-.nav-raya {
-  position: absolute;
-  left: 0;
-  bottom: -2px;
-  height: 2px;
-  width: 0;
-  border-radius: 2px;
-  background: var(--accent);
-  opacity: 0;
-  pointer-events: none;
-  will-change: transform, width;
-  box-shadow: 0 0 8px rgb(var(--accent-ink-rgb)/0.6);
-}
-
-.theme-toggle {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 38px;
-  height: 38px;
+  width: 44px;
+  height: 44px;
   padding: 0;
-  border-radius: var(--radius-sm);
-  border: 1px solid rgb(var(--text-rgb)/0.18);
+  border: 0;
+  border-radius: 999px;
   background: transparent;
+  color: var(--text-muted);
+  font-size: 1.1rem;
+  text-decoration: none;
+  transition: background-color 0.25s ease, color 0.25s ease, transform 0.25s ease;
+}
+.dock__link:hover, .dock__link:focus-visible {
   color: var(--text);
-  font-size: 1rem;
-  transition: border-color 0.25s ease, color 0.25s ease, background-color 0.25s ease;
+  background: rgb(var(--text-rgb)/0.08);
 }
-.theme-toggle[hidden] {
-  display: none;
-}
-.theme-toggle:hover, .theme-toggle:focus-visible {
-  border-color: var(--accent-ink);
-  color: var(--accent-ink);
-  background: rgb(var(--accent-ink-rgb)/0.06);
-}
-.theme-toggle:focus-visible {
+.dock__link:focus-visible {
   outline: 2px solid var(--accent-ink);
   outline-offset: 2px;
 }
+.dock__link:active {
+  transform: scale(0.92);
+}
+.dock__link[aria-current=page], .dock__link[aria-current=true] {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+.dock__link[hidden] {
+  display: none;
+}
 
+.dock__brand {
+  font-family: "Syne", sans-serif;
+  font-weight: 800;
+  font-size: 1.15rem;
+  color: var(--accent-ink);
+}
+
+.dock__sep {
+  flex-shrink: 0;
+  width: 1px;
+  height: 24px;
+  background: rgb(var(--text-rgb)/0.14);
+}
+@media (min-width: 992px) {
+  .dock__sep {
+    width: 24px;
+    height: 1px;
+  }
+}
+
+.dock__label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+@media (min-width: 992px) {
+  .dock__label {
+    width: auto;
+    height: auto;
+    overflow: visible;
+    clip: auto;
+    left: calc(100% + 0.9rem);
+    top: 50%;
+    padding: 0.3rem 0.7rem;
+    border-radius: 999px;
+    background: var(--text);
+    color: var(--bg);
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    pointer-events: none;
+    opacity: 0;
+    transform: translate(-6px, -50%);
+    transition: opacity 0.15s ease, transform 0.15s ease;
+  }
+  .dock__link:hover .dock__label, .dock__link:focus-visible .dock__label {
+    opacity: 1;
+    transform: translate(0, -50%);
+  }
+}
+
+body {
+  padding-bottom: calc(44px + 0.9rem + 1.25rem * 2);
+}
+@media (min-width: 992px) {
+  body {
+    padding-bottom: 0;
+    padding-left: calc(44px + 0.9rem + 1.25rem * 2);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dock__label {
+    transition: none;
+  }
+}
 .footer-dark {
   background-color: transparent;
   border-top: 1px solid rgb(var(--accent-ink-rgb)/0.1);
@@ -1501,7 +1554,7 @@ html.has-figma-cursor * {
 .page-hero {
   min-height: 42vh;
   background: var(--bg);
-  padding-top: 100px;
+  padding-top: 4rem;
   position: relative;
 }
 .page-hero::before {
@@ -1606,17 +1659,6 @@ html.has-figma-cursor * {
   .skill-category {
     display: none;
   }
-  #navbar .navbar-brand {
-    font-size: 0.68rem;
-    letter-spacing: 1px;
-  }
-  #navbar .navbar-nav {
-    padding-top: 0.75rem;
-    padding-bottom: 0.5rem;
-  }
-  #navbar .nav-link {
-    padding: 0.55rem 0.75rem;
-  }
 }
 @media (max-width: 479.98px) {
   .btn-lg {
@@ -1628,7 +1670,7 @@ html.has-figma-cursor * {
   }
 }
 @media print {
-  #navbar,
+  .dock,
   .btn,
   .footer-nav {
     display: none !important;
