@@ -1031,6 +1031,12 @@ html.has-figma-cursor * {
   display: none;
 }
 
+.dock__icon {
+  width: 1.25rem;
+  height: 1.25rem;
+  flex-shrink: 0;
+}
+
 .dock__brand {
   font-family: "Syne", sans-serif;
   font-weight: 800;

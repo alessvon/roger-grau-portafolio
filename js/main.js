@@ -526,7 +526,10 @@ if (window.Puntos) {
   const pinta = () => {
     const claro = temaActual() === 'light';
     const etiqueta = claro ? 'Modo oscuro' : 'Modo claro';
-    boton.innerHTML = `<i class="bi ${claro ? 'bi-moon-stars' : 'bi-sun'}" aria-hidden="true"></i><span class="dock__label">${etiqueta}</span>`;
+    const trazo = claro
+      ? '<path d="M19.5 14.5A7.5 7.5 0 1 1 9.5 4.5a6 6 0 0 0 10 10z"/>'
+      : '<circle cx="12" cy="12" r="3.5"/><path d="M12 3v1.5M12 19.5V21M5.6 5.6l1.1 1.1M17.3 17.3l1.1 1.1M3 12h1.5M19.5 12H21M5.6 18.4l1.1-1.1M17.3 6.7l1.1-1.1"/>';
+    boton.innerHTML = `<svg class="dock__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${trazo}</svg><span class="dock__label">${etiqueta}</span>`;
     boton.setAttribute('aria-label', claro ? 'Cambiar a modo oscuro' : 'Cambiar a modo claro');
   };
 
