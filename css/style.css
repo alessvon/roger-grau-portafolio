@@ -1529,22 +1529,25 @@ html.plano-abierto .dock {
   background: #e8f1ff;
 }
 
-.pliego.is-abierto .calco,
-.pliego.is-arrastrando .calco {
-  animation: calco-traza 0.6s ease-out both;
-  animation-delay: calc(min(var(--i, 0), 40) * 30ms);
+html.calcando .fade-in {
+  translate: none !important;
+}
+html.calcando .hero-animate {
+  transform: none !important;
 }
 
-@keyframes calco-traza {
-  from {
-    opacity: 0;
-  }
+.cursor-rol--guia {
+  position: fixed;
+  z-index: 1030;
+  pointer-events: none;
 }
-@media (prefers-reduced-motion: reduce) {
-  .pliego .calco {
-    animation: none !important;
-  }
+.cursor-rol--guia .cursor-rol__tag {
+  top: 22px;
+  right: 4px;
+  left: auto;
+  border-radius: 10px 3px 10px 10px;
 }
+
 .plano__cajetin {
   align-self: flex-end;
   margin-top: auto !important;
@@ -1588,9 +1591,12 @@ html.plano-abierto .dock {
 .pliego.is-abierto .plano__cerrar {
   opacity: 1;
 }
-.plano__cerrar:hover, .plano__cerrar:focus-visible {
+.plano__cerrar:hover, .plano__cerrar:focus-visible, .plano__cerrar.is-pulsado {
   background: #e8f1ff;
   color: #123f86;
+}
+.plano__cerrar.is-pulsado {
+  transform: scale(0.95);
 }
 .plano__cerrar:focus-visible {
   outline: 2px solid var(--accent);

@@ -330,20 +330,34 @@ html.plano-abierto {
   }
 }
 
-// Las piezas aparecen trazándose al abrir
-.pliego.is-abierto .calco,
-.pliego.is-arrastrando .calco {
-  animation: calco-traza 0.6s ease-out both;
-  animation-delay: calc(min(var(--i, 0), 40) * 30ms); // hasta ~1,2 s
+// El plano es estático: todas las piezas están siempre, sin animaciones.
+// Mientras se mide (un instante, al calcar) se anula el desplazamiento de
+// las animaciones de entrada de la página, para medir la posición final
+// aunque una tarjeta esté a medio aparecer. !important gana a la animación
+// sin reiniciarla.
+html.calcando {
+  .fade-in {
+    translate: none !important;
+  }
+
+  .hero-animate {
+    transform: none !important;
+  }
 }
 
-@keyframes calco-traza {
-  from { opacity: 0; }
-}
+// Cursor de Lucía que viene a buscarte al plano: fijo a la pantalla y por
+// encima de la hoja (los demás cursores están ocultos mientras tanto)
+.cursor-rol--guia {
+  position: fixed;
+  z-index: 1030;
+  pointer-events: none;
 
-@media (prefers-reduced-motion: reduce) {
-  .pliego .calco {
-    animation: none !important;
+  // Llega al botón de la derecha: la etiqueta sale hacia la izquierda
+  .cursor-rol__tag {
+    top: 22px;
+    right: 4px;
+    left: auto;
+    border-radius: 10px 3px 10px 10px;
   }
 }
 
@@ -396,9 +410,15 @@ html.plano-abierto {
   }
 
   &:hover,
-  &:focus-visible {
+  &:focus-visible,
+  &.is-pulsado {
     background: $plano-tinta;
     color: $plano-azul;
+  }
+
+  // Lo pulsa el cursor de Lucía
+  &.is-pulsado {
+    transform: scale(0.95);
   }
 
   &:focus-visible {
