@@ -54,6 +54,7 @@ $spacing-xl: 6rem;
 $transition-duration: 0.25s;
 $transition-slow:     0.4s;
 $ease:                ease;
+$ease-out:            cubic-bezier(0.22, 1, 0.36, 1); // salida suave (entradas y transiciones de página)
 
 // --- Breakpoints (mobile-first) ---
 $bp-sm:  576px;
