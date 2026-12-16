@@ -142,6 +142,13 @@
   const ocultaCursores = si => document.documentElement.classList.toggle('plano-abierto', si);
   const enSuSitio = () => { estado = 'reposo'; robots.detiene(); ocultaCursores(false); };
 
+  // El foco solo se mueve (al botón de volver, y luego a la esquina) si se
+  // está usando el teclado. Con ratón o dedo no: el navegador pintaba el
+  // anillo de foco sobre la esquina al cerrar.
+  let conTeclado = false;
+  addEventListener('keydown', e => { if (!e.metaKey && !e.altKey && !e.ctrlKey) conTeclado = true; }, true);
+  addEventListener('pointerdown', () => { conTeclado = false; }, true);
+
   const abre = () => {
     if (estado === 'reposo') calca(); // con teclado (al arrastrar ya se calcó)
     estado = 'abriendo';
@@ -154,20 +161,23 @@
     robots.arranca();
     anima(abierta, 900, () => {
       estado = 'abierto';
-      cerrar.focus({ preventScroll: true });
+      if (conTeclado) cerrar.focus({ preventScroll: true });
       guia.programa();
     });
   };
   // porGuia: la cierra Lucía (ella misma se despide después)
   const cierra = (enfoca = true, porGuia = false) => {
     if (!porGuia) guia.cancela();
+    // Lo decide quien cierra: Lucía nunca mueve el foco
+    const devuelveFoco = enfoca && conTeclado && !porGuia;
     estado = 'cerrando';
+    if (!devuelveFoco && plano.contains(document.activeElement)) document.activeElement.blur();
     pliego.classList.remove('is-abierto');
     plano.inert = true;
     tirador.setAttribute('aria-expanded', 'false');
     anima(enReposo, 1300, () => {
       enSuSitio();
-      if (enfoca) tirador.focus({ preventScroll: true });
+      if (devuelveFoco) tirador.focus({ preventScroll: true });
     }, posa);
   };
 
