@@ -4,11 +4,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Corus — plataforma de itinerarios de aprendizaje multi-organización (LMS multi-tenant): las organizaciones diseñan rutas de formación, inscriben a su gente y siguen su avance. Caso de estudio de Roger Grau." />
+  <meta name="description" content="Atenea — plataforma de formación nacida en un programa de upskilling en IA y Data para más de 30 diseñadores: reúne entregables, fechas, avisos y progreso en un solo lugar. Caso de estudio de Roger Grau." />
   <meta name="author" content="Roger Grau" />
   <meta name="robots" content="index, follow" />
   <meta name="theme-color" content="#0C0C0C" />
-  <title>Corus — LMS multi-tenant de itinerarios | Roger Grau</title>
+  <title>Atenea — plataforma de formación para equipos de diseño | Roger Grau</title>
 
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%230C0C0C'/><text x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='monospace' font-size='20' fill='%23E8FF00'>R</text></svg>" type="image/svg+xml" />
 
@@ -16,13 +16,13 @@
 
   <meta property="og:type"        content="article" />
   <meta property="og:url"         content="https://alessvon.github.io/roger-grau-portafolio/pages/proyecto-corus.html" />
-  <meta property="og:title"       content="Corus — plataforma de itinerarios de aprendizaje multi-organización" />
-  <meta property="og:description" content="Un LMS multi-tenant construido de extremo a extremo, con aislamiento entre organizaciones impuesto por la base de datos." />
+  <meta property="og:title"       content="Atenea — plataforma de formación para equipos de diseño" />
+  <meta property="og:description" content="De una presentación, un grupo de WhatsApp y una hoja de cálculo a una ruta clara con progreso medible: investigación, diseño y código de extremo a extremo." />
   <meta property="og:image"       content="https://alessvon.github.io/roger-grau-portafolio/img/projects/corus.svg" />
   <meta property="og:locale"      content="es_MX" />
 
   <meta name="twitter:card"        content="summary_large_image" />
-  <meta name="twitter:title"       content="Corus — LMS multi-tenant" />
+  <meta name="twitter:title"       content="Atenea — plataforma de formación" />
   <meta name="twitter:description" content="Plataforma de formación y seguimiento construida de extremo a extremo." />
   <meta name="twitter:image"       content="https://alessvon.github.io/roger-grau-portafolio/img/projects/corus.svg" />
 
@@ -40,9 +40,9 @@
     .cs-meta { display: flex; flex-wrap: wrap; gap: 1.5rem 2.5rem; }
     .cs-meta dt { color: var(--accent-ink); font-family: "IBM Plex Mono", monospace; font-size: .68rem; letter-spacing: 2px; text-transform: uppercase; margin-bottom: .2rem; }
     .cs-meta dd { margin: 0; color: var(--text); font-size: .95rem; }
-    .cs-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
+    .cs-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; }
     .cs-stat { border: 1px solid rgb(var(--accent-ink-rgb) / .18); border-radius: 16px; padding: 1.5rem 1.25rem; background: var(--surface); }
-    .cs-stat__num { font-family: "Syne", sans-serif; font-weight: 800; font-size: clamp(1.5rem, 3.4vw, 2.3rem); color: var(--accent-ink); line-height: 1.05; }
+    .cs-stat__num { font-family: "Syne", sans-serif; font-weight: 800; font-size: clamp(1.4rem, 2.4vw, 2.3rem); color: var(--accent-ink); line-height: 1.05; overflow-wrap: break-word; }
     .cs-stat__label { color: var(--text-muted); font-size: .82rem; margin-top: .5rem; }
     .cs-callout { border-left: 3px solid var(--accent-ink); background: rgb(var(--accent-ink-rgb) / .04); border-radius: 0 12px 12px 0; padding: 1.25rem 1.5rem; }
     .cs-callout h3 { color: var(--accent-ink); font-size: 1rem; letter-spacing: .5px; }
@@ -60,7 +60,7 @@
     .cs-dl dd { margin: 0 0 .2rem; color: var(--text-soft); font-size: .92rem; }
     .cs-tree { font-family: "IBM Plex Mono", monospace; font-size: .86rem; line-height: 1.9; color: var(--text-soft); background: rgb(var(--text-rgb) / .02); border: 1px solid rgb(var(--text-rgb) / .12); border-radius: 14px; padding: 1.5rem; overflow-x: auto; }
     .cs-tree .lvl { color: var(--accent-ink); }
-    @media (max-width: 767.98px) { .cs-stats { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 767.98px) { .cs-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   </style>
 </head>
 
@@ -108,12 +108,14 @@
         <a href="../index.html#proyectos" class="btn btn-outline-light btn-sm px-3 mb-4">
           <i class="bi bi-arrow-left me-2" aria-hidden="true"></i>Proyectos
         </a>
-        <span class="badge-section mb-3 d-inline-block">Caso de estudio · Plataforma multi-tenant</span>
-        <h1 class="display-4 fw-bold mb-3">Corus</h1>
+        <span class="badge-section mb-3 d-inline-block">Caso de estudio · Plataforma de formación</span>
+        <h1 class="display-4 fw-bold mb-3">Atenea</h1>
         <p class="lead text-muted-light cs-lead mb-0">
-          Plataforma de itinerarios de aprendizaje <strong class="text-white">multi-organización</strong>. Las
-          organizaciones diseñan rutas de formación (itinerarios → módulos → hitos), inscriben a su gente y siguen su
-          avance; cada estudiante recorre su ruta con progreso visible y refuerzo al completar cada paso.
+          Nació dentro de un programa de <strong class="text-white">upskilling en IA y Data para más de 30 diseñadores</strong>.
+          Las encuestas mostraron que el problema no era el contenido, sino la organización: entregables, fechas y avisos
+          repartidos entre una presentación, un grupo de WhatsApp y una hoja de cálculo. Atenea reúne todo eso en una
+          ruta clara para quien estudia y en un tablero de seguimiento para quien gestiona. Tras una beta con 100% de
+          satisfacción, la consultora la adoptó para formar a todos sus consultores.
         </p>
       </div>
     </section>
@@ -122,8 +124,8 @@
     <section class="py-4 section-dark border-top border-bottom border-secondary" aria-label="Ficha del proyecto">
       <div class="container">
         <dl class="cs-meta mb-4">
-          <div><dt>Rol</dt><dd>Diseño de producto + arquitectura + full-stack (individual)</dd></div>
-          <div><dt>Tipo</dt><dd>LMS multi-tenant · plataforma web</dd></div>
+          <div><dt>Rol</dt><dd>Iniciativa propia · diseño de producto, full-stack, lanzamiento y adopción</dd></div>
+          <div><dt>Tipo</dt><dd>Plataforma de formación (LMS multi-tenant) · web y móvil</dd></div>
           <div><dt>Periodo</dt><dd>Mayo – julio 2026</dd></div>
           <div><dt>Alcance</dt><dd>2 roles + superadmin · 6 entidades de dominio</dd></div>
         </dl>
@@ -142,10 +144,10 @@
     <section class="py-5 section-light" aria-label="Cifras del proyecto">
       <div class="container">
         <div class="cs-stats">
-          <div class="cs-stat"><div class="cs-stat__num">Multi-tenant</div><div class="cs-stat__label">una plataforma, muchas organizaciones aisladas</div></div>
-          <div class="cs-stat"><div class="cs-stat__num">2 roles<br>+ superadmin</div><div class="cs-stat__label">admin de organización, estudiante y superadmin</div></div>
-          <div class="cs-stat"><div class="cs-stat__num">RLS · 6 tablas</div><div class="cs-stat__label">autorización impuesta por la base de datos</div></div>
-          <div class="cs-stat"><div class="cs-stat__num">Full-stack solo</div><div class="cs-stat__label">datos, seguridad, back-end y front-end</div></div>
+          <div class="cs-stat"><div class="cs-stat__num">30+</div><div class="cs-stat__label">diseñadores en el programa: Product, Content y Service</div></div>
+          <div class="cs-stat"><div class="cs-stat__num">2 módulos</div><div class="cs-stat__label">de la formación usaron Atenea en beta</div></div>
+          <div class="cs-stat"><div class="cs-stat__num">100%</div><div class="cs-stat__label">de satisfacción con la gestión y organización de la formación</div></div>
+          <div class="cs-stat"><div class="cs-stat__num">Adoptada</div><div class="cs-stat__label">la consultora la adquirió para formar a todos sus consultores</div></div>
         </div>
       </div>
     </section>
@@ -155,23 +157,146 @@
       <div class="container">
         <h2 id="t-tldr" class="display-6 fw-bold mb-4 section-heading" data-num="01">Resumen</h2>
         <p class="fs-5 text-muted cs-lead">
-          Corus es un <strong class="text-white">LMS multi-tenant</strong> —una sola plataforma, muchas organizaciones
-          aisladas entre sí— construido de extremo a extremo: modelo de datos, seguridad, back-end, front-end, UX de
-          administración y UX de estudiante.
+          Atenea es una <strong class="text-white">plataforma de formación</strong> que surgió de un problema real: un
+          programa de upskilling en el que la gente se perdía entre las tareas del cliente y los pendientes del programa.
+          La propuse por iniciativa propia y la llevé de extremo a extremo: investigación, wireframes, diseño visual,
+          design system, modelo de datos, seguridad, back-end y front-end.
         </p>
         <p class="text-muted cs-lead mb-0">
-          Las organizaciones que forman a su gente (onboarding, academias internas, mentoría) suelen terminar con la
-          formación repartida entre hojas de cálculo, documentos sueltos y chats. Nadie responde con claridad: qué tiene
-          que hacer cada persona y en qué orden, por dónde va cada quién, y si el programa está funcionando. Corus
-          convierte esa formación dispersa en <strong class="text-white">rutas estructuradas con progreso medible</strong>.
+          Empecé por el estudiante, el usuario con el dolor más grande, y después diseñé el lado de quien gestiona:
+          configuración de módulos y métricas de seguimiento. El resultado convierte una formación dispersa en
+          <strong class="text-white">rutas estructuradas con progreso medible</strong>, en un solo lugar. Tras validarla en beta, la consultora la adquirió y acompañé su migración y adopción hasta cerrar el proceso.
         </p>
+      </div>
+    </section>
+
+    <!-- ── CONTEXTO ── -->
+    <section class="py-5 section-light" aria-labelledby="t-contexto">
+      <div class="container">
+        <h2 id="t-contexto" class="display-6 fw-bold mb-4 section-heading" data-num="02">Contexto</h2>
+        <p class="fs-5 text-muted cs-lead">
+          Una consultora daba a uno de sus clientes <strong class="text-white">más de 30 diseñadores</strong> de Product
+          Design, Content Design y Service Design. El cliente le pidió un <strong class="text-white">proceso de upskilling
+          en IA y Data aplicadas al diseño</strong>, y ese programa de formación fue el punto de partida de Atenea.
+        </p>
+        <p class="text-muted cs-lead mb-0">
+          Al principio usamos el método que la consultora ya tenía para gestionar y documentar sus cursos. El programa
+          incluía encuestas al inicio, durante el proceso y al cierre, y ahí apareció una oportunidad de mejora que no
+          tenía que ver con el contenido, sino con <strong class="text-white">cómo se organizaba la formación</strong>.
+        </p>
+      </div>
+    </section>
+
+    <!-- ── PROBLEMA ── -->
+    <section class="py-5 section-dark" aria-labelledby="t-problema">
+      <div class="container">
+        <h2 id="t-problema" class="display-6 fw-bold mb-4 section-heading" data-num="03">El problema</h2>
+        <p class="fs-5 text-muted cs-lead mb-4">
+          Los diseñadores repartían su día entre el trabajo con el cliente y los pendientes de la consultora, y se veían
+          sobrepasados. Con la información en tres herramientas distintas, muchas veces no encontraban dónde dejar sus
+          entregables ni dónde estaban las fechas, los requisitos o los enlaces.
+        </p>
+        <div class="row g-3 mb-4">
+          <div class="col-md-4">
+            <div class="cs-card">
+              <span class="cs-card__kicker">PRESENTACIÓN</span>
+              <h3>Todo enlazado en diapositivas</h3>
+              <p>Los contenidos, repositorios, fechas y requisitos vivían como enlaces dentro de una presentación. Encontrar algo requería recordar en qué diapositiva estaba.</p>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="cs-card">
+              <span class="cs-card__kicker">WHATSAPP</span>
+              <h3>Avisos oficiales que se perdían</h3>
+              <p>La comunicación iba por un grupo de WhatsApp. Por la naturaleza del canal, los avisos oficiales quedaban enterrados entre mensajes y los malentendidos eran constantes.</p>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="cs-card">
+              <span class="cs-card__kicker">HOJA DE CÁLCULO</span>
+              <h3>Progreso marcado a mano</h3>
+              <p>Cada diseñador tenía que entrar a una hoja de cálculo de la consultora y marcar su avance en cada etapa del programa para que se pudiera hacer el seguimiento.</p>
+            </div>
+          </div>
+        </div>
+        <div class="cs-callout">
+          <h3 class="mb-2">Lo que dijeron las encuestas</h3>
+          <p class="text-muted mb-0">En las encuestas iniciales, en las de seguimiento y en el feedback final se repitió lo mismo: el problema no era aprender, era <strong class="text-white">encontrar qué había que hacer, para cuándo y dónde entregarlo</strong>.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── USUARIOS ── -->
+    <section class="py-5 section-light" aria-labelledby="t-usuarios">
+      <div class="container">
+        <h2 id="t-usuarios" class="display-6 fw-bold mb-4 section-heading" data-num="04">Usuarios y punto de partida</h2>
+        <p class="fs-5 text-muted cs-lead mb-4">Identifiqué dos usuarios principales, con necesidades distintas.</p>
+        <div class="row g-3 mb-4">
+          <div class="col-md-6">
+            <div class="cs-card">
+              <span class="cs-card__kicker">USUARIO 1 · PRIORIDAD</span>
+              <h3>Estudiante</h3>
+              <p>El diseñador que hace el programa mientras trabaja para el cliente. Necesita saber qué le toca, para cuándo y dónde entregarlo, sin buscarlo en tres sitios.</p>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="cs-card">
+              <span class="cs-card__kicker">USUARIO 2</span>
+              <h3>Profesor / Gestor</h3>
+              <p>Quien arma el programa y sigue el avance del grupo. Necesita configurar módulos y ver métricas de progreso sin depender de que cada persona actualice una hoja de cálculo.</p>
+            </div>
+          </div>
+        </div>
+        <p class="text-muted cs-lead mb-0">
+          Empecé por el <strong class="text-white">estudiante</strong>: era quien más sufría el proceso, mientras que el
+          área de gestión estaba acostumbrada a trabajar como venía haciéndolo. Si la plataforma resolvía primero el día a
+          día de quien estudia, el resto del programa podía ordenarse alrededor de eso.
+        </p>
+      </div>
+    </section>
+
+    <!-- ── PROCESO DE DISEÑO ── -->
+    <section class="py-5 section-dark" aria-labelledby="t-proceso">
+      <div class="container">
+        <h2 id="t-proceso" class="display-6 fw-bold mb-4 section-heading" data-num="05">Proceso de diseño</h2>
+        <p class="fs-5 text-muted cs-lead mb-4">Del boceto al sistema, en cuatro pasos.</p>
+        <div class="row g-3">
+          <div class="col-md-6">
+            <div class="cs-card">
+              <span class="cs-card__kicker">01</span>
+              <h3>Wireframes</h3>
+              <p>Conceptualicé la plataforma en un par de wireframes iniciales para fijar la estructura antes de pensar en lo visual.</p>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="cs-card">
+              <span class="cs-card__kicker">02</span>
+              <h3>Exploración visual en Figma</h3>
+              <p>Exploré las pantallas principales del estudiante, en móvil y escritorio, directamente en Figma a través del MCP y con apoyo de Claude.</p>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="cs-card">
+              <span class="cs-card__kicker">03</span>
+              <h3>Lado de la gestión</h3>
+              <p>Con el flujo del estudiante resuelto, pasé a las pantallas de la consultora: configuración de módulos y métricas de seguimiento.</p>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="cs-card">
+              <span class="cs-card__kicker">04</span>
+              <h3>Design system</h3>
+              <p>A partir de esas pantallas armé un pequeño design system para que la experiencia fuera la misma en todos los flujos y para los dos usuarios.</p>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
     <!-- ── DECISIONES DE PRODUCTO ── -->
     <section class="py-5 section-light" aria-labelledby="t-decisiones">
       <div class="container">
-        <h2 id="t-decisiones" class="display-6 fw-bold mb-4 section-heading" data-num="02">Decisiones de producto</h2>
+        <h2 id="t-decisiones" class="display-6 fw-bold mb-4 section-heading" data-num="06">Decisiones de producto</h2>
         <p class="fs-5 text-muted cs-lead mb-4">Qué decidí, por qué, y qué descarté.</p>
         <div class="row g-3">
           <div class="col-md-4">
@@ -215,7 +340,7 @@
     <!-- ── ARQUITECTURA ── -->
     <section class="py-5 section-dark" aria-labelledby="t-arquitectura">
       <div class="container">
-        <h2 id="t-arquitectura" class="display-6 fw-bold mb-4 section-heading" data-num="03">Arquitectura y decisiones técnicas</h2>
+        <h2 id="t-arquitectura" class="display-6 fw-bold mb-4 section-heading" data-num="07">Arquitectura y decisiones técnicas</h2>
 
         <h3 class="h5 fw-semibold mb-3">Modelo de dominio</h3>
         <pre class="cs-tree mb-5" aria-label="Jerarquía del modelo de dominio">
@@ -250,7 +375,7 @@ Usuario ──&lt; Progreso &gt;── Hito               (una fila = un hito co
     <!-- ── FUNCIONALIDADES ── -->
     <section class="py-5 section-light" aria-labelledby="t-features">
       <div class="container">
-        <h2 id="t-features" class="display-6 fw-bold mb-4 section-heading" data-num="04">Funcionalidades destacadas</h2>
+        <h2 id="t-features" class="display-6 fw-bold mb-4 section-heading" data-num="08">Funcionalidades destacadas</h2>
         <div class="row g-3">
           <div class="col-md-6"><div class="cs-card"><h3><i class="bi bi-diagram-3 text-accent me-2"></i>Constructor de itinerarios</h3><p>Asistentes por pasos (wizard de módulos e hitos), reordenación por arrastrar y soltar y editor de texto enriquecido. Cada hito lleva varios recursos tipados.</p></div></div>
           <div class="col-md-6"><div class="cs-card"><h3><i class="bi bi-people text-accent me-2"></i>Gestión de personas</h3><p>Invitación por email, importación y exportación por CSV, flujo de "cambiar contraseña" en el primer acceso, alta/baja de inscripciones y asignación en lote.</p></div></div>
@@ -260,10 +385,75 @@ Usuario ──&lt; Progreso &gt;── Hito               (una fila = un hito co
       </div>
     </section>
 
+    <!-- ── BETA Y RESULTADOS ── -->
+    <section class="py-5 section-dark" aria-labelledby="t-beta">
+      <div class="container">
+        <h2 id="t-beta" class="display-6 fw-bold mb-4 section-heading" data-num="09">Beta y resultados</h2>
+        <p class="fs-5 text-muted cs-lead">
+          Presenté la iniciativa al equipo de la consultora y acordamos un <strong class="text-white">lanzamiento beta con
+          el siguiente módulo de la formación</strong>. Atenea se usó en los dos módulos que siguieron.
+        </p>
+        <div class="row g-3 mt-2">
+          <div class="col-md-6">
+            <div class="cs-card">
+              <span class="cs-card__kicker">ESTUDIANTES</span>
+              <h3>100% de satisfacción</h3>
+              <p>En los dos módulos probados, el 100% de los participantes quedó satisfecho con la gestión y la organización de la formación: lo que antes buscaban en tres sitios ahora estaba en uno.</p>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="cs-card">
+              <span class="cs-card__kicker">COORDINACIÓN</span>
+              <h3>Menos trabajo de seguimiento</h3>
+              <p>El equipo de coordinación dejó de mantener la hoja de cálculo. Bastaba con dar de alta a los estudiantes en la plataforma y desde ahí se veía el progreso de cada uno.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── ITERACIÓN Y ADOPCIÓN ── -->
+    <section class="py-5 section-light" aria-labelledby="t-adopcion">
+      <div class="container">
+        <h2 id="t-adopcion" class="display-6 fw-bold mb-4 section-heading" data-num="10">Iteración y adopción</h2>
+        <p class="fs-5 text-muted cs-lead mb-4">
+          Al ser diseñadores de producto digital, los usuarios estaban muy abiertos a dar feedback. Con eso armamos un
+          listado de mejoras y las implementé durante la beta.
+        </p>
+        <div class="row g-3 mb-4">
+          <div class="col-md-4">
+            <div class="cs-card">
+              <span class="cs-card__kicker">01</span>
+              <h3>De piloto a producto</h3>
+              <p>Tras la beta, la consultora quiso adquirir Atenea para gestionar internamente las formaciones de todos sus consultores, no solo las de este cliente.</p>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="cs-card">
+              <span class="cs-card__kicker">02</span>
+              <h3>Migración e integración</h3>
+              <p>Acompañé la migración y la integración de la plataforma en la consultora hasta dejarla operativa.</p>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="cs-card">
+              <span class="cs-card__kicker">03</span>
+              <h3>Programas de adopción</h3>
+              <p>Impartí programas de adopción al personal para que el equipo pudiera usarla y gestionarla por su cuenta. Con eso cerré el proceso.</p>
+            </div>
+          </div>
+        </div>
+        <div class="cs-callout">
+          <h3 class="mb-2">El recorrido completo</h3>
+          <p class="text-muted mb-0">Empezó como una respuesta a las encuestas de un programa y terminó como la <strong class="text-white">herramienta interna de formación de la consultora</strong>: problema detectado, diseño, construcción, beta validada, mejoras, venta, migración y adopción.</p>
+        </div>
+      </div>
+    </section>
+
     <!-- ── APRENDIZAJES ── -->
     <section class="py-5 section-dark" aria-labelledby="t-aprendi">
       <div class="container">
-        <h2 id="t-aprendi" class="display-6 fw-bold mb-4 section-heading" data-num="05">Aprendizajes</h2>
+        <h2 id="t-aprendi" class="display-6 fw-bold mb-4 section-heading" data-num="11">Aprendizajes</h2>
         <div class="row g-3">
           <div class="col-md-6"><div class="cs-card"><p class="text-white mb-2" style="font-weight:600">La seguridad declarativa (RLS) es poderosa, pero tiene aristas.</p><p>Las políticas que se consultan a sí mismas generan recursión; hay que diseñarlas con <code>SECURITY DEFINER</code> y mover la gestión sensible al servidor.</p></div></div>
           <div class="col-md-6"><div class="cs-card"><p class="text-white mb-2" style="font-weight:600">El rol pertenece a la relación, no a la persona.</p><p>Modelar la membresía por organización desde el principio evitó una reescritura cara.</p></div></div>
@@ -276,20 +466,48 @@ Usuario ──&lt; Progreso &gt;── Hito               (una fila = un hito co
     <!-- ── QUÉ SIGUE ── -->
     <section class="py-5 section-light" aria-labelledby="t-roadmap">
       <div class="container">
-        <h2 id="t-roadmap" class="display-6 fw-bold mb-4 section-heading" data-num="06">Qué sigue</h2>
-        <ul class="text-muted cs-lead mb-0">
-          <li>Notificaciones: recordatorios de hitos con fecha límite (ya existe el campo <code>fecha_limite</code>).</li>
-          <li>Reportes exportables para responsables de programa.</li>
-          <li>Analítica de cohortes: comparar avance entre grupos de inscripción.</li>
-          <li>Contenido embebido dentro del hito (hoy enlaza a recursos externos).</li>
-        </ul>
+        <h2 id="t-roadmap" class="display-6 fw-bold mb-4 section-heading" data-num="12">Siguientes pasos</h2>
+        <p class="fs-5 text-muted cs-lead mb-4">
+          Dos líneas de evolución, pensadas para los dos lados de la plataforma:
+          <strong class="text-white">gamificación</strong> e <strong class="text-white">integración con IA</strong>.
+        </p>
+        <div class="row g-3">
+          <div class="col-md-6">
+            <div class="cs-card">
+              <span class="cs-card__kicker">GAMIFICACIÓN · ESTUDIANTE</span>
+              <h3>Motivación para seguir avanzando</h3>
+              <p>Llevar más lejos el refuerzo que ya existe al completar un hito: logros, rachas y reconocimientos que hagan visible el avance y ayuden a sostener el ritmo junto al trabajo diario.</p>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="cs-card">
+              <span class="cs-card__kicker">GAMIFICACIÓN · PROFESOR / GESTOR</span>
+              <h3>Dinámicas de grupo medibles</h3>
+              <p>Herramientas para configurar retos y reconocimientos por módulo, y ver en las métricas de seguimiento cómo influyen en la participación del grupo.</p>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="cs-card">
+              <span class="cs-card__kicker">IA · ESTUDIANTE</span>
+              <h3>Un acompañante dentro de la ruta</h3>
+              <p>Un asistente que responda dudas sobre los contenidos, recuerde qué toca y para cuándo, y ayude a preparar los entregables sin salir de la plataforma.</p>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="cs-card">
+              <span class="cs-card__kicker">IA · PROFESOR / GESTOR</span>
+              <h3>Menos trabajo operativo, más criterio</h3>
+              <p>Apoyo para armar módulos a partir de los contenidos, resumir el avance del grupo y detectar a tiempo a quién conviene acompañar más de cerca.</p>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
     <!-- ── FICHA TÉCNICA ── -->
     <section class="py-5 section-dark" aria-labelledby="t-stack">
       <div class="container">
-        <h2 id="t-stack" class="display-6 fw-bold mb-4 section-heading" data-num="07">Ficha técnica</h2>
+        <h2 id="t-stack" class="display-6 fw-bold mb-4 section-heading" data-num="13">Ficha técnica</h2>
         <div class="row g-4">
           <div class="col-lg-6">
             <div class="cs-table-wrap">
