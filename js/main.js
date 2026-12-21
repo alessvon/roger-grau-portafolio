@@ -1009,7 +1009,8 @@ if (window.Puntos) {
   const NOTAS = [
     ['[data-caso="atenea"] .project-tile__desc', ['100% de satisfacción en la beta 🙌', 'De la hoja de cálculo a un LMS', 'Menos carga para quien gestiona ✔']],
     ['[data-caso="atenea"] .project-tile__meta', ['De beta a adoptada ✔', 'Dos módulos en beta']],
-    ['[data-caso="contratacion"] .project-tile__meta', ['¿Ya salió del piloto?', 'Fechas al día ✔']],
+    ['[data-caso="contratacion"] .project-tile__meta', ['¿Qué pidieron en la beta?', 'Fechas al día ✔']],
+    ['[data-caso="contratacion"] .project-tile__desc', ['De spin-off a beta ✔', '5 sesiones con reclutadores 🙌', 'El feedback marca lo que sigue']],
     ['.hero-desc', ['¿Lo validamos con usuarios?', 'Menos texto, más claro', 'Esto es lo que más convierte 👀']],
     ['.project-tile__desc', ['¿Qué métrica movió esto?', 'Este caso cierra muy bien', 'Contar el antes y el después']],
     ['.project-tile__meta', ['Fechas al día ✔']],
