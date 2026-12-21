@@ -20,6 +20,7 @@
   left: 0;
   width: 100%;
   height: 0;               // no cambia el alto del documento
+  overflow-x: clip;        // lo que asoma por el borde no ensancha la página en móvil
   z-index: 1020;           // encima del contenido, debajo del dock (1030)
   pointer-events: none;
 }
@@ -30,6 +31,7 @@
   left: 0;
   width: 100%;
   height: 0;               // no cambia el alto del documento
+  overflow-x: clip;        // lo que asoma por el borde no ensancha la página en móvil
   z-index: 1019;
   pointer-events: none;
 }
