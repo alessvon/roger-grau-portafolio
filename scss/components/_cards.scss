@@ -321,7 +321,9 @@ $project-gradients: (
   &__title {
     font-family: vars.$font-display;
     font-weight: 800;
-    font-size: clamp(1.5rem, 3vw, 2rem);
+    // En pantallas estrechas baja lo justo para que «Contratacion.pro» quepa
+    // en una línea (el título mide unas 13,7 veces su tamaño de letra)
+    font-size: min(clamp(1.5rem, 3vw, 2rem), calc((100vw - 4.5rem) / 13.8));
     line-height: 1.05;
     color: var(--text);
     overflow-wrap: break-word;

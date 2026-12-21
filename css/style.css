@@ -714,7 +714,7 @@ html.vt-tema.vt-tema--contrae::view-transition-new(root) {
 .project-tile__title {
   font-family: "Syne", sans-serif;
   font-weight: 800;
-  font-size: clamp(1.5rem, 3vw, 2rem);
+  font-size: min(clamp(1.5rem, 3vw, 2rem), (100vw - 4.5rem) / 13.8);
   line-height: 1.05;
   color: var(--text);
   overflow-wrap: break-word;
