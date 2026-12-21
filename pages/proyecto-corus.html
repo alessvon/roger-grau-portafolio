@@ -4,11 +4,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Atenea — plataforma de formación nacida en un programa de upskilling en IA y Data para más de 30 diseñadores: reúne entregables, fechas, avisos y progreso en un solo lugar. Caso de estudio de Roger Grau." />
+  <meta name="description" content="Atenea — plataforma de formación (LMS) nacida en un programa de upskilling en IA y Data para más de 30 diseñadores: reúne entregables, fechas, avisos y progreso en un solo lugar. Caso de estudio de Roger Grau." />
   <meta name="author" content="Roger Grau" />
   <meta name="robots" content="index, follow" />
   <meta name="theme-color" content="#0C0C0C" />
-  <title>Atenea — plataforma de formación para equipos de diseño | Roger Grau</title>
+  <title>Atenea — plataforma de formación (LMS) para equipos de diseño | Roger Grau</title>
 
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%230C0C0C'/><text x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='monospace' font-size='20' fill='%23E8FF00'>R</text></svg>" type="image/svg+xml" />
 
@@ -16,14 +16,14 @@
 
   <meta property="og:type"        content="article" />
   <meta property="og:url"         content="https://alessvon.github.io/roger-grau-portafolio/pages/proyecto-corus.html" />
-  <meta property="og:title"       content="Atenea — plataforma de formación para equipos de diseño" />
+  <meta property="og:title"       content="Atenea — plataforma de formación (LMS) para equipos de diseño" />
   <meta property="og:description" content="De una presentación, un grupo de WhatsApp y una hoja de cálculo a una ruta clara con progreso medible: investigación, diseño y código de extremo a extremo." />
   <meta property="og:image"       content="https://alessvon.github.io/roger-grau-portafolio/img/projects/corus.svg" />
   <meta property="og:locale"      content="es_MX" />
 
   <meta name="twitter:card"        content="summary_large_image" />
-  <meta name="twitter:title"       content="Atenea — plataforma de formación" />
-  <meta name="twitter:description" content="Plataforma de formación y seguimiento construida de extremo a extremo." />
+  <meta name="twitter:title"       content="Atenea — plataforma de formación (LMS)" />
+  <meta name="twitter:description" content="LMS de formación y seguimiento construido de extremo a extremo." />
   <meta name="twitter:image"       content="https://alessvon.github.io/roger-grau-portafolio/img/projects/corus.svg" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -33,7 +33,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=IBM+Plex+Mono:wght@400;500&family=Libre+Baskerville&display=swap" rel="stylesheet" />
   <!-- Tema elegido por la persona (si lo hay): se aplica antes de pintar para evitar un destello -->
   <script>(()=>{try{const t=localStorage.getItem("tema");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}})();</script>
-  <link rel="stylesheet" href="../css/style.css?v=20261224" />
+  <link rel="stylesheet" href="../css/style.css?v=20261226" />
 
   <style>
     .cs-lead { max-width: 820px; }
@@ -42,7 +42,7 @@
     .cs-meta dd { margin: 0; color: var(--text); font-size: .95rem; }
     .cs-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; }
     .cs-stat { border: 1px solid rgb(var(--accent-ink-rgb) / .18); border-radius: 16px; padding: 1.5rem 1.25rem; background: var(--surface); }
-    .cs-stat__num { font-family: "Syne", sans-serif; font-weight: 800; font-size: clamp(1.4rem, 2.4vw, 2.3rem); color: var(--accent-ink); line-height: 1.05; overflow-wrap: break-word; }
+    .cs-stat__num { font-family: "Syne", sans-serif; font-weight: 800; font-size: clamp(1.25rem, 2vw, 2rem); color: var(--accent-ink); line-height: 1.05; overflow-wrap: break-word; }
     .cs-stat__label { color: var(--text-muted); font-size: .82rem; margin-top: .5rem; }
     .cs-callout { border-left: 3px solid var(--accent-ink); background: rgb(var(--accent-ink-rgb) / .04); border-radius: 0 12px 12px 0; padding: 1.25rem 1.5rem; }
     .cs-callout h3 { color: var(--accent-ink); font-size: 1rem; letter-spacing: .5px; }
@@ -60,7 +60,93 @@
     .cs-dl dd { margin: 0 0 .2rem; color: var(--text-soft); font-size: .92rem; }
     .cs-tree { font-family: "IBM Plex Mono", monospace; font-size: .86rem; line-height: 1.9; color: var(--text-soft); background: rgb(var(--text-rgb) / .02); border: 1px solid rgb(var(--text-rgb) / .12); border-radius: 14px; padding: 1.5rem; overflow-x: auto; }
     .cs-tree .lvl { color: var(--accent-ink); }
+    /* Artefactos de diseño */
+    .cs-fig { margin: 0; }
+    .cs-fig figcaption { color: var(--text-muted); font-size: .85rem; margin-top: .9rem; }
+    .cs-map { display: block; width: 100%; max-width: 480px; height: auto; margin: 0 auto; }
+    .cs-map .ring { fill: none; stroke: rgb(var(--accent-ink-rgb) / .3); stroke-width: 1.5; }
+    .cs-map .ring--out { stroke-dasharray: 4 6; }
+    .cs-map .pill { fill: var(--surface); stroke: rgb(var(--text-rgb) / .35); }
+    .cs-map .pill--user { stroke: var(--accent-ink); stroke-width: 2; }
+    .cs-map .core { fill: var(--accent); }
+    .cs-map text { fill: var(--text); font-family: "IBM Plex Mono", monospace; font-size: 15px; text-anchor: middle; dominant-baseline: central; }
+    .cs-map .core-t { fill: var(--on-accent); font-weight: 500; }
+    .cs-actors { list-style: none; margin: 0; padding: 0; }
+    .cs-actors li { border-top: 1px solid rgb(var(--text-rgb) / .12); padding: .8rem 0; }
+    .cs-actors strong { color: var(--text); display: block; }
+    .cs-actors p { color: var(--text-muted); font-size: .9rem; margin: .15rem 0 0; }
+    .cs-ficha ul { margin: 0; padding-left: 1.1rem; }
+    .cs-tag { display: inline-block; border: 1px solid var(--accent-ink); color: var(--accent-ink); flex-shrink: 0; border-radius: 99px; padding: .1rem .6rem; font-family: "IBM Plex Mono", monospace; font-size: .7rem; white-space: nowrap; }
+    .cs-tag--next { border-style: dashed; border-color: var(--text-muted); color: var(--text-muted); }
+    .cs-hmw { margin: 0; padding: 1.75rem; border: 1px solid var(--accent-ink); border-radius: 16px; background: var(--surface); }
+    .cs-hmw p { max-width: 46ch; margin: .5rem 0 0; color: var(--text); font-size: clamp(1.15rem, 2vw, 1.5rem); line-height: 1.45; }
+    .cs-card .cs-q { margin-top: 1rem; padding-top: 1rem; border-top: 1px solid rgb(var(--text-rgb) / .12); color: var(--text); font-size: 1rem; }
+    .cs-job { display: flex; flex-direction: column; }
+    .cs-job p { color: var(--text-soft); font-size: .95rem; margin: .6rem 0 1.1rem; }
+    .cs-job p b { color: var(--accent-ink); font-weight: 500; }
+    .cs-job dl { margin: auto 0 0; padding-top: .9rem; border-top: 1px solid rgb(var(--text-rgb) / .12); display: grid; grid-template-columns: auto minmax(0, 1fr); gap: .6rem .9rem; align-items: baseline; }
+    .cs-job dd { margin: 0; color: var(--text); font-size: .88rem; }
+    .cs-card--main { border-color: var(--accent-ink); }
+    .cs-card h4 { font-family: "Syne", sans-serif; font-weight: 700; font-size: 1.1rem; margin: .5rem 0; color: var(--text); }
+    .cs-card.cs-job h4 { font-family: inherit; font-size: 1rem; }
+    /* Doble Diamante y ciclo Lean */
+    .cs-dd, .cs-lean { display: block; width: 100%; height: auto; }
+    .cs-lean { max-width: 440px; margin: 0 auto; }
+    .cs-dd text, .cs-lean text { fill: var(--text); font-family: "IBM Plex Mono", monospace; font-size: 15px; text-anchor: middle; }
+    .cs-dd .rombo { fill: rgb(var(--accent-ink-rgb) / .05); stroke: var(--accent-ink); stroke-width: 2; stroke-linejoin: round; }
+    .cs-dd .eje { stroke: rgb(var(--text-rgb) / .3); stroke-dasharray: 4 6; }
+    .cs-dd .num { fill: var(--accent-ink); }
+    .cs-dd .fase { font-family: "Syne", sans-serif; font-weight: 700; font-size: 22px; }
+    .cs-dd .sub, .cs-lean .sub { fill: var(--text-muted); }
+    .cs-dd .punto { fill: var(--accent); stroke: var(--accent-ink); stroke-width: 2; }
+    .cs-lean .arco { fill: none; stroke: var(--accent-ink); stroke-width: 2.5; }
+    .cs-lean marker path { fill: var(--accent-ink); }
+    .cs-lean .nodo { fill: var(--surface); stroke: var(--accent-ink); stroke-width: 2; }
+    .cs-lean text { font-size: 17px; dominant-baseline: central; }
+    .cs-fases { list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.5rem; margin: 1.5rem 0 0; padding: 0; }
+    .cs-fases h4 { font-size: 1.05rem; font-weight: 600; margin: 0 0 .35rem; }
+    .cs-fases h4 span { color: var(--accent-ink); font-family: "IBM Plex Mono", monospace; margin-right: .5rem; }
+    .cs-fases p { color: var(--text-muted); font-size: .92rem; margin: 0 0 .6rem; }
+    .cs-fases ul { margin: 0; padding-left: 1.1rem; color: var(--text-soft); font-size: .92rem; }
+    .cs-fases li li { margin-bottom: .3rem; }
+    .cs-fases a { color: var(--text); text-decoration: underline; text-decoration-color: var(--accent-ink); text-underline-offset: 3px; }
+    .cs-fases a:hover { color: var(--accent-ink); }
+    @media (max-width: 991.98px) { .cs-fases { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 767.98px) {
+      /* En pequeño el dibujo lleva solo los números; los nombres están en la lista */
+      .cs-dd .fase, .cs-dd .sub { display: none; }
+      .cs-dd .num { font-size: 52px; transform: translateY(52px); }
+    }
+    @media (max-width: 575.98px) { .cs-fases { grid-template-columns: minmax(0, 1fr); } }
+    .cs-matrix { display: grid; grid-template-columns: auto minmax(0, 1fr) minmax(0, 1fr); gap: .75rem; }
+    .cs-axis { color: var(--text-muted); font-family: "IBM Plex Mono", monospace; font-size: .75rem; align-self: center; text-align: center; }
+    .cs-axis--y { writing-mode: vertical-rl; transform: rotate(180deg); }
+    .cs-quad { border: 1px solid rgb(var(--text-rgb) / .12); border-radius: 16px; background: var(--surface); padding: 1.25rem; }
+    .cs-quad--first { border-color: var(--accent-ink); }
+    .cs-quad h4 { font-size: 1.05rem; margin: 0 0 .75rem; }
+    .cs-quad ul { list-style: none; margin: 0; padding: 0; }
+    .cs-quad li { display: flex; align-items: center; justify-content: space-between; gap: .75rem; border-top: 1px solid rgb(var(--text-rgb) / .1); padding: .55rem 0; color: var(--text-soft); font-size: .9rem; }
+    .cs-bp { overflow-x: auto; border: 1px solid rgb(var(--text-rgb) / .12); border-radius: 14px; background: var(--surface); }
+    .cs-bp:focus-visible { outline: 2px solid var(--accent-ink); outline-offset: 3px; }
+    .cs-bp table { width: 100%; min-width: 1240px; table-layout: fixed; border-collapse: separate; border-spacing: 0; font-size: .85rem; }
+    .cs-bp th, .cs-bp td { text-align: left; vertical-align: top; padding: .85rem .9rem; border-bottom: 1px solid rgb(var(--text-rgb) / .1); color: var(--text-soft); }
+    .cs-bp col.lane { width: 150px; }
+    .cs-bp thead th { color: var(--text); font-weight: 600; }
+    .cs-bp thead span { display: block; color: var(--accent-ink); font-family: "IBM Plex Mono", monospace; font-size: .7rem; }
+    .cs-bp tr > :first-child { position: sticky; left: 0; z-index: 1; background: var(--surface); border-right: 1px solid rgb(var(--text-rgb) / .12); }
+    .cs-bp tbody th { color: var(--text); font-weight: 600; }
+    .cs-bp .line > * { border-bottom: 1.5px dashed var(--accent-ink); }
+    .cs-bp .now td { background: rgb(var(--accent-ink-rgb) / .07); color: var(--text); }
+    .cs-bp tr:last-child > * { border-bottom: 0; }
+    @media (max-width: 767.98px) {
+      .cs-matrix { grid-template-columns: minmax(0, 1fr); }
+      .cs-axis { display: none; }
+      .cs-bp table { min-width: 1180px; }
+      .cs-bp col.lane { width: 138px; }
+      .cs-bp th, .cs-bp td { padding: .7rem .65rem; }
+    }
     @media (max-width: 767.98px) { .cs-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 575.98px) { .cs-stats { grid-template-columns: minmax(0, 1fr); } }
   </style>
 </head>
 
@@ -69,35 +155,31 @@
   <canvas id="particles-bg" aria-hidden="true"></canvas>
 
   <!-- ============================================================
-       NAVEGACIÓN — dock flotante: lateral en escritorio, inferior en móvil
+       NAVEGACIÓN DEL CASO — barra fija (volver + título) e índice de
+       secciones. main.js rellena el índice con los h2[data-num].
   ============================================================ -->
-  <nav class="dock" id="dock" aria-label="Navegación principal">
-    <a class="dock__link dock__brand" href="../index.html">
-      <span aria-hidden="true">R</span><span class="dock__label">Inicio</span>
-    </a>
-    <span class="dock__sep" aria-hidden="true"></span>
-    <ul class="dock__list">
-      <li>
-        <a class="dock__link" href="../index.html#proyectos" aria-current="page">
-          <svg class="dock__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8.5 7V5.5A1.5 1.5 0 0 1 10 4h4a1.5 1.5 0 0 1 1.5 1.5V7"/></svg><span class="dock__label">Proyectos</span>
-        </a>
-      </li>
-      <li>
-        <a class="dock__link" href="../index.html#contacto">
-          <svg class="dock__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11.5a7.5 7.5 0 0 1-10.9 6.7L4.5 19.5l1.3-4.3A7.5 7.5 0 1 1 20 11.5z"/></svg><span class="dock__label">Contacto</span>
-        </a>
-      </li>
-      <li>
-        <a class="dock__link" href="sobre-mi.html">
-          <svg class="dock__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0"/></svg><span class="dock__label">Sobre mí</span>
-        </a>
-      </li>
-    </ul>
-    <span class="dock__sep" aria-hidden="true"></span>
-    <!-- Botón de tema claro/oscuro (main.js lo muestra y le pone el icono) -->
-    <button class="dock__link theme-toggle" type="button" id="theme-toggle" hidden>
-      <svg class="dock__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19.5 14.5A7.5 7.5 0 1 1 9.5 4.5a6 6 0 0 0 10 10z"/></svg><span class="dock__label">Cambiar tema</span>
+  <header class="caso-header">
+    <div class="container">
+      <a class="caso-header__volver" href="../index.html#proyectos"><i class="bi bi-arrow-left" aria-hidden="true"></i>Proyectos</a>
+      <p class="caso-header__titulo"><span class="caso-header__tipo">Caso de estudio · </span><strong>Atenea</strong> · Plataforma de formación</p>
+      <!-- Botón de tema claro/oscuro (main.js lo muestra y le pone el icono) -->
+      <button class="dock__link theme-toggle" type="button" id="theme-toggle" hidden></button>
+    </div>
+  </header>
+
+  <nav class="indice" id="indice" aria-label="Secciones del caso" hidden>
+    <button class="indice__boton" type="button" aria-expanded="false" aria-controls="indice-panel" aria-label="Ver las secciones del caso">
+      <span class="indice__rayas" aria-hidden="true"></span>
+      <span class="indice__actual" aria-hidden="true"></span>
     </button>
+    <div class="indice__velo"></div>
+    <div class="indice__panel" id="indice-panel">
+      <div class="indice__cabeza">
+        <p>Contenidos</p>
+        <button class="dock__link indice__cerrar" type="button" aria-label="Cerrar"><i class="bi bi-x-lg" aria-hidden="true"></i></button>
+      </div>
+      <ol class="indice__lista"></ol>
+    </div>
   </nav>
 
   <main>
@@ -105,15 +187,11 @@
     <!-- ── HERO ── -->
     <section class="page-hero d-flex align-items-center" aria-label="Encabezado del proyecto">
       <div class="container text-white">
-        <a href="../index.html#proyectos" class="btn btn-outline-light btn-sm px-3 mb-4">
-          <i class="bi bi-arrow-left me-2" aria-hidden="true"></i>Proyectos
-        </a>
-        <span class="badge-section mb-3 d-inline-block">Caso de estudio · Plataforma de formación</span>
         <h1 class="display-4 fw-bold mb-3">Atenea</h1>
         <p class="lead text-muted-light cs-lead mb-0">
           Nació dentro de un programa de <strong class="text-white">upskilling en IA y Data para más de 30 diseñadores</strong>.
           Las encuestas mostraron que el problema no era el contenido, sino la organización: entregables, fechas y avisos
-          repartidos entre una presentación, un grupo de WhatsApp y una hoja de cálculo. Atenea reúne todo eso en una
+          repartidos entre una presentación, un grupo de WhatsApp y una hoja de cálculo. Atenea es un LMS que reúne todo eso en una
           ruta clara para quien estudia y en un tablero de seguimiento para quien gestiona. Tras una beta con 100% de
           satisfacción, la consultora la adoptó para formar a todos sus consultores.
         </p>
@@ -157,10 +235,15 @@
       <div class="container">
         <h2 id="t-tldr" class="display-6 fw-bold mb-4 section-heading" data-num="01">Resumen</h2>
         <p class="fs-5 text-muted cs-lead">
-          Atenea es una <strong class="text-white">plataforma de formación</strong> que surgió de un problema real: un
+          Atenea es un <strong class="text-white">LMS (<span lang="en">Learning Management System</span>)</strong>, una plataforma para gestionar formación, que surgió de un problema real: un
           programa de upskilling en el que la gente se perdía entre las tareas del cliente y los pendientes del programa.
           La propuse por iniciativa propia y la llevé de extremo a extremo: investigación, wireframes, diseño visual,
           design system, modelo de datos, seguridad, back-end y front-end.
+        </p>
+        <p class="text-muted cs-lead">
+          Desde el inicio, la métrica principal fue la <strong class="text-white">satisfacción de los estudiantes con su
+          formación</strong>. En segundo nivel, no aumentar la carga operativa del equipo de gestión y, de preferencia,
+          disminuirla.
         </p>
         <p class="text-muted cs-lead mb-0">
           Empecé por el estudiante, el usuario con el dolor más grande, y después diseñé el lado de quien gestiona:
@@ -187,64 +270,170 @@
       </div>
     </section>
 
-    <!-- ── PROBLEMA ── -->
-    <section class="py-5 section-dark" aria-labelledby="t-problema">
+    <!-- ── PROCESO DE DISEÑO ── -->
+    <section class="py-5 section-dark" aria-labelledby="t-proceso">
       <div class="container">
-        <h2 id="t-problema" class="display-6 fw-bold mb-4 section-heading" data-num="03">El problema</h2>
+        <h2 id="t-proceso" class="display-6 fw-bold mb-4 section-heading" data-num="03">Proceso de diseño</h2>
+        <p class="fs-5 text-muted cs-lead">
+          Visto en conjunto, el proceso siguió la forma de un <strong class="text-white">Doble Diamante</strong>, y la beta
+          funcionó como un <strong class="text-white">ciclo Lean</strong>.
+        </p>
+        <p class="text-muted cs-lead mb-5">Uso los dos marcos para ordenar lo que pasó, no como un método que siguiera al pie de la letra.</p>
+
+        <figure class="cs-fig">
+          <svg class="cs-dd" viewBox="0 0 1120 340" role="img" aria-labelledby="dd-t">
+            <title id="dd-t">Doble Diamante de Atenea. Primer diamante, el problema: descubrir abre y definir acota, hasta llegar al reto. Segundo diamante, la solución: desarrollar abre y entregar acota, con un ciclo Lean durante la beta, hasta la adopción.</title>
+            <path class="rombo" d="M20 170L280 30L540 170L280 310Z"/><path class="rombo" d="M580 170L840 30L1100 170L840 310Z"/>
+            <path class="eje" d="M280 30V310M840 30V310"/><path class="rombo" d="M540 170H580"/>
+            <text class="num" x="180" y="142">1</text><text class="fase" x="180" y="174">Descubrir</text><text class="sub" x="180" y="200">abrir</text>
+            <text class="num" x="380" y="142">2</text><text class="fase" x="380" y="174">Definir</text><text class="sub" x="380" y="200">acotar</text>
+            <text class="num" x="740" y="142">3</text><text class="fase" x="740" y="174">Desarrollar</text><text class="sub" x="740" y="200">abrir</text>
+            <text class="num" x="940" y="142">4</text><text class="fase" x="940" y="174">Entregar</text><text class="sub" x="940" y="200">ciclo Lean</text>
+            <circle class="punto" cx="20" cy="170" r="9"/><circle class="punto" cx="560" cy="170" r="13"/><circle class="punto" cx="1100" cy="170" r="9"/>
+            <text class="sub" x="42" y="230">Encuestas</text><text class="sub" x="1078" y="230">Adopción</text>
+            <text class="fase" x="560" y="138">El reto</text>
+            <text class="sub" x="560" y="214">Organización,</text><text class="sub" x="560" y="236">no contenido</text>
+          </svg>
+          <figcaption>El primer diamante busca el problema correcto; el segundo, la solución. El giro del caso está en el centro: lo que había que resolver era la organización, no el contenido.</figcaption>
+        </figure>
+        <ol class="cs-fases">
+          <li><h4><span>1</span>Descubrir</h4><p>Entender qué pasaba en el programa.</p>
+            <ul><li>Encuestas al inicio, durante y al cierre</li><li><a href="#t-usuarios">Stakeholders y usuarios</a></li><li><a href="#t-blueprint">Service blueprint</a></li></ul></li>
+          <li><h4><span>2</span>Definir</h4><p>Elegir qué problema resolver primero.</p>
+            <ul><li><a href="#t-problema">Preguntas HMW y métricas</a></li><li><a href="#t-alcance">JTBD y priorización</a></li></ul></li>
+          <li><h4><span>3</span>Desarrollar</h4><p>Dar forma a la solución, empezando por el estudiante.</p>
+            <ul><li><a href="#t-diseno">Wireframes, Figma y design system</a></li><li><a href="#t-decisiones">Decisiones de producto</a></li></ul></li>
+          <li><h4><span>4</span>Entregar</h4><p>Ponerla en uso, mejorarla y traspasarla.</p>
+            <ul><li><a href="#t-beta">Beta como ciclo Lean</a></li><li><a href="#t-adopcion">Migración y adopción</a></li></ul></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ── RETO (HMW) ── -->
+    <section class="py-5 section-light" aria-labelledby="t-problema">
+      <div class="container">
+        <h2 id="t-problema" class="display-6 fw-bold mb-4 section-heading" data-num="04">El reto</h2>
         <p class="fs-5 text-muted cs-lead mb-4">
           Los diseñadores repartían su día entre el trabajo con el cliente y los pendientes de la consultora, y se veían
-          sobrepasados. Con la información en tres herramientas distintas, muchas veces no encontraban dónde dejar sus
-          entregables ni dónde estaban las fechas, los requisitos o los enlaces.
+          sobrepasados. En las encuestas iniciales, en las de seguimiento y en el feedback final se repitió lo mismo:
+          costaba encontrar <strong class="text-white">qué había que hacer, para cuándo y dónde entregarlo</strong>.
         </p>
-        <div class="row g-3 mb-4">
-          <div class="col-md-4">
+        <div class="cs-hmw mb-5">
+          <h3 class="cs-card__kicker m-0">HOW MIGHT WE</h3>
+          <p>¿Cómo podríamos ayudar a los diseñadores a completar su formación mientras trabajan para el cliente, sin que organizarse sea una tarea más?</p>
+        </div>
+        <h3 class="h5 fw-semibold mb-3">De cada fricción, una pregunta</h3>
+        <div class="row g-3">
+          <div class="col-lg-4">
             <div class="cs-card">
               <span class="cs-card__kicker">PRESENTACIÓN</span>
               <h3>Todo enlazado en diapositivas</h3>
-              <p>Los contenidos, repositorios, fechas y requisitos vivían como enlaces dentro de una presentación. Encontrar algo requería recordar en qué diapositiva estaba.</p>
+              <p>Contenidos, repositorios, fechas y requisitos vivían como enlaces dentro de una presentación. Para encontrar algo había que recordar en qué diapositiva estaba.</p>
+              <p class="cs-q">¿Cómo podríamos dar a cada persona lo que necesita en el paso en el que está, sin que tenga que buscarlo?</p>
             </div>
           </div>
-          <div class="col-md-4">
+          <div class="col-lg-4">
             <div class="cs-card">
               <span class="cs-card__kicker">WHATSAPP</span>
               <h3>Avisos oficiales que se perdían</h3>
-              <p>La comunicación iba por un grupo de WhatsApp. Por la naturaleza del canal, los avisos oficiales quedaban enterrados entre mensajes y los malentendidos eran constantes.</p>
+              <p>Los avisos quedaban enterrados entre mensajes del grupo y los malentendidos eran constantes.</p>
+              <p class="cs-q">¿Cómo podríamos hacer que las fechas y los requisitos tengan un único lugar oficial, fuera del chat?</p>
             </div>
           </div>
-          <div class="col-md-4">
+          <div class="col-lg-4">
             <div class="cs-card">
               <span class="cs-card__kicker">HOJA DE CÁLCULO</span>
               <h3>Progreso marcado a mano</h3>
-              <p>Cada diseñador tenía que entrar a una hoja de cálculo de la consultora y marcar su avance en cada etapa del programa para que se pudiera hacer el seguimiento.</p>
+              <p>Cada diseñador tenía que entrar a una hoja de la consultora y marcar su avance en cada etapa del programa.</p>
+              <p class="cs-q">¿Cómo podríamos conocer el avance de cada persona sin pedirle que lo reporte aparte?</p>
             </div>
           </div>
         </div>
-        <div class="cs-callout">
-          <h3 class="mb-2">Lo que dijeron las encuestas</h3>
-          <p class="text-muted mb-0">En las encuestas iniciales, en las de seguimiento y en el feedback final se repitió lo mismo: el problema no era aprender, era <strong class="text-white">encontrar qué había que hacer, para cuándo y dónde entregarlo</strong>.</p>
+
+        <h3 class="h5 fw-semibold mb-2 mt-5">Qué buscaba mover</h3>
+        <p class="text-muted cs-lead mb-4">Definí dos métricas desde el inicio del proyecto, en este orden de prioridad.</p>
+        <div class="row g-3">
+          <div class="col-lg-7">
+            <div class="cs-card cs-card--main">
+              <span class="cs-card__kicker">MÉTRICA PRINCIPAL</span>
+              <h4>Satisfacción del estudiante con su formación</h4>
+              <p>Es lo que el proyecto tenía que mejorar. Las encuestas del programa señalaban la organización como el punto a resolver.</p>
+            </div>
+          </div>
+          <div class="col-lg-5">
+            <div class="cs-card">
+              <span class="cs-card__kicker">SEGUNDO NIVEL</span>
+              <h4>Carga operativa del equipo de gestión</h4>
+              <p>La condición mínima era no aumentarla. Lo deseable, disminuirla.</p>
+            </div>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- ── USUARIOS ── -->
-    <section class="py-5 section-light" aria-labelledby="t-usuarios">
+    <!-- ── STAKEHOLDERS Y USUARIOS ── -->
+    <section class="py-5 section-dark" aria-labelledby="t-usuarios">
       <div class="container">
-        <h2 id="t-usuarios" class="display-6 fw-bold mb-4 section-heading" data-num="04">Usuarios y punto de partida</h2>
-        <p class="fs-5 text-muted cs-lead mb-4">Identifiqué dos usuarios principales, con necesidades distintas.</p>
+        <h2 id="t-usuarios" class="display-6 fw-bold mb-4 section-heading" data-num="05">Stakeholders y usuarios</h2>
+        <p class="fs-5 text-muted cs-lead mb-4">Primero situé a todas las partes del programa según su cercanía al uso diario de la plataforma. Dos de ellas la usan: el estudiante y el profesor o gestor.</p>
+
+        <h3 class="h5 fw-semibold mb-3">Mapa de stakeholders</h3>
+        <div class="row g-4 align-items-center mb-5">
+          <div class="col-lg-6">
+            <figure class="cs-fig">
+              <svg class="cs-map" viewBox="0 0 480 480" role="img" aria-labelledby="map-t">
+                <title id="map-t">Mapa de stakeholders en tres anillos alrededor de Atenea. Anillo interior: estudiantes y profesor o gestor. Anillo medio: coordinación y dirección de la consultora. Anillo exterior: cliente y resto de consultores.</title>
+                <circle class="ring" cx="240" cy="240" r="100"/><circle class="ring" cx="240" cy="240" r="152"/><circle class="ring ring--out" cx="240" cy="240" r="214"/>
+                <circle class="core" cx="240" cy="240" r="46"/><text class="core-t" x="240" y="240">Atenea</text>
+                <rect class="pill pill--user" x="172" y="122" width="136" height="36" rx="18"/><text x="240" y="140">Estudiantes</text>
+                <rect class="pill pill--user" x="148" y="322" width="184" height="36" rx="18"/><text x="240" y="340">Profesor / Gestor</text>
+                <rect class="pill " x="30" y="222" width="122" height="36" rx="18"/><text x="91" y="240">Coordinación</text>
+                <rect class="pill " x="336" y="222" width="106" height="36" rx="18"/><text x="389" y="240">Dirección</text>
+                <rect class="pill " x="188" y="8" width="104" height="36" rx="18"/><text x="240" y="26">Cliente</text>
+                <rect class="pill " x="138" y="436" width="204" height="36" rx="18"/><text x="240" y="454">Resto de consultores</text>
+              </svg>
+              <figcaption>Cuanto más cerca del centro, más directo es el uso de la plataforma.</figcaption>
+            </figure>
+          </div>
+          <div class="col-lg-6">
+            <ul class="cs-actors">
+              <li><span class="cs-card__kicker">USAN</span><strong>Estudiantes</strong><p>Más de 30 diseñadores de Product, Content y Service. Combinan la formación con el trabajo para el cliente.</p></li>
+              <li><span class="cs-card__kicker">USAN</span><strong>Profesor / Gestor</strong><p>Prepara los módulos, da de alta al grupo y sigue su avance.</p></li>
+              <li><span class="cs-card__kicker">GESTIONAN</span><strong>Coordinación de la consultora</strong><p>Hacía el seguimiento en una hoja de cálculo. Necesita saber cómo va el programa.</p></li>
+              <li><span class="cs-card__kicker">GESTIONAN</span><strong>Dirección de la consultora</strong><p>Acordó la beta y después decidió adquirir la plataforma.</p></li>
+              <li><span class="cs-card__kicker">RECIBEN EL VALOR</span><strong>Cliente</strong><p>Pidió el upskilling en IA y Data para los diseñadores que trabajan en sus equipos.</p></li>
+              <li><span class="cs-card__kicker">RECIBEN EL VALOR</span><strong>Resto de consultores</strong><p>No participaron en el programa. Son los usuarios que llegan con la adopción interna.</p></li>
+            </ul>
+          </div>
+        </div>
+
+        <h3 class="h5 fw-semibold mb-3">Fichas de usuario</h3>
         <div class="row g-3 mb-4">
-          <div class="col-md-6">
-            <div class="cs-card">
+          <div class="col-lg-6">
+            <article class="cs-card cs-ficha">
               <span class="cs-card__kicker">USUARIO 1 · PRIORIDAD</span>
               <h3>Estudiante</h3>
-              <p>El diseñador que hace el programa mientras trabaja para el cliente. Necesita saber qué le toca, para cuándo y dónde entregarlo, sin buscarlo en tres sitios.</p>
-            </div>
+              <dl class="cs-dl mb-0">
+                <dt>Contexto</dt><dd>Diseñador que trabaja para el cliente y hace el programa en paralelo.</dd>
+                <dt>Objetivo</dt><dd>Completar la formación sin que organizarse le cueste más que aprender.</dd>
+                <dt>Tareas</dt><dd><ul><li>Consultar qué toca y para cuándo</li><li>Revisar los recursos de cada paso</li><li>Preparar y dejar sus entregables</li><li>Marcar su avance</li></ul></dd>
+                <dt>Frustraciones</dt><dd><ul><li>No encuentra el repositorio, la fecha o el requisito que necesita</li><li>Los avisos oficiales se pierden en el chat</li><li>Tiene que actualizar su progreso en otra herramienta</li></ul></dd>
+                <dt>Qué necesita de Atenea</dt><dd>Un solo lugar con el siguiente paso, su fecha y sus enlaces a la vista, también desde el móvil.</dd>
+              </dl>
+            </article>
           </div>
-          <div class="col-md-6">
-            <div class="cs-card">
+          <div class="col-lg-6">
+            <article class="cs-card cs-ficha">
               <span class="cs-card__kicker">USUARIO 2</span>
-              <h3>Profesor / Gestor</h3>
-              <p>Quien arma el programa y sigue el avance del grupo. Necesita configurar módulos y ver métricas de progreso sin depender de que cada persona actualice una hoja de cálculo.</p>
-            </div>
+              <h3>Admin · Profesor / Gestor</h3>
+              <dl class="cs-dl mb-0">
+                <dt>Contexto</dt><dd>Lleva el programa desde la consultora, con un método de gestión ya asentado.</dd>
+                <dt>Objetivo</dt><dd>Que el grupo avance y poder comprobarlo sin preguntar a cada persona.</dd>
+                <dt>Tareas</dt><dd><ul><li>Preparar módulos, hitos y recursos</li><li>Dar de alta e inscribir a los participantes</li><li>Comunicar fechas y cambios</li><li>Seguir el avance y cerrar el módulo</li></ul></dd>
+                <dt>Frustraciones</dt><dd><ul><li>El seguimiento depende de que cada persona rellene una hoja de cálculo</li><li>La información oficial está repartida entre varias herramientas</li><li>Los malentendidos obligan a repetir los avisos</li></ul></dd>
+                <dt>Qué necesita de Atenea</dt><dd>Configurar un módulo una sola vez y ver el progreso de cada estudiante sin pedirlo.</dd>
+              </dl>
+            </article>
           </div>
         </div>
         <p class="text-muted cs-lead mb-0">
@@ -255,36 +444,168 @@
       </div>
     </section>
 
-    <!-- ── PROCESO DE DISEÑO ── -->
-    <section class="py-5 section-dark" aria-labelledby="t-proceso">
+    <!-- ── SERVICE BLUEPRINT ── -->
+    <section class="py-5 section-light" aria-labelledby="t-blueprint">
       <div class="container">
-        <h2 id="t-proceso" class="display-6 fw-bold mb-4 section-heading" data-num="05">Proceso de diseño</h2>
-        <p class="fs-5 text-muted cs-lead mb-4">Del boceto al sistema, en cuatro pasos.</p>
+        <h2 id="t-blueprint" class="display-6 fw-bold mb-4 section-heading" data-num="06">Service blueprint de un módulo</h2>
+        <p class="fs-5 text-muted cs-lead mb-4">Cada módulo de aprendizaje repite el mismo ciclo. El blueprint recoge qué hace cada usuario en cada paso, qué fallaba antes y qué mejoras entraron en el primer alcance o quedaron para después.</p>
+        <figure class="cs-fig">
+          <div class="cs-bp" tabindex="0" role="region" aria-label="Service blueprint de un módulo, tabla desplazable en horizontal">
+            <table>
+              <colgroup><col class="lane" /><col span="6" /></colgroup>
+              <thead><tr><th scope="col">Capa</th><th scope="col"><span>01</span>Preparar</th><th scope="col"><span>02</span>Inscribir</th><th scope="col"><span>03</span>Orientarse</th><th scope="col"><span>04</span>Aprender</th><th scope="col"><span>05</span>Entregar y completar</th><th scope="col"><span>06</span>Seguir y cerrar</th></tr></thead>
+              <tbody>
+              <tr class="line"><th scope="row">Estudiante</th><td>Todavía no interviene.</td><td>Recibe sus credenciales y entra por primera vez.</td><td>Consulta qué módulo toca, sus hitos y sus fechas.</td><td>Abre los recursos del hito y los estudia.</td><td>Deja su entregable en el enlace indicado y marca el hito como completado.</td><td>Revisa lo que ha completado en su historial.</td></tr>
+              <tr class="line"><th scope="row">Atenea, parte visible</th><td>Asistente por pasos para módulos, hitos y recursos.</td><td>Pantalla de acceso y creación de contraseña.</td><td>Mi espacio: itinerarios activos y progreso.</td><td>Detalle del hito con recursos y fecha límite.</td><td>Botón de completar y paso al siguiente hito.</td><td>Historial del estudiante y panel de avance del gestor.</td></tr>
+              <tr><th scope="row">Profesor / Gestor</th><td>Define módulos, ordena hitos y añade enlaces y fechas.</td><td>Da de alta al grupo e inscribe a cada persona.</td><td>Resuelve dudas de organización.</td><td>Acompaña la formación.</td><td>Revisa los entregables.</td><td>Consulta el avance y cierra la inscripción de quien termina.</td></tr>
+              <tr><th scope="row">Soporte</th><td>Contenidos y repositorios de la consultora.</td><td>Lista de participantes del programa.</td><td>Canal de comunicación del grupo.</td><td>Recursos externos enlazados.</td><td>Repositorio de entregables.</td><td>Encuestas de satisfacción.</td></tr>
+              <tr><th scope="row">Qué fallaba antes</th><td>Todo vivía como enlaces en una presentación.</td><td>Cada persona dependía de tener los enlaces correctos.</td><td>Fechas y avisos se perdían en WhatsApp.</td><td>Encontrar el recurso costaba tiempo.</td><td>No estaba claro dónde entregar, y el avance se anotaba a mano.</td><td>El seguimiento dependía de una hoja de cálculo.</td></tr>
+              <tr class="now"><th scope="row"><span class="cs-tag">Primer alcance</span></th><td>Módulos, hitos y recursos en una misma estructura.</td><td>Alta individual o por CSV, e inscripción en lote.</td><td>Ruta ordenada con fechas límite visibles.</td><td>Todos los enlaces dentro de su hito.</td><td>Avance registrado al completar cada hito.</td><td>Progreso por persona y exportación a CSV.</td></tr>
+              <tr><th scope="row"><span class="cs-tag cs-tag--next">Futuro</span></th><td>IA que proponga la estructura del módulo a partir de los contenidos.</td><td>Bienvenida guiada en el primer acceso.</td><td>Recordatorios automáticos de fechas y avisos oficiales.</td><td>Asistente de IA para dudas sobre el contenido.</td><td>Entrega y feedback dentro de la plataforma. Logros por avance.</td><td>Resumen del grupo con IA y alerta de quién necesita apoyo.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <figcaption>Desliza en horizontal para ver los seis pasos. Las líneas discontinuas separan lo que hace el estudiante, lo que ve en la plataforma y lo que ocurre por detrás.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ── PRIORIZACIÓN ── -->
+    <section class="py-5 section-dark" aria-labelledby="t-alcance">
+      <div class="container">
+        <h2 id="t-alcance" class="display-6 fw-bold mb-4 section-heading" data-num="07">Alcance inicial</h2>
+        <p class="fs-5 text-muted cs-lead mb-5">Definí el alcance a partir de lo que cada usuario intenta conseguir, no de una lista de funciones. Cada trabajo se resuelve con lo mínimo en el primer alcance y deja señalado cómo puede crecer.</p>
+
+        <h3 class="h5 fw-semibold mb-3">Trabajos del estudiante</h3>
+        <div class="row g-3 mb-5">
+          <div class="col-md-6 col-xl-4">
+            <article class="cs-card cs-job">
+              <h4 class="h6 fw-semibold m-0">Saber qué toca</h4>
+              <p><b>Cuando</b> tengo un hueco entre las tareas del cliente, <b>quiero</b> ver mi siguiente paso y su fecha, <b>para</b> avanzar sin tener que reconstruir el plan.</p>
+              <dl><dt><span class="cs-tag">Primer alcance</span></dt><dd>Ruta de módulos e hitos con fechas límite visibles</dd><dt><span class="cs-tag cs-tag--next">Futuro</span></dt><dd>Recordatorios automáticos</dd></dl>
+            </article>
+          </div>
+          <div class="col-md-6 col-xl-4">
+            <article class="cs-card cs-job">
+              <h4 class="h6 fw-semibold m-0">Ponerme a aprender</h4>
+              <p><b>Cuando</b> empiezo un hito, <b>quiero</b> tener a mano sus recursos y enlaces, <b>para</b> dedicar el tiempo a aprender y no a buscar.</p>
+              <dl><dt><span class="cs-tag">Primer alcance</span></dt><dd>Recursos y enlaces dentro de cada hito</dd><dt><span class="cs-tag cs-tag--next">Futuro</span></dt><dd>Asistente de IA</dd></dl>
+            </article>
+          </div>
+          <div class="col-md-6 col-xl-4">
+            <article class="cs-card cs-job">
+              <h4 class="h6 fw-semibold m-0">Cerrar un paso</h4>
+              <p><b>Cuando</b> termino un hito, <b>quiero</b> dejar constancia una sola vez, <b>para</b> no tener que actualizar mi avance en otra herramienta.</p>
+              <dl><dt><span class="cs-tag">Primer alcance</span></dt><dd>Marcar un hito como completado e historial</dd><dt><span class="cs-tag cs-tag--next">Futuro</span></dt><dd>Entregas y feedback en la plataforma, logros y retos</dd></dl>
+            </article>
+          </div>
+        </div>
+
+        <h3 class="h5 fw-semibold mb-3">Trabajos del profesor o gestor</h3>
+        <div class="row g-3 mb-5">
+          <div class="col-md-6 col-xl-4">
+            <article class="cs-card cs-job">
+              <h4 class="h6 fw-semibold m-0">Preparar un módulo</h4>
+              <p><b>Cuando</b> preparo un módulo, <b>quiero</b> reunir contenidos, fechas y enlaces en una misma estructura, <b>para</b> que todo el grupo parta de la misma información.</p>
+              <dl><dt><span class="cs-tag">Primer alcance</span></dt><dd>Constructor de módulos</dd><dt><span class="cs-tag cs-tag--next">Futuro</span></dt><dd>Propuesta de módulos con IA</dd></dl>
+            </article>
+          </div>
+          <div class="col-md-6 col-xl-4">
+            <article class="cs-card cs-job">
+              <h4 class="h6 fw-semibold m-0">Arrancar con el grupo</h4>
+              <p><b>Cuando</b> empieza el programa, <b>quiero</b> dar de alta a todo el grupo de una vez, <b>para</b> que cada persona pueda empezar sin esperas.</p>
+              <dl><dt><span class="cs-tag">Primer alcance</span></dt><dd>Alta de participantes por CSV</dd><dt><span class="cs-tag cs-tag--next">Futuro</span></dt><dd>Bienvenida guiada</dd></dl>
+            </article>
+          </div>
+          <div class="col-md-6 col-xl-4">
+            <article class="cs-card cs-job">
+              <h4 class="h6 fw-semibold m-0">Seguir el avance</h4>
+              <p><b>Cuando</b> el módulo está en marcha, <b>quiero</b> ver el progreso de cada persona sin pedírselo, <b>para</b> apoyar a tiempo a quien lo necesita.</p>
+              <dl><dt><span class="cs-tag">Primer alcance</span></dt><dd>Progreso por persona y exportación a CSV</dd><dt><span class="cs-tag cs-tag--next">Futuro</span></dt><dd>Resumen del grupo con IA</dd></dl>
+            </article>
+          </div>
+        </div>
+
+        <h3 class="h5 fw-semibold mb-2">Matriz de priorización</h3>
+        <p class="text-muted cs-lead mb-4">Después ordené las soluciones de cada trabajo por impacto y esfuerzo. El impacto se midió contra la métrica principal, la satisfacción del estudiante: cuánto le ayuda a saber qué hacer, para cuándo y dónde.</p>
+        <div class="cs-matrix">
+          <div class="cs-axis cs-axis--y" aria-hidden="true">Impacto alto</div>
+          <div class="cs-quad cs-quad--first">
+            <h4>Impacto alto, esfuerzo bajo</h4>
+            <ul>
+              <li>Recursos y enlaces dentro de cada hito <span class="cs-tag">Primer alcance</span></li>
+              <li>Fechas límite visibles <span class="cs-tag">Primer alcance</span></li>
+              <li>Marcar un hito como completado <span class="cs-tag">Primer alcance</span></li>
+              <li>Alta de participantes por CSV <span class="cs-tag">Primer alcance</span></li>
+            </ul>
+          </div>
+          <div class="cs-quad ">
+            <h4>Impacto alto, esfuerzo alto</h4>
+            <ul>
+              <li>Ruta de módulos e hitos del estudiante <span class="cs-tag">Primer alcance</span></li>
+              <li>Constructor de módulos para el gestor <span class="cs-tag">Primer alcance</span></li>
+              <li>Progreso por persona <span class="cs-tag">Primer alcance</span></li>
+              <li>Recordatorios automáticos <span class="cs-tag cs-tag--next">Futuro</span></li>
+              <li>Entregas y feedback en la plataforma <span class="cs-tag cs-tag--next">Futuro</span></li>
+              <li>Asistente de IA <span class="cs-tag cs-tag--next">Futuro</span></li>
+            </ul>
+          </div>
+          <div class="cs-axis cs-axis--y" aria-hidden="true">Impacto menor</div>
+          <div class="cs-quad ">
+            <h4>Impacto menor, esfuerzo bajo</h4>
+            <ul>
+              <li>Historial de lo completado <span class="cs-tag">Primer alcance</span></li>
+              <li>Exportación del avance a CSV <span class="cs-tag">Primer alcance</span></li>
+              <li>Bienvenida guiada <span class="cs-tag cs-tag--next">Futuro</span></li>
+            </ul>
+          </div>
+          <div class="cs-quad ">
+            <h4>Impacto menor, esfuerzo alto</h4>
+            <ul>
+              <li>Logros y retos de gamificación <span class="cs-tag cs-tag--next">Futuro</span></li>
+              <li>Resumen del grupo con IA <span class="cs-tag cs-tag--next">Futuro</span></li>
+              <li>Propuesta de módulos con IA <span class="cs-tag cs-tag--next">Futuro</span></li>
+            </ul>
+          </div>
+          <div aria-hidden="true"></div><div class="cs-axis" aria-hidden="true">Esfuerzo bajo</div><div class="cs-axis" aria-hidden="true">Esfuerzo alto</div>
+        </div>
+        <div class="cs-callout mt-4">
+          <h3 class="mb-2">Qué entró y por qué</h3>
+          <p class="text-muted mb-0">El primer alcance cubre el ciclo completo de un módulo: prepararlo, recorrerlo y seguirlo. Asumí tres piezas de esfuerzo alto porque sin ellas <strong class="text-white">la presentación y la hoja de cálculo habrían seguido siendo necesarias</strong>. Las entregas continuaron en su repositorio, ahora enlazado desde cada hito.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── DISEÑO DE LA SOLUCIÓN ── -->
+    <section class="py-5 section-light" aria-labelledby="t-diseno">
+      <div class="container">
+        <h2 id="t-diseno" class="display-6 fw-bold mb-4 section-heading" data-num="08">Diseño de la solución</h2>
+        <p class="fs-5 text-muted cs-lead mb-4">Con el alcance definido, fui del boceto al sistema en cuatro pasos.</p>
         <div class="row g-3">
           <div class="col-md-6">
             <div class="cs-card">
-              <span class="cs-card__kicker">01</span>
+              <span class="cs-card__kicker">PASO 1</span>
               <h3>Wireframes</h3>
               <p>Conceptualicé la plataforma en un par de wireframes iniciales para fijar la estructura antes de pensar en lo visual.</p>
             </div>
           </div>
           <div class="col-md-6">
             <div class="cs-card">
-              <span class="cs-card__kicker">02</span>
+              <span class="cs-card__kicker">PASO 2</span>
               <h3>Exploración visual en Figma</h3>
               <p>Exploré las pantallas principales del estudiante, en móvil y escritorio, directamente en Figma a través del MCP y con apoyo de Claude.</p>
             </div>
           </div>
           <div class="col-md-6">
             <div class="cs-card">
-              <span class="cs-card__kicker">03</span>
+              <span class="cs-card__kicker">PASO 3</span>
               <h3>Lado de la gestión</h3>
               <p>Con el flujo del estudiante resuelto, pasé a las pantallas de la consultora: configuración de módulos y métricas de seguimiento.</p>
             </div>
           </div>
           <div class="col-md-6">
             <div class="cs-card">
-              <span class="cs-card__kicker">04</span>
+              <span class="cs-card__kicker">PASO 4</span>
               <h3>Design system</h3>
               <p>A partir de esas pantallas armé un pequeño design system para que la experiencia fuera la misma en todos los flujos y para los dos usuarios.</p>
             </div>
@@ -294,9 +615,9 @@
     </section>
 
     <!-- ── DECISIONES DE PRODUCTO ── -->
-    <section class="py-5 section-light" aria-labelledby="t-decisiones">
+    <section class="py-5 section-dark" aria-labelledby="t-decisiones">
       <div class="container">
-        <h2 id="t-decisiones" class="display-6 fw-bold mb-4 section-heading" data-num="06">Decisiones de producto</h2>
+        <h2 id="t-decisiones" class="display-6 fw-bold mb-4 section-heading" data-num="09">Decisiones de producto</h2>
         <p class="fs-5 text-muted cs-lead mb-4">Qué decidí, por qué, y qué descarté.</p>
         <div class="row g-3">
           <div class="col-md-4">
@@ -338,9 +659,9 @@
     </section>
 
     <!-- ── ARQUITECTURA ── -->
-    <section class="py-5 section-dark" aria-labelledby="t-arquitectura">
+    <section class="py-5 section-light" aria-labelledby="t-arquitectura">
       <div class="container">
-        <h2 id="t-arquitectura" class="display-6 fw-bold mb-4 section-heading" data-num="07">Arquitectura y decisiones técnicas</h2>
+        <h2 id="t-arquitectura" class="display-6 fw-bold mb-4 section-heading" data-num="10">Arquitectura y decisiones técnicas</h2>
 
         <h3 class="h5 fw-semibold mb-3">Modelo de dominio</h3>
         <pre class="cs-tree mb-5" aria-label="Jerarquía del modelo de dominio">
@@ -373,9 +694,9 @@ Usuario ──&lt; Progreso &gt;── Hito               (una fila = un hito co
     </section>
 
     <!-- ── FUNCIONALIDADES ── -->
-    <section class="py-5 section-light" aria-labelledby="t-features">
+    <section class="py-5 section-dark" aria-labelledby="t-features">
       <div class="container">
-        <h2 id="t-features" class="display-6 fw-bold mb-4 section-heading" data-num="08">Funcionalidades destacadas</h2>
+        <h2 id="t-features" class="display-6 fw-bold mb-4 section-heading" data-num="11">Funcionalidades destacadas</h2>
         <div class="row g-3">
           <div class="col-md-6"><div class="cs-card"><h3><i class="bi bi-diagram-3 text-accent me-2"></i>Constructor de itinerarios</h3><p>Asistentes por pasos (wizard de módulos e hitos), reordenación por arrastrar y soltar y editor de texto enriquecido. Cada hito lleva varios recursos tipados.</p></div></div>
           <div class="col-md-6"><div class="cs-card"><h3><i class="bi bi-people text-accent me-2"></i>Gestión de personas</h3><p>Invitación por email, importación y exportación por CSV, flujo de "cambiar contraseña" en el primer acceso, alta/baja de inscripciones y asignación en lote.</p></div></div>
@@ -386,24 +707,53 @@ Usuario ──&lt; Progreso &gt;── Hito               (una fila = un hito co
     </section>
 
     <!-- ── BETA Y RESULTADOS ── -->
-    <section class="py-5 section-dark" aria-labelledby="t-beta">
+    <section class="py-5 section-light" aria-labelledby="t-beta">
       <div class="container">
-        <h2 id="t-beta" class="display-6 fw-bold mb-4 section-heading" data-num="09">Beta y resultados</h2>
+        <h2 id="t-beta" class="display-6 fw-bold mb-4 section-heading" data-num="12">Beta y resultados</h2>
         <p class="fs-5 text-muted cs-lead">
           Presenté la iniciativa al equipo de la consultora y acordamos un <strong class="text-white">lanzamiento beta con
           el siguiente módulo de la formación</strong>. Atenea se usó en los dos módulos que siguieron.
         </p>
-        <div class="row g-3 mt-2">
+        <h3 class="h5 fw-semibold mb-3 mt-5">La beta como ciclo Lean</h3>
+        <div class="row g-4 align-items-center">
+          <div class="col-lg-5">
+            <figure class="cs-fig">
+              <svg class="cs-lean" viewBox="0 0 480 390" role="img" aria-labelledby="lean-t">
+                <title id="lean-t">Ciclo Lean de la beta: construir lleva a medir a través de la beta, medir lleva a aprender a través del feedback, y aprender vuelve a construir con las mejoras.</title>
+                <defs><marker id="lean-p" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z"/></marker></defs>
+                <path class="arco" marker-end="url(#lean-p)" d="M323.6 115.4A130 130 0 0 1 368 237.6"/>
+                <path class="arco" marker-end="url(#lean-p)" d="M323.6 314.6A130 130 0 0 1 156.4 314.6"/>
+                <path class="arco" marker-end="url(#lean-p)" d="M112 237.6A130 130 0 0 1 156.4 115.4"/>
+                <rect class="nodo" x="170" y="63" width="140" height="44" rx="22"/><text x="240" y="85">Construir</text>
+                <rect class="nodo" x="283" y="258" width="140" height="44" rx="22"/><text x="353" y="280">Medir</text>
+                <rect class="nodo" x="57" y="258" width="140" height="44" rx="22"/><text x="127" y="280">Aprender</text>
+                <text class="sub" x="402" y="165">beta</text><text class="sub" x="240" y="372">feedback</text><text class="sub" x="68" y="165">mejoras</text>
+                <text x="240" y="205">2 módulos</text>
+              </svg>
+            </figure>
+          </div>
+          <div class="col-lg-7">
+            <ul class="cs-actors">
+              <li><strong>Construir</strong><p>Una primera versión de Atenea, lista para usarse en un módulo real de la formación.</p></li>
+              <li><strong>Medir</strong><p>Comprobé las dos métricas definidas al inicio: la satisfacción de los estudiantes y la carga operativa del equipo de gestión.</p></li>
+              <li><strong>Aprender</strong><p>El feedback de los diseñadores se convirtió en un listado de mejoras que implementé durante la misma beta.</p></li>
+              <li><strong>Salir del ciclo</strong><p>Con la beta validada, la consultora quiso adquirir Atenea.</p></li>
+            </ul>
+          </div>
+        </div>
+
+        <h3 class="h5 fw-semibold mb-3 mt-5">Qué cambió</h3>
+        <div class="row g-3">
           <div class="col-md-6">
             <div class="cs-card">
-              <span class="cs-card__kicker">ESTUDIANTES</span>
+              <span class="cs-card__kicker">MÉTRICA PRINCIPAL · ESTUDIANTES</span>
               <h3>100% de satisfacción</h3>
               <p>En los dos módulos probados, el 100% de los participantes quedó satisfecho con la gestión y la organización de la formación: lo que antes buscaban en tres sitios ahora estaba en uno.</p>
             </div>
           </div>
           <div class="col-md-6">
             <div class="cs-card">
-              <span class="cs-card__kicker">COORDINACIÓN</span>
+              <span class="cs-card__kicker">SEGUNDO NIVEL · EQUIPO DE GESTIÓN</span>
               <h3>Menos trabajo de seguimiento</h3>
               <p>El equipo de coordinación dejó de mantener la hoja de cálculo. Bastaba con dar de alta a los estudiantes en la plataforma y desde ahí se veía el progreso de cada uno.</p>
             </div>
@@ -413,9 +763,9 @@ Usuario ──&lt; Progreso &gt;── Hito               (una fila = un hito co
     </section>
 
     <!-- ── ITERACIÓN Y ADOPCIÓN ── -->
-    <section class="py-5 section-light" aria-labelledby="t-adopcion">
+    <section class="py-5 section-dark" aria-labelledby="t-adopcion">
       <div class="container">
-        <h2 id="t-adopcion" class="display-6 fw-bold mb-4 section-heading" data-num="10">Iteración y adopción</h2>
+        <h2 id="t-adopcion" class="display-6 fw-bold mb-4 section-heading" data-num="13">Iteración y adopción</h2>
         <p class="fs-5 text-muted cs-lead mb-4">
           Al ser diseñadores de producto digital, los usuarios estaban muy abiertos a dar feedback. Con eso armamos un
           listado de mejoras y las implementé durante la beta.
@@ -445,15 +795,15 @@ Usuario ──&lt; Progreso &gt;── Hito               (una fila = un hito co
         </div>
         <div class="cs-callout">
           <h3 class="mb-2">El recorrido completo</h3>
-          <p class="text-muted mb-0">Empezó como una respuesta a las encuestas de un programa y terminó como la <strong class="text-white">herramienta interna de formación de la consultora</strong>: problema detectado, diseño, construcción, beta validada, mejoras, venta, migración y adopción.</p>
+          <p class="text-muted mb-0">Empezó como una respuesta a las encuestas de un programa y terminó como la <strong class="text-white">LMS interno de la consultora</strong>: problema detectado, diseño, construcción, beta validada, mejoras, venta, migración y adopción.</p>
         </div>
       </div>
     </section>
 
     <!-- ── APRENDIZAJES ── -->
-    <section class="py-5 section-dark" aria-labelledby="t-aprendi">
+    <section class="py-5 section-light" aria-labelledby="t-aprendi">
       <div class="container">
-        <h2 id="t-aprendi" class="display-6 fw-bold mb-4 section-heading" data-num="11">Aprendizajes</h2>
+        <h2 id="t-aprendi" class="display-6 fw-bold mb-4 section-heading" data-num="14">Aprendizajes</h2>
         <div class="row g-3">
           <div class="col-md-6"><div class="cs-card"><p class="text-white mb-2" style="font-weight:600">La seguridad declarativa (RLS) es poderosa, pero tiene aristas.</p><p>Las políticas que se consultan a sí mismas generan recursión; hay que diseñarlas con <code>SECURITY DEFINER</code> y mover la gestión sensible al servidor.</p></div></div>
           <div class="col-md-6"><div class="cs-card"><p class="text-white mb-2" style="font-weight:600">El rol pertenece a la relación, no a la persona.</p><p>Modelar la membresía por organización desde el principio evitó una reescritura cara.</p></div></div>
@@ -464,9 +814,9 @@ Usuario ──&lt; Progreso &gt;── Hito               (una fila = un hito co
     </section>
 
     <!-- ── QUÉ SIGUE ── -->
-    <section class="py-5 section-light" aria-labelledby="t-roadmap">
+    <section class="py-5 section-dark" aria-labelledby="t-roadmap">
       <div class="container">
-        <h2 id="t-roadmap" class="display-6 fw-bold mb-4 section-heading" data-num="12">Siguientes pasos</h2>
+        <h2 id="t-roadmap" class="display-6 fw-bold mb-4 section-heading" data-num="15">Siguientes pasos</h2>
         <p class="fs-5 text-muted cs-lead mb-4">
           Dos líneas de evolución, pensadas para los dos lados de la plataforma:
           <strong class="text-white">gamificación</strong> e <strong class="text-white">integración con IA</strong>.
@@ -505,9 +855,9 @@ Usuario ──&lt; Progreso &gt;── Hito               (una fila = un hito co
     </section>
 
     <!-- ── FICHA TÉCNICA ── -->
-    <section class="py-5 section-dark" aria-labelledby="t-stack">
+    <section class="py-5 section-light" aria-labelledby="t-stack">
       <div class="container">
-        <h2 id="t-stack" class="display-6 fw-bold mb-4 section-heading" data-num="13">Ficha técnica</h2>
+        <h2 id="t-stack" class="display-6 fw-bold mb-4 section-heading" data-num="16">Ficha técnica</h2>
         <div class="row g-4">
           <div class="col-lg-6">
             <div class="cs-table-wrap">
@@ -569,7 +919,7 @@ Usuario ──&lt; Progreso &gt;── Hito               (una fila = un hito co
     </div>
   </footer>
 
-  <script src="../js/main.js?v=20261221"></script>
+  <script src="../js/main.js?v=20261226"></script>
 
 </body>
 </html>
