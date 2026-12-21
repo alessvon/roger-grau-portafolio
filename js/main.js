@@ -687,6 +687,129 @@ if (window.Puntos) {
 })();
 
 
+/* ── 15. Casos de estudio: índice de secciones ────────────────── */
+/* Se construye con los h2[data-num] de la página. Con mouse se abre  */
+/* al detenerse encima y se cierra al salir; con teclado o táctil,    */
+/* con el botón. Escape, la X o tocar fuera lo cierran.               */
+(() => {
+  const nav = document.getElementById('indice');
+  const titulos = [...document.querySelectorAll('.cs-page h2[data-num][id]')];
+  if (!nav || !titulos.length) return;
+
+  const raiz = document.documentElement;
+  const boton = nav.querySelector('.indice__boton');
+  const panel = nav.querySelector('.indice__panel');
+  const rayas = nav.querySelector('.indice__rayas');
+  const rotulo = nav.querySelector('.indice__actual');
+  const lista = nav.querySelector('.indice__lista');
+
+  const items = titulos.map(h => {
+    const li = document.createElement('li');
+    const a = document.createElement('a');
+    const num = document.createElement('span');
+    num.textContent = h.dataset.num;
+    a.href = `#${h.id}`;
+    a.append(num, h.textContent.trim());
+    li.append(a);
+    lista.append(li);
+    const raya = rayas.appendChild(document.createElement('i'));
+    return { h, a, raya, seccion: h.closest('section') || h };
+  });
+
+  // Silueta de la pestaña: sale del borde con una curva, baja recta junto
+  // a las rayas (13 px cada una) y vuelve al borde con la curva inversa.
+  const ANCHO = 44, CURVA = 84;
+  const alto = items.length * 13 + CURVA * 2 - 40;
+  boton.insertAdjacentHTML('afterbegin',
+    `<svg class="indice__forma" width="${ANCHO}" height="${alto}" aria-hidden="true"><path d="M0 0C0 ${CURVA * 0.5} ${ANCHO} ${CURVA * 0.5} ${ANCHO} ${CURVA}V${alto - CURVA}C${ANCHO} ${alto - CURVA * 0.5} 0 ${alto - CURVA * 0.5} 0 ${alto}"/></svg>`);
+
+  let actual = null;
+  const marca = item => {
+    if (item === actual) return;
+    actual = item;
+    items.forEach(i => {
+      i.raya.classList.toggle('is-actual', i === item);
+      if (i === item) i.a.setAttribute('aria-current', 'location');
+      else i.a.removeAttribute('aria-current');
+    });
+    const num = document.createElement('b');
+    const texto = document.createElement('span');
+    num.textContent = item ? item.h.dataset.num : '';
+    texto.textContent = item ? item.h.textContent.trim() : 'Contenidos';
+    rotulo.replaceChildren(...(item ? [num, texto] : [texto]));
+  };
+
+  // Actual: la última sección que ya pasó el 45% superior de la pantalla
+  const actualiza = () => {
+    const linea = innerHeight * 0.45;
+    marca(items.filter(i => i.seccion.getBoundingClientRect().top <= linea).pop());
+  };
+  let pendiente = false;
+  const pide = () => {
+    if (pendiente) return;
+    pendiente = true;
+    requestAnimationFrame(() => { pendiente = false; actualiza(); });
+  };
+  addEventListener('scroll', pide, { passive: true });
+  addEventListener('resize', pide);
+  marca(undefined);
+  rotulo.textContent = 'Contenidos';
+  actualiza();
+
+  let espera = 0, cerradoEn = -Infinity;
+  const abierto = () => nav.classList.contains('is-abierto');
+
+  const abre = () => {
+    clearTimeout(espera);
+    if (abierto()) return;
+    nav.classList.add('is-abierto');
+    raiz.classList.add('indice-abierto');
+    boton.setAttribute('aria-expanded', 'true');
+    actual?.a.scrollIntoView({ block: 'nearest', behavior: 'instant' });
+  };
+  const cierra = ({ foco = false } = {}) => {
+    clearTimeout(espera);
+    if (!abierto()) return;
+    nav.classList.remove('is-abierto');
+    raiz.classList.remove('indice-abierto');
+    boton.setAttribute('aria-expanded', 'false');
+    cerradoEn = performance.now();
+    if (foco) boton.focus({ preventScroll: true });
+  };
+
+  // Mouse: abre al detenerse; cierra al salir del panel. Tras cerrar, el
+  // puntero puede quedar sobre el botón: no se reabre hasta volver a entrar.
+  boton.addEventListener('pointerenter', e => {
+    if (e.pointerType !== 'mouse' || performance.now() - cerradoEn < 500) return;
+    clearTimeout(espera);
+    espera = setTimeout(abre, 120);
+  });
+  boton.addEventListener('pointerleave', () => { if (!abierto()) clearTimeout(espera); });
+  panel.addEventListener('pointerenter', () => clearTimeout(espera));
+  panel.addEventListener('pointerleave', e => {
+    if (e.pointerType !== 'mouse') return;
+    clearTimeout(espera);
+    espera = setTimeout(() => { if (!panel.matches(':hover')) cierra(); }, 250);
+  });
+
+  boton.addEventListener('click', e => {
+    abre();
+    // detail 0 = activado con el teclado: el foco entra en el panel
+    if (e.detail === 0) (actual || items[0]).a.focus({ preventScroll: true });
+  });
+  nav.querySelector('.indice__cerrar').addEventListener('click', () => cierra({ foco: true }));
+  nav.querySelector('.indice__velo').addEventListener('click', () => cierra());
+  lista.addEventListener('click', e => { if (e.target.closest('a')) cierra(); });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && abierto()) cierra({ foco: panel.contains(document.activeElement) });
+  });
+  nav.addEventListener('focusout', e => {
+    if (e.relatedTarget && !nav.contains(e.relatedTarget)) cierra();
+  });
+
+  nav.hidden = false;
+})();
+
 /* ── 13. Barras de scroll: visibles solo mientras se desplaza ─── */
 /* El listener en fase de captura recibe también el scroll de los    */
 /* contenedores internos (el evento no burbujea).                    */
@@ -830,6 +953,13 @@ if (window.Puntos) {
     c.el.classList.remove('is-pressing');
   };
 
+  // ¿Un cursor en (x, y), con su etiqueta, taparía un comentario o unas medidas?
+  const tapaNota = (x, y, ancho = 75, alto = 45) =>
+    [...marcas.querySelectorAll('.rol-comentario, .rol-seleccion b')].some(n => {
+      const r = n.getBoundingClientRect();
+      return x < r.right + 8 && x + ancho > r.left - 8 && y < r.bottom + 8 && y + alto > r.top - 8;
+    });
+
   // Paseo a un punto libre de la pantalla (lejos de bordes y del dock)
   const vaga = c => {
     const d = dock();
@@ -837,7 +967,8 @@ if (window.Puntos) {
     do {
       fx = azar(0.08, 0.9);
       fy = azar(0.14, 0.82);
-    } while (choca(fx * innerWidth, fy * innerHeight, d, 60) && ++n < 12);
+    } while ((choca(fx * innerWidth, fy * innerHeight, d, 60) ||
+              tapaNota(fx * innerWidth, fy * innerHeight)) && ++n < 24);
     return mueve(c, fijo(fx * innerWidth, fy * innerHeight));
   };
 
@@ -874,10 +1005,14 @@ if (window.Puntos) {
   };
 
   // Producto: deja un comentario según lo que esté leyendo
+  // (vale la primera regla que coincida: las de un caso van antes)
   const NOTAS = [
+    ['[data-caso="atenea"] .project-tile__desc', ['100% de satisfacción en la beta 🙌', 'De la hoja de cálculo a un LMS', 'Menos carga para quien gestiona ✔']],
+    ['[data-caso="atenea"] .project-tile__meta', ['De beta a adoptada ✔', 'Dos módulos en beta']],
+    ['[data-caso="contratacion"] .project-tile__meta', ['¿Ya salió del piloto?', 'Fechas al día ✔']],
     ['.hero-desc', ['¿Lo validamos con usuarios?', 'Menos texto, más claro', 'Esto es lo que más convierte 👀']],
     ['.project-tile__desc', ['¿Qué métrica movió esto?', 'Este caso cierra muy bien', 'Contar el antes y el después']],
-    ['.project-tile__meta', ['¿Ya salió del piloto?', 'Fechas al día ✔']],
+    ['.project-tile__meta', ['Fechas al día ✔']],
     ['.whatsapp-cta__desc', ['Respuesta en menos de 24 h 🙌', 'CTA claro, me gusta']],
   ];
   const producto = {
@@ -893,7 +1028,9 @@ if (window.Puntos) {
         nota.classList.add('is-arriba');
         nota.style.top = `${p.y - 10}px`;
       } else {
-        nota.style.top = `${p.y + 18}px`;
+        // Hacia la derecha empieza bajo la etiqueta con el nombre
+        const tag = c.el.querySelector('.cursor-rol__tag');
+        nota.style.top = `${p.y + (aLaIzquierda ? 18 : tag.offsetTop + tag.offsetHeight + 6)}px`;
       }
       if (aLaIzquierda) nota.style.right = `${document.documentElement.clientWidth - p.x + 8}px`;
       else nota.style.left = `${p.x + 14}px`;
@@ -941,7 +1078,11 @@ if (window.Puntos) {
         await vaga(c);
         await espera(c, azar(600, 1800));
         const candidatos = [...document.querySelectorAll(rol.objetivos)]
-          .filter(el => !ocupados.has(el) && aLaVista(el));
+          .filter(el => {
+            if (ocupados.has(el) || !aLaVista(el)) return false;
+            const r = limites(el);
+            return !tapaNota(r.left - 8, r.top - 5, r.width + 90, r.height + 50);
+          });
         if (candidatos.length) {
           c.objetivo = elige(candidatos);
           ocupados.add(c.objetivo);

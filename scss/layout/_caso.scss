@@ -1,0 +1,343 @@
+@use '../abstracts/variables' as vars;
+@use '../abstracts/mixins' as mx;
+
+// ============================================================
+//   CASOS DE ESTUDIO — navegación propia (sustituye al dock)
+//   · .caso-header  barra fija arriba: volver + título del caso
+//   · .indice       menú de secciones. En escritorio, una pestaña con
+//                   rayas unida al borde izquierdo; en móvil, un botón abajo.
+//                   Al detenerse encima (o pulsarlo) abre un panel de
+//                   arriba a abajo, sobre toda la pantalla.
+//   Las secciones salen de los h2[data-num] (main.js, sección 15).
+// ============================================================
+
+$caso-header: 56px;
+$indice-gap: 1.25rem;
+$indice-ancho: 44px;
+$indice-margen: calc(#{$indice-ancho} + #{$indice-gap} * 2);
+
+.caso-header {
+  position: sticky;
+  top: 0;
+  z-index: 1020;
+  background: rgb(var(--bg-rgb) / 0.86);
+  border-bottom: 1px solid rgb(var(--text-rgb) / 0.12);
+  backdrop-filter: blur(14px) saturate(140%);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+
+  .container {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    height: $caso-header;
+  }
+}
+
+.caso-header__volver {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  color: var(--text);
+  font-size: 0.85rem;
+  font-weight: 500;
+  text-decoration: none;
+
+  &:hover { color: var(--accent-ink); }
+
+  &:focus-visible {
+    outline: 2px solid var(--accent-ink);
+    outline-offset: 4px;
+    border-radius: vars.$radius-sm;
+  }
+}
+
+.caso-header__titulo {
+  min-width: 0;
+  margin: 0 2.5rem 0 0; // sitio para el botón de tema
+  padding-left: 1rem;
+  border-left: 1px solid rgb(var(--text-rgb) / 0.18);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+
+  strong {
+    color: var(--text);
+    font-weight: 500;
+  }
+
+  // En pantallas estrechas basta con el nombre y el tipo de caso
+  @include mx.respond-down(vars.$bp-md) {
+    .caso-header__tipo { display: none; }
+  }
+}
+
+// Botón de tema, en el extremo derecho (sin la etiqueta flotante del dock)
+.caso-header .theme-toggle {
+  position: absolute; // al borde de la pantalla, no al del contenido
+  top: 50%;
+  right: 0.5rem;
+  translate: 0 -50%;
+}
+
+.caso-header .dock__label { display: none; }
+
+// ── Botón: rayas (escritorio) o píldora (móvil) ───────────────
+
+.indice__boton {
+  position: fixed;
+  z-index: 1030;
+  border: 1px solid rgb(var(--text-rgb) / 0.12);
+  background: rgb(var(--bg-rgb) / 0.86);
+  color: var(--text);
+  box-shadow: var(--shadow-md);
+  backdrop-filter: blur(14px) saturate(140%);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+
+  // Móvil / tablet: píldora con la sección actual, abajo y centrada
+  left: 50%;
+  bottom: max(#{$indice-gap}, env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  max-width: calc(100vw - 2.5rem);
+  min-height: 48px;
+  padding: 0 1.25rem;
+  border-radius: 999px;
+  font-size: 0.85rem;
+
+  &:focus-visible {
+    outline: 2px solid var(--accent-ink);
+    outline-offset: 3px;
+  }
+
+  @include mx.respond-up(vars.$bp-lg) {
+    // Escritorio: pestaña que nace del borde de la pantalla. La silueta
+    // la pinta el SVG .indice__forma (main.js la ajusta al nº de secciones)
+    left: 0;
+    bottom: auto;
+    top: calc(50% + #{$caso-header} / 2);
+    transform: translateY(-50%);
+    width: $indice-ancho;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+
+    &:focus-visible {
+      outline: none;
+
+      .indice__forma path { stroke: var(--accent-ink); stroke-width: 2.5; }
+    }
+  }
+}
+
+.indice__forma {
+  display: none;
+
+  @include mx.respond-up(vars.$bp-lg) {
+    display: block;
+    overflow: visible;
+  }
+
+  path {
+    fill: var(--surface);
+    stroke: rgb(var(--text-rgb) / 0.22);
+    stroke-width: 1;
+    @include mx.transition(stroke);
+  }
+
+  .indice__boton:hover & path { stroke: var(--accent-ink); }
+}
+
+.indice__rayas {
+  display: none;
+
+  @include mx.respond-up(vars.$bp-lg) {
+    position: absolute;
+    left: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start; // crecen desde el borde
+    gap: 11px;
+  }
+
+  i {
+    display: block;
+    width: 14px;
+    height: 2px;
+    border-radius: 2px;
+    background: rgb(var(--text-rgb) / 0.5);
+    @include mx.transition(width, background-color);
+
+    &.is-actual {
+      width: 24px;
+      background: var(--accent-ink);
+    }
+  }
+}
+
+.indice__actual {
+  display: flex;
+  gap: 0.6rem;
+  min-width: 0;
+
+  span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  b {
+    color: var(--accent-ink);
+    font-weight: 500;
+  }
+
+  @include mx.respond-up(vars.$bp-lg) { display: none; }
+}
+
+// ── Panel: de arriba a abajo, con el resto de la página cubierto ─
+
+.indice__velo {
+  position: fixed;
+  inset: 0;
+  z-index: 1040;
+  background: rgb(var(--bg-rgb) / 0.72);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+.indice__panel {
+  position: fixed;
+  inset: 0 auto 0 0;
+  z-index: 1041;
+  display: flex;
+  flex-direction: column;
+  width: min(600px, 100vw);
+  padding: 1rem clamp(1.25rem, 4vw, 2.5rem);
+  background: var(--surface);
+  border-right: 1px solid rgb(var(--text-rgb) / 0.14);
+  box-shadow: var(--shadow-lg);
+}
+
+.indice__velo,
+.indice__panel {
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.2s ease, transform 0.3s vars.$ease-out, visibility 0s linear 0.3s;
+
+  .indice.is-abierto & {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    transition-delay: 0s;
+  }
+}
+
+.indice__panel { transform: translateX(-24px); }
+
+.indice__cabeza {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 48px;
+}
+
+.indice__cabeza p {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+}
+
+.indice__cabeza .dock__link { margin-right: -0.6rem; }
+
+.indice__lista {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  margin: 0.25rem 0;
+  padding: 0;
+  list-style: none;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+
+  li {
+    flex: 1 0 auto;      // las secciones se reparten todo el alto
+    display: flex;
+    min-height: 40px;
+    max-height: 72px;
+    border-top: 1px solid rgb(var(--text-rgb) / 0.1);
+  }
+
+  a {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    padding: 0.25rem 0.25rem;
+    color: var(--text);
+    font-size: clamp(0.95rem, 2.3vh, 1.2rem);
+    line-height: 1.25;
+    text-decoration: none;
+    @include mx.transition(padding, color);
+
+    span {
+      flex-shrink: 0;
+      width: 1.6rem;
+      color: var(--text-muted);
+      font-size: 0.8rem;
+    }
+
+    &:hover,
+    &[aria-current] {
+      color: var(--accent-ink);
+      padding-left: 0.75rem;
+
+      span { color: inherit; }
+    }
+
+    &[aria-current] { font-weight: 500; }
+
+    &:focus-visible {
+      outline: 2px solid var(--accent-ink);
+      outline-offset: -2px;
+    }
+  }
+}
+
+// ── Ajustes de la página ──────────────────────────────────────
+
+.cs-page {
+  @include mx.respond-up(vars.$bp-lg) {
+    padding-left: $indice-margen;
+
+    // La barra ocupa todo el ancho; su contenido sigue alineado al texto
+    .caso-header {
+      margin-left: calc(-1 * #{$indice-margen});
+      padding-left: $indice-margen;
+    }
+  }
+
+  .page-hero { padding-bottom: 3rem; }
+
+  h2[id] { scroll-margin-top: calc(#{$caso-header} + 2rem); }
+}
+
+// Con el panel abierto la página de detrás no se desplaza
+html.indice-abierto { overflow-y: hidden; scrollbar-gutter: stable; }
+
+@media print {
+  .indice { display: none; }
+  .caso-header { position: static; }
+}

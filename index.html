@@ -42,7 +42,7 @@
   <!-- Estilos personalizados -->
   <!-- Tema elegido por la persona (si lo hay): se aplica antes de pintar para evitar un destello -->
   <script>(()=>{try{const t=localStorage.getItem("tema");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}})();</script>
-  <link rel="stylesheet" href="css/style.css?v=20261224" />
+  <link rel="stylesheet" href="css/style.css?v=20261226" />
 </head>
 
 <body>
@@ -154,7 +154,7 @@
         <div class="project-grid">
 
           <!-- Proyecto 1 (destacado) -->
-          <article class="project-tile project-tile--featured">
+          <article class="project-tile project-tile--featured" data-caso="contratacion">
             <div class="project-tile__media">
               <img src="img/projects/contratacion-pro.svg" alt="" width="400" height="220" loading="lazy" />
             </div>
@@ -172,24 +172,24 @@
           </article>
 
           <!-- Proyecto 2 -->
-          <article class="project-tile">
+          <article class="project-tile" data-caso="atenea">
             <div class="project-tile__media">
               <img src="img/projects/corus.svg" alt="" width="400" height="220" loading="lazy" />
             </div>
             <div class="project-tile__body">
               <p class="project-tile__meta"><span>02</span> May – jul 2026</p>
-              <h3 class="project-tile__title">Corus</h3>
+              <h3 class="project-tile__title">Atenea</h3>
               <p class="project-tile__desc">LMS multi-tenant de itinerarios de aprendizaje. Las organizaciones diseñan rutas, inscriben a su gente y siguen su avance; la base de datos aísla a cada una.</p>
               <ul class="project-tile__tech list-unstyled">
                 <li><span class="glass-chip">Next.js</span></li>
                 <li><span class="glass-chip">Postgres · RLS</span></li>
               </ul>
-              <a class="project-tile__cta" href="pages/proyecto-corus.html">Ver caso de estudio <i class="bi bi-arrow-right" aria-hidden="true"></i><span class="visually-hidden">: Corus</span></a>
+              <a class="project-tile__cta" href="pages/proyecto-corus.html">Ver caso de estudio <i class="bi bi-arrow-right" aria-hidden="true"></i><span class="visually-hidden">: Atenea</span></a>
             </div>
           </article>
 
           <!-- Proyecto 3 -->
-          <article class="project-tile">
+          <article class="project-tile" data-caso="nudge">
             <div class="project-tile__media">
               <img src="img/projects/nudge-sludge.svg" alt="" width="400" height="220" loading="lazy" />
             </div>
@@ -280,7 +280,7 @@
   <!-- Recursos de animación de Moxen (moxen.cl/recursos) -->
   <script src="js/vendor/revuelto.js?v=20261215" defer></script>
   <!-- Script principal -->
-  <script src="js/main.js?v=20261221" defer></script>
+  <script src="js/main.js?v=20261226" defer></script>
   <!-- Esquina que se levanta y plano del sitio con robots -->
   <script src="js/plano.js?v=20261225" defer></script>
 
