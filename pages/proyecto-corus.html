@@ -33,6 +33,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=IBM+Plex+Mono:wght@400;500&family=Libre+Baskerville&display=swap" rel="stylesheet" />
   <!-- Tema elegido por la persona (si lo hay): se aplica antes de pintar para evitar un destello -->
   <script>(()=>{try{const t=localStorage.getItem("tema");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}})();</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500&display=swap&text=%0A%20L%C3%81MINA%C2%B7STED%C3%91Otena%3AviolsbrpUfdc%C3%A1yu%2Cqz.mkhg%C3%B3C%233489-57x2601w%C3%ADHP%2F%25GKF%3BV%2B()" rel="stylesheet" />
   <link rel="stylesheet" href="../css/style.css?v=20261229" />
 
   <style>
@@ -147,6 +148,91 @@
     }
     @media (max-width: 767.98px) { .cs-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
     @media (max-width: 575.98px) { .cs-stats { grid-template-columns: minmax(0, 1fr); } }
+    /* Lámina de sistema de diseño: los paneles siguen el tema del portafolio; las muestras usan los colores del producto */
+    .ds { margin: 2.5rem 0; border: 1px solid rgb(var(--text-rgb) / .12); border-radius: 20px; padding: clamp(1.25rem, 3vw, 2rem); background: var(--surface); }
+    .ds-cab h3 { font-size: clamp(1.3rem, 2.4vw, 1.7rem); margin: .4rem 0 .5rem; }
+    .ds-cab p { color: var(--text-muted); max-width: 70ch; margin: 0 0 1.5rem; }
+    .ds-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+    .ds-panel { border-top: 1px solid rgb(var(--text-rgb) / .12); padding-top: 1rem; min-width: 0; }
+    .ds-panel--ancho { grid-column: 1 / -1; }
+    .ds-panel h4, .ds-grupo h5 { font-family: "IBM Plex Mono", monospace; font-size: .7rem; letter-spacing: 2px; text-transform: uppercase; color: var(--accent-ink); margin: 0 0 .9rem; }
+    .ds-grupo h5 { color: var(--text-muted); letter-spacing: 1px; margin: 1rem 0 .5rem; }
+    .ds-grupo:first-of-type h5 { margin-top: 0; }
+    .ds code { color: var(--text); font-family: "IBM Plex Mono", monospace; font-size: .74rem; background: none; padding: 0; }
+    .ds-swatches { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .6rem; }
+    .ds-swatches li { display: flex; flex-direction: column; gap: .15rem; min-width: 0; }
+    .ds-swatches li > span:last-child { color: var(--text-muted); font-family: "IBM Plex Mono", monospace; font-size: .68rem; overflow-wrap: anywhere; }
+    .ds-chip { display: block; height: 44px; border-radius: 10px; box-shadow: inset 0 0 0 1px rgb(var(--text-rgb) / .14); margin-bottom: .3rem; }
+    .ds-nota { color: var(--text-muted); font-size: .8rem; margin: .9rem 0 0; }
+    .ds-pie { color: var(--text-muted); font-size: .82rem; margin: 1.5rem 0 0; }
+    .ds-tipos { list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem; }
+    .ds-tipos li { display: flex; flex-direction: column; gap: .1rem; }
+    .ds-tipos small { color: var(--text-muted); font-size: .8rem; }
+    .ds-t { color: var(--text); line-height: 1.2; overflow-wrap: anywhere; }
+    .ds-t--display { font-family: "Bricolage Grotesque", sans-serif; font-weight: 600; font-size: clamp(1.5rem, 3vw, 2rem); letter-spacing: -.03em; }
+    .ds-t--sans { font-family: "Inter", sans-serif; font-size: 1.1rem; }
+    .ds-t--fuerte { font-weight: 600; font-size: clamp(1.3rem, 2.6vw, 1.7rem); letter-spacing: -.01em; }
+    .ds-t--num { font-family: "Space Grotesk", sans-serif; font-weight: 500; font-size: clamp(1.5rem, 3vw, 2rem); }
+    .ds-radios, .ds-sombras, .ds-agentes { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 1rem 1.1rem; }
+    .ds-radios li, .ds-sombras li { display: flex; flex-direction: column; align-items: center; gap: .3rem; }
+    .ds-radios span { width: 52px; height: 40px; border: 2px solid var(--accent-ink); border-right-color: transparent; border-bottom-color: transparent; }
+    .ds-radios small { color: var(--text-muted); font-size: .7rem; }
+    .ds-sombras { margin-top: 1.4rem; padding: 1rem 1.1rem .8rem; border-radius: 14px; background: #f3f4f6; }
+    .ds-sombras code { color: #161b26; }
+    .ds-sombras span { width: 72px; height: 48px; border-radius: 12px; background: #fff; }
+    .ds-agentes { gap: .5rem .9rem; }
+    .ds-agentes li { display: flex; align-items: center; gap: .4rem; color: var(--text-soft); font-family: "IBM Plex Mono", monospace; font-size: .78rem; }
+    .ds-agentes span { width: 18px; height: 18px; border-radius: 6px; }
+    /* Muestras del producto: colores fijos, como se ven en la app */
+    .ds-modos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+    .ds-ui { font-family: "Inter", sans-serif; font-size: 14px; border-radius: 16px; padding: 1.25rem; display: grid; gap: .9rem; align-content: start; }
+    .ds-ui--ats { background: var(--p-bg); color: var(--p-text); border: 1px solid var(--p-border); }
+    .ds-ui--atenea { --p-bg: #f7f6f4; --p-surface: #fff; --p-subtle: #f5f4f2; --p-text: #262624; --p-soft: #6b6b66; --p-sec: #9e9e99; --p-border: #e0dfd9; --p-accent: #7f77dd; --p-emph: #534ab7; --p-plight: #eeedfe; --p-brand: #3c3489; --p-ok: #1d9e75; --p-okl: #e1f5ee; --p-track: rgba(38,38,36,.1); background: var(--p-bg); color: var(--p-text); border: 1px solid var(--p-border); }
+    .ds-ui__modo { font-family: "IBM Plex Mono", monospace; font-size: .66rem; letter-spacing: 1.5px; text-transform: uppercase; color: var(--p-sec); }
+    .ds-fila { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
+    .ds-fila--centro { gap: 1.25rem; flex-wrap: nowrap; }
+    .ds-btn { display: inline-flex; align-items: center; height: 36px; padding: 0 1rem; border-radius: 14px; font-size: 14px; font-weight: 500; white-space: nowrap; }
+    .ds-btn--primary { background: var(--p-accent); color: #fff; box-shadow: 0 4px 12px -2px rgba(22,27,38,.18); }
+    .ds-ui--atenea .ds-btn { height: 40px; font-weight: 600; }
+    .ds-ui--atenea .ds-btn--primary { box-shadow: 0 6px 16px -2px rgba(127,119,221,.3); }
+    .ds-btn--outline { border: 1px solid var(--p-border); background: var(--p-surface); color: var(--p-soft); }
+    .ds-btn--secondary { border: 1.5px solid var(--p-accent); background: #fff; color: var(--p-brand); }
+    .ds-btn--octo { background: var(--p-octo); color: #fff; }
+    .ds-badge { display: inline-flex; align-items: center; border-radius: 6px; padding: .1rem .5rem; font-size: 12px; font-weight: 500; line-height: 20px; }
+    .ds-badge--pill { border-radius: 999px; padding: .2rem .65rem; }
+    .ds-badge--ok { background: var(--p-okl); color: var(--p-ok); }
+    .ds-badge--brand { background: var(--p-plight); color: var(--p-brand); }
+    .ds-badge--neutral { background: var(--p-subtle); color: var(--p-soft); }
+    .ds-badge--bad { background: var(--p-badl); color: var(--p-bad); }
+    .ds-tarjeta, .ds-recurso, .ds-kpi { background: var(--p-surface); border-radius: 12px; box-shadow: 0 1px 3px rgba(0,0,0,.03), 0 4px 14px rgba(0,0,0,.05); }
+    .ds-tarjeta { padding: 1rem; display: grid; gap: .8rem; }
+    .ds-tarjeta__fila { display: flex; align-items: center; gap: .75rem; }
+    .ds-tarjeta__quien { display: flex; flex-direction: column; min-width: 0; flex: 1; }
+    .ds-tarjeta__quien small, .ds-recurso small, .ds-kpi small { color: var(--p-sec); font-size: 12px; }
+    .ds-avatar { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 999px; background: var(--p-plight); color: var(--p-brand); font-size: 12px; font-weight: 600; flex-shrink: 0; }
+    .ds-num { font-family: "Space Grotesk", sans-serif; font-weight: 500; font-size: 28px; line-height: 1; color: var(--p-ok); }
+    .ds-barras { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: .4rem .75rem; align-items: center; font-size: 12px; color: var(--p-soft); }
+    .ds-barras i, .ds-seg i { display: block; height: 6px; border-radius: 999px; background: var(--p-track); }
+    .ds-barras b { display: block; height: 100%; border-radius: inherit; background: var(--p-ok); }
+    .ds-progreso { justify-items: start; }
+    .ds-progreso svg text { fill: var(--p-text); font: 600 13px "Space Grotesk", sans-serif; text-anchor: middle; dominant-baseline: central; }
+    .ds-seg-wrap { flex: 1; display: grid; gap: .5rem; font-size: 13px; min-width: 0; }
+    .ds-seg { display: flex; gap: 6px; }
+    .ds-seg i { flex: 1; }
+    .ds-seg i.on { background: var(--p-accent); }
+    .ds-dos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; }
+    .ds-recurso { display: flex; align-items: center; gap: .75rem; padding: .75rem; background: var(--p-subtle); box-shadow: none; min-width: 0; }
+    .ds-recurso > span:first-child { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 6px; background: var(--p-plight); color: var(--p-brand); font-size: 12px; font-weight: 600; flex-shrink: 0; }
+    .ds-recurso > span:nth-child(2) { display: flex; flex-direction: column; min-width: 0; flex: 1; }
+    .ds-recurso b { font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .ds-recurso > i { color: var(--p-accent); }
+    .ds-kpi { position: relative; overflow: hidden; border: 1px solid var(--p-border); box-shadow: none; padding: 1.1rem 1rem .9rem; display: flex; flex-direction: column; }
+    .ds-kpi > i { position: absolute; inset: 0 0 auto; height: 3px; background: var(--p-accent); }
+    .ds-kpi .ds-num { color: var(--p-text); margin: .25rem 0; }
+    @media (max-width: 767.98px) {
+      .ds-grid, .ds-modos, .ds-dos { grid-template-columns: minmax(0, 1fr); }
+      .ds-swatches { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
   </style>
 </head>
 
@@ -205,7 +291,7 @@
           <div><dt>Rol</dt><dd>Iniciativa propia · diseño de producto, full-stack, lanzamiento y adopción</dd></div>
           <div><dt>Tipo</dt><dd>Plataforma de formación (LMS multi-tenant) · web y móvil</dd></div>
           <div><dt>Periodo</dt><dd>Mayo – julio 2026</dd></div>
-          <div><dt>Alcance</dt><dd>2 roles + superadmin · 6 entidades de dominio</dd></div>
+          <div><dt>Alcance</dt><dd>2 roles + superadmin · 9 entidades de dominio</dd></div>
         </dl>
         <ul class="stack-card__tech list-unstyled d-flex flex-wrap gap-2 mb-0">
           <li><span class="glass-chip">Next.js 14 · App Router</span></li>
@@ -611,6 +697,23 @@
             </div>
           </div>
         </div>
+
+        <figure class="ds" aria-labelledby="ds-atenea">
+          <figcaption class="ds-cab"><span class="cs-card__kicker">LÁMINA · SISTEMA DE DISEÑO</span><h3 id="ds-atenea">Atenea: violeta sobre papel</h3><p>Un fondo cálido y un solo violeta, en cuatro tonos, para todo lo que avanza. Los mismos tokens sirven a los dos productos que hay dentro de Atenea: la ruta del estudiante y el panel de gestión.</p></figcaption>
+          <div class="ds-grid">
+          <section class="ds-panel"><h4>Color</h4><div class="ds-grupo"><h5>Marca · violeta</h5><ul class="ds-swatches"><li><span class="ds-chip" style="background:#3c3489"></span><code>primary</code><span>#3c3489</span></li><li><span class="ds-chip" style="background:#534ab7"></span><code>brand-emphasis</code><span>#534ab7</span></li><li><span class="ds-chip" style="background:#7f77dd"></span><code>accent</code><span>#7f77dd</span></li><li><span class="ds-chip" style="background:#eeedfe"></span><code>primary-light</code><span>#eeedfe</span></li></ul></div><div class="ds-grupo"><h5>Neutros cálidos</h5><ul class="ds-swatches"><li><span class="ds-chip" style="background:#262624"></span><code>text</code><span>#262624</span></li><li><span class="ds-chip" style="background:#6b6b66"></span><code>text-soft</code><span>#6b6b66</span></li><li><span class="ds-chip" style="background:#e0dfd9"></span><code>border</code><span>#e0dfd9</span></li><li><span class="ds-chip" style="background:#f7f6f4"></span><code>background</code><span>#f7f6f4</span></li></ul></div><div class="ds-grupo"><h5>Estados</h5><ul class="ds-swatches"><li><span class="ds-chip" style="background:#1d9e75"></span><code>success</code><span>#1d9e75</span></li><li><span class="ds-chip" style="background:#ba7517"></span><code>warning</code><span>#ba7517</span></li><li><span class="ds-chip" style="background:#d43a3a"></span><code>danger</code><span>#d43a3a</span></li></ul></div></section>
+          <section class="ds-panel"><h4>Tipografía</h4><ul class="ds-tipos"><li><span class="ds-t ds-t--sans ds-t--fuerte">Habilidades del Pensamiento</span><code>sans · Inter 600</code><small>Títulos, con peso en lugar de otra familia.</small></li><li><span class="ds-t ds-t--sans">Sesgos cognitivos comunes · 3 recursos</span><code>sans · Inter 400 / 500</code><small>Toda la interfaz.</small></li><li><span class="ds-t ds-t--num">68% · 11/15</span><code>numeric · Space Grotesk 500</code><small>Progreso, KPIs y fechas.</small></li></ul></section>
+          <section class="ds-panel"><h4>Forma</h4><ul class="ds-radios"><li><span style="border-radius:6px"></span><code>badge</code><small>6 px</small></li><li><span style="border-radius:8px"></span><code>input</code><small>8 px</small></li><li><span style="border-radius:12px"></span><code>card</code><small>12 px</small></li><li><span style="border-radius:14px"></span><code>btn</code><small>14 px</small></li><li><span style="border-radius:16px"></span><code>card-xl</code><small>16 px</small></li><li><span style="border-radius:999px"></span><code>pill</code><small>pill</small></li></ul><ul class="ds-sombras"><li><span style="box-shadow:0 1px 3px rgba(0,0,0,.03),0 4px 14px rgba(0,0,0,.05)"></span><code>card</code></li><li><span style="box-shadow:0 1px 2px rgba(0,0,0,.04),0 2px 8px rgba(0,0,0,.08)"></span><code>float</code></li><li><span style="box-shadow:0 6px 16px -2px rgba(127,119,221,.3)"></span><code>brand</code></li></ul></section>
+          <section class="ds-panel"><h4>Progreso</h4><div class="ds-ui ds-ui--atenea ds-progreso" role="img" aria-label="Dos formas de mostrar el progreso: un anillo al 68 por ciento y una barra de cinco segmentos con tres completos."><div class="ds-fila ds-fila--centro"><svg width="64" height="64" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="28" fill="none" stroke="#e0dfd9" stroke-width="8"/><circle cx="32" cy="32" r="28" fill="none" stroke="#7f77dd" stroke-width="8" stroke-linecap="round" stroke-dasharray="175.9" stroke-dashoffset="56.3" transform="rotate(-90 32 32)"/><text x="32" y="32">68%</text></svg><div class="ds-seg-wrap"><b>Módulo 3 de 5</b><div class="ds-seg"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></div></div></div></div><p class="ds-nota">El anillo resume un itinerario; la barra segmentada cuenta hitos o módulos.</p></section>
+          <section class="ds-panel ds-panel--ancho"><h4>Componentes</h4><div class="ds-ui ds-ui--atenea" role="img" aria-label="Componentes de Atenea: botones, etiquetas, un recurso enlazado y una tarjeta de KPI.">
+              <div class="ds-fila"><span class="ds-btn ds-btn--primary">Marcar como completado</span><span class="ds-btn ds-btn--secondary">Marcar como pendiente</span><span class="ds-btn ds-btn--outline">Exportar CSV</span></div>
+              <div class="ds-fila"><span class="ds-badge ds-badge--pill ds-badge--brand">En curso</span><span class="ds-badge ds-badge--pill ds-badge--ok">Completado</span><span class="ds-badge ds-badge--pill ds-badge--neutral">Límite: 30 may</span></div>
+              <div class="ds-dos"><div class="ds-recurso"><span>S</span><span><b>Sistema 1 y Sistema 2</b><small>youtube.com</small></span><i class="bi bi-box-arrow-up-right" aria-hidden="true"></i></div>
+              <div class="ds-kpi"><i></i><small>Hitos esta semana</small><b class="ds-num">47</b><small>+12 frente a la anterior</small></div></div>
+            </div></section>
+          </div>
+          <p class="ds-pie">Valores tomados del código de Atenea (<code>globals.css</code> y sus componentes). El itinerario y el recurso son los del set de datos de prueba.</p>
+        </figure>
       </div>
     </section>
 
@@ -622,7 +725,7 @@
         <div class="row g-3">
           <div class="col-md-4">
             <div class="cs-card">
-              <h3>Multi-tenancy desde el día uno</h3>
+              <h3>Multi-tenancy antes del segundo cliente</h3>
               <dl class="cs-dl mb-0">
                 <dt>Decisión</dt><dd>La organización es la raíz de todo: rutas por <code>slug</code> y rol por organización, no global.</dd>
                 <dt>Por qué</dt><dd>Una persona puede ser admin en una organización y estudiante en otra; el rol es de la relación, no del usuario.</dd>
@@ -644,7 +747,7 @@
             <div class="cs-card">
               <h3>El progreso como producto, no como registro</h3>
               <dl class="cs-dl mb-0">
-                <dt>Decisión</dt><dd>Completar un hito dispara una celebración que sabe qué terminaste, cuánto llevas y cuál es el siguiente paso.</dd>
+                <dt>Decisión</dt><dd>Al completar un hito, un aviso breve lo confirma. La celebración se reserva para cerrar un módulo o un itinerario: muestra qué terminaste, cuánto llevas y cuál es el siguiente paso.</dd>
                 <dt>Por qué</dt><dd>La retención depende del refuerzo; el momento de completar es el de mayor motivación para ofrecer el siguiente paso.</dd>
                 <dt>Trade-off</dt><dd>Más trabajo de UX en un instante concreto, pero es palanca de retención, no adorno.</dd>
               </dl>
@@ -679,12 +782,12 @@ Usuario ──&lt; Progreso &gt;── Hito               (una fila = un hito co
         <div class="row g-4">
           <div class="col-lg-6">
             <h3 class="h5 fw-semibold mb-3">Seguridad a nivel de fila (RLS)</h3>
-            <p class="text-muted">El aislamiento entre organizaciones y roles <strong class="text-white">no vive en el código de aplicación, vive en la base de datos.</strong> Postgres aplica Row Level Security en las 6 tablas de dominio: un estudiante solo lee su propio progreso; un admin solo opera en su organización.</p>
+            <p class="text-muted">El aislamiento entre organizaciones y roles <strong class="text-white">no vive en el código de aplicación, vive en la base de datos.</strong> Postgres aplica Row Level Security en las 9 tablas de dominio: un estudiante solo lee su propio progreso; un admin solo opera en su organización.</p>
             <p class="text-muted mb-0">El reto no obvio: una política que pregunta "¿es admin?" consultando la misma tabla se llama a sí misma en bucle. La solución fue una función <code>is_admin()</code> marcada <code>SECURITY DEFINER</code> que esquiva la recursión, y reservar la gestión de usuarios al <code>service_role</code> desde el servidor.</p>
           </div>
           <div class="col-lg-6">
             <h3 class="h5 fw-semibold mb-3">Server-first con Next.js App Router</h3>
-            <p class="text-muted">Las páginas de datos se renderizan en el servidor (React Server Components) y las mutaciones pasan por Server Actions validadas con Zod. No hay una API REST intermedia que mantener: el componente pide sus datos y la acción los escribe, con revalidación de caché por ruta.</p>
+            <p class="text-muted">Las páginas de datos se renderizan en el servidor (React Server Components) y las mutaciones pasan por Server Actions validadas con Zod. No hay una API REST intermedia que mantener: el componente pide sus datos y la acción los escribe, con revalidación de caché por ruta. La única excepción es el endpoint de los agentes de IA, que necesita transmitir la respuesta mientras se genera.</p>
             <div class="cs-callout">
               <p class="text-muted mb-0">"La autorización se aplica en la base de datos, no en la app: aunque un endpoint tuviera un bug, Postgres no deja leer datos de otra organización."</p>
             </div>
@@ -699,7 +802,7 @@ Usuario ──&lt; Progreso &gt;── Hito               (una fila = un hito co
         <h2 id="t-features" class="display-6 fw-bold mb-4 section-heading" data-num="11">Funcionalidades destacadas</h2>
         <div class="row g-3">
           <div class="col-md-6"><div class="cs-card"><h3><i class="bi bi-diagram-3 text-accent me-2"></i>Constructor de itinerarios</h3><p>Asistentes por pasos (wizard de módulos e hitos), reordenación por arrastrar y soltar y editor de texto enriquecido. Cada hito lleva varios recursos tipados.</p></div></div>
-          <div class="col-md-6"><div class="cs-card"><h3><i class="bi bi-people text-accent me-2"></i>Gestión de personas</h3><p>Invitación por email, importación y exportación por CSV, flujo de "cambiar contraseña" en el primer acceso, alta/baja de inscripciones y asignación en lote.</p></div></div>
+          <div class="col-md-6"><div class="cs-card"><h3><i class="bi bi-people text-accent me-2"></i>Gestión de personas</h3><p>Alta individual con contraseña temporal para compartir por WhatsApp, importación y exportación por CSV, flujo de "cambiar contraseña" en el primer acceso, alta/baja de inscripciones y asignación en lote.</p></div></div>
           <div class="col-md-6"><div class="cs-card"><h3><i class="bi bi-mortarboard text-accent me-2"></i>Espacio del estudiante</h3><p>Progreso en anillos y barras segmentadas, acordeón de módulos, detalle de cada hito con sus recursos e historial de lo completado.</p></div></div>
           <div class="col-md-6"><div class="cs-card"><h3><i class="bi bi-graph-up text-accent me-2"></i>Analítica para administración</h3><p>Dashboard con KPIs de la organización y una vista de performance con personas activas, variación semana a semana y avance individual por itinerario.</p></div></div>
         </div>
@@ -820,13 +923,14 @@ Usuario ──&lt; Progreso &gt;── Hito               (una fila = un hito co
         <p class="fs-5 text-muted cs-lead mb-4">
           Dos líneas de evolución, pensadas para los dos lados de la plataforma:
           <strong class="text-white">gamificación</strong> e <strong class="text-white">integración con IA</strong>.
+          La segunda ya empezó: en octubre de 2026 construí la base de dos agentes, uno para cada lado. Falta la interfaz de chat.
         </p>
         <div class="row g-3">
           <div class="col-md-6">
             <div class="cs-card">
               <span class="cs-card__kicker">GAMIFICACIÓN · ESTUDIANTE</span>
               <h3>Motivación para seguir avanzando</h3>
-              <p>Llevar más lejos el refuerzo que ya existe al completar un hito: logros, rachas y reconocimientos que hagan visible el avance y ayuden a sostener el ritmo junto al trabajo diario.</p>
+              <p>Llevar más lejos el refuerzo que ya existe al completar un módulo: logros, rachas y reconocimientos que hagan visible el avance y ayuden a sostener el ritmo junto al trabajo diario.</p>
             </div>
           </div>
           <div class="col-md-6">
@@ -838,16 +942,16 @@ Usuario ──&lt; Progreso &gt;── Hito               (una fila = un hito co
           </div>
           <div class="col-md-6">
             <div class="cs-card">
-              <span class="cs-card__kicker">IA · ESTUDIANTE</span>
+              <span class="cs-card__kicker">IA · ESTUDIANTE · EN CONSTRUCCIÓN</span>
               <h3>Un acompañante dentro de la ruta</h3>
-              <p>Un asistente que responda dudas sobre los contenidos, recuerde qué toca y para cuándo, y ayude a preparar los entregables sin salir de la plataforma.</p>
+              <p>Un asistente que responda dudas sobre los contenidos, recuerde qué toca y para cuándo, y ayude a preparar los entregables sin salir de la plataforma. El agente tutor ya consulta los hitos y el progreso de cada estudiante, con sus mismos permisos.</p>
             </div>
           </div>
           <div class="col-md-6">
             <div class="cs-card">
-              <span class="cs-card__kicker">IA · PROFESOR / GESTOR</span>
+              <span class="cs-card__kicker">IA · PROFESOR / GESTOR · EN CONSTRUCCIÓN</span>
               <h3>Menos trabajo operativo, más criterio</h3>
-              <p>Apoyo para armar módulos a partir de los contenidos, resumir el avance del grupo y detectar a tiempo a quién conviene acompañar más de cerca.</p>
+              <p>Apoyo para armar módulos a partir de los contenidos, resumir el avance del grupo y detectar a tiempo a quién conviene acompañar más de cerca. El agente analista ya puede leer el resumen de la organización.</p>
             </div>
           </div>
         </div>
@@ -872,6 +976,7 @@ Usuario ──&lt; Progreso &gt;── Hito               (una fila = un hito co
                   <tr><td>Validación</td><td>Zod</td></tr>
                   <tr><td>UI</td><td>Tailwind, shadcn/ui, Base UI</td></tr>
                   <tr><td>Interacción</td><td>dnd-kit, Tiptap, Sonner</td></tr>
+                  <tr><td>IA (en construcción)</td><td>Claude vía Vercel AI SDK, con streaming</td></tr>
                 </tbody>
               </table>
             </div>
