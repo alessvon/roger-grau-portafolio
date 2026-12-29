@@ -36,6 +36,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=IBM+Plex+Mono:wght@400;500&family=Libre+Baskerville&display=swap" rel="stylesheet" />
   <!-- Tema elegido por la persona (si lo hay): se aplica antes de pintar para evitar un destello -->
   <script>(()=>{try{const t=localStorage.getItem("tema");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}})();</script>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600&family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500&display=swap&text=%0A%20L%C3%81MINA%C2%B7STED%C3%91OContraci.p%3Azul%2CedsUvymkgf%C3%ADq%C3%BAb%23124358-h609x7wVBG%C3%B3%2FPjF%C3%A1%C3%A9()" rel="stylesheet" />
   <link rel="stylesheet" href="../css/style.css?v=20261229" />
 
   <!-- Estilos propios del caso de estudio -->
@@ -168,6 +169,42 @@
     .cs-nnl h3 { font-size: 1rem; letter-spacing: .5px; }
     .cs-nnl ul { padding-left: 1.1rem; margin: 0; }
     .cs-nnl li { color: var(--text-muted); font-size: .9rem; margin-bottom: .5rem; }
+    /* Equipo de agentes: mascotas del producto (SVG de ats_platform). Se animan al pasar el cursor */
+    .cs-equipo { list-style: none; margin: 0; padding: 0; border: 1px solid rgb(var(--text-rgb) / .1); border-radius: 14px; overflow: hidden; }
+    .cs-agente { display: grid; grid-template-columns: 84px minmax(0, 11rem) minmax(0, 1fr); gap: 1.25rem; align-items: center; padding: 1rem; }
+    .cs-agente + .cs-agente { border-top: 1px solid rgb(var(--text-rgb) / .1); }
+    /* Fondo claro en los dos temas: las mascotas llevan trazos oscuros */
+    .cs-agente__mascota { display: grid; place-items: center; width: 84px; height: 84px; border-radius: 16px; background: #f1efea; background: color-mix(in srgb, var(--c) 16%, #fff); }
+    .cs-agente__mascota svg { display: block; width: 56px; height: auto; overflow: visible; }
+    .cs-agente[data-agente="octo"] svg { width: 70px; }
+    .cs-agente h4 { margin: 0; font-size: 1.15rem; }
+    .cs-agente p { margin: 0; color: var(--text-muted); font-size: .92rem; }
+    .cs-agente p.cs-agente__frase { margin-top: .35rem; color: var(--text); }
+    @media (max-width: 767.98px) {
+      .cs-agente { grid-template-columns: 72px minmax(0, 1fr); gap: .75rem 1rem; }
+      .cs-agente__mascota { width: 72px; height: 72px; }
+      .cs-agente__mascota svg { width: 48px; }
+      .cs-agente[data-agente="octo"] svg { width: 60px; }
+      .cs-agente__que { grid-column: 1 / -1; }
+    }
+    @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+      .cs-agente:hover svg { animation: ag-flota 2.6s ease-in-out infinite; }
+      .cs-agente:hover :is(.agent-eye, .agent-blink-slow) { transform-box: fill-box; transform-origin: center; animation: ag-parpadeo 2.4s infinite; }
+      .cs-agente:hover .agent-look { animation: ag-mira 4s ease-in-out infinite; }
+      .cs-agente:hover .agent-dish { transform-box: fill-box; transform-origin: center; animation: ag-antena 2.4s linear infinite; }
+      .cs-agente:hover .agent-bead { animation: ag-cuenta 3.2s ease-in-out infinite; }
+      .cs-agente:hover .agent-wave { animation: ag-onda 1.4s ease-in-out infinite; }
+      .cs-agente:hover .agent-wave-b { animation-delay: .3s; }
+      .cs-agente:hover :is(.octo-sway, .octo-wave) { animation: ag-brazo 2.4s ease-in-out infinite; }
+      .cs-agente:hover :is(.octo-sway-b, .octo-wave-b) { animation-delay: -1.2s; }
+    }
+    @keyframes ag-flota { 50% { transform: translateY(-5px); } }
+    @keyframes ag-parpadeo { 0%, 88%, 100% { transform: scaleY(1); } 94% { transform: scaleY(.1); } }
+    @keyframes ag-mira { 0%, 100% { transform: none; } 20% { transform: translate(-4px, 1px); } 45% { transform: translate(4px, -2px); } 70% { transform: translate(2px, 3px); } }
+    @keyframes ag-antena { 50% { transform: scaleX(-1); } }
+    @keyframes ag-cuenta { 0%, 35%, 100% { transform: none; } 55%, 85% { transform: translateX(7px); } }
+    @keyframes ag-onda { 0%, 100% { opacity: .2; } 50% { opacity: 1; } }
+    @keyframes ag-brazo { 0%, 100% { transform: rotate(-4deg); } 50% { transform: rotate(4deg); } }
     /* Ciudad de agentes (escena Three.js) */
     .ciudad { margin: 0 0 3rem; border: 1px solid rgba(232,230,224,.12); border-radius: 14px; background: #161a18; overflow: hidden; }
     .ciudad__escena { position: relative; aspect-ratio: 16 / 10; min-height: 300px; background: radial-gradient(ellipse at 50% 78%, var(--cielo-b, #243229) 0%, var(--cielo-a, #161a18) 85%); overflow: hidden; }
@@ -213,6 +250,91 @@
     }
     @media (max-width: 767.98px) {
       .cs-stats { grid-template-columns: repeat(2, 1fr); }
+    }
+    /* Lámina de sistema de diseño: los paneles siguen el tema del portafolio; las muestras usan los colores del producto */
+    .ds { margin: 2.5rem 0; border: 1px solid rgb(var(--text-rgb) / .12); border-radius: 20px; padding: clamp(1.25rem, 3vw, 2rem); background: var(--surface); }
+    .ds-cab h3 { font-size: clamp(1.3rem, 2.4vw, 1.7rem); margin: .4rem 0 .5rem; }
+    .ds-cab p { color: var(--text-muted); max-width: 70ch; margin: 0 0 1.5rem; }
+    .ds-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+    .ds-panel { border-top: 1px solid rgb(var(--text-rgb) / .12); padding-top: 1rem; min-width: 0; }
+    .ds-panel--ancho { grid-column: 1 / -1; }
+    .ds-panel h4, .ds-grupo h5 { font-family: "IBM Plex Mono", monospace; font-size: .7rem; letter-spacing: 2px; text-transform: uppercase; color: var(--accent-ink); margin: 0 0 .9rem; }
+    .ds-grupo h5 { color: var(--text-muted); letter-spacing: 1px; margin: 1rem 0 .5rem; }
+    .ds-grupo:first-of-type h5 { margin-top: 0; }
+    .ds code { color: var(--text); font-family: "IBM Plex Mono", monospace; font-size: .74rem; background: none; padding: 0; }
+    .ds-swatches { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .6rem; }
+    .ds-swatches li { display: flex; flex-direction: column; gap: .15rem; min-width: 0; }
+    .ds-swatches li > span:last-child { color: var(--text-muted); font-family: "IBM Plex Mono", monospace; font-size: .68rem; overflow-wrap: anywhere; }
+    .ds-chip { display: block; height: 44px; border-radius: 10px; box-shadow: inset 0 0 0 1px rgb(var(--text-rgb) / .14); margin-bottom: .3rem; }
+    .ds-nota { color: var(--text-muted); font-size: .8rem; margin: .9rem 0 0; }
+    .ds-pie { color: var(--text-muted); font-size: .82rem; margin: 1.5rem 0 0; }
+    .ds-tipos { list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem; }
+    .ds-tipos li { display: flex; flex-direction: column; gap: .1rem; }
+    .ds-tipos small { color: var(--text-muted); font-size: .8rem; }
+    .ds-t { color: var(--text); line-height: 1.2; overflow-wrap: anywhere; }
+    .ds-t--display { font-family: "Bricolage Grotesque", sans-serif; font-weight: 600; font-size: clamp(1.5rem, 3vw, 2rem); letter-spacing: -.03em; }
+    .ds-t--sans { font-family: "Inter", sans-serif; font-size: 1.1rem; }
+    .ds-t--fuerte { font-weight: 600; font-size: clamp(1.3rem, 2.6vw, 1.7rem); letter-spacing: -.01em; }
+    .ds-t--num { font-family: "Space Grotesk", sans-serif; font-weight: 500; font-size: clamp(1.5rem, 3vw, 2rem); }
+    .ds-radios, .ds-sombras, .ds-agentes { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 1rem 1.1rem; }
+    .ds-radios li, .ds-sombras li { display: flex; flex-direction: column; align-items: center; gap: .3rem; }
+    .ds-radios span { width: 52px; height: 40px; border: 2px solid var(--accent-ink); border-right-color: transparent; border-bottom-color: transparent; }
+    .ds-radios small { color: var(--text-muted); font-size: .7rem; }
+    .ds-sombras { margin-top: 1.4rem; padding: 1rem 1.1rem .8rem; border-radius: 14px; background: #f3f4f6; }
+    .ds-sombras code { color: #161b26; }
+    .ds-sombras span { width: 72px; height: 48px; border-radius: 12px; background: #fff; }
+    .ds-agentes { gap: .5rem .9rem; }
+    .ds-agentes li { display: flex; align-items: center; gap: .4rem; color: var(--text-soft); font-family: "IBM Plex Mono", monospace; font-size: .78rem; }
+    .ds-agentes span { width: 18px; height: 18px; border-radius: 6px; }
+    /* Muestras del producto: colores fijos, como se ven en la app */
+    .ds-modos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+    .ds-ui { font-family: "Inter", sans-serif; font-size: 14px; border-radius: 16px; padding: 1.25rem; display: grid; gap: .9rem; align-content: start; }
+    .ds-ui--ats { background: var(--p-bg); color: var(--p-text); border: 1px solid var(--p-border); }
+    .ds-ui--atenea { --p-bg: #f7f6f4; --p-surface: #fff; --p-subtle: #f5f4f2; --p-text: #262624; --p-soft: #6b6b66; --p-sec: #9e9e99; --p-border: #e0dfd9; --p-accent: #7f77dd; --p-emph: #534ab7; --p-plight: #eeedfe; --p-brand: #3c3489; --p-ok: #1d9e75; --p-okl: #e1f5ee; --p-track: rgba(38,38,36,.1); background: var(--p-bg); color: var(--p-text); border: 1px solid var(--p-border); }
+    .ds-ui__modo { font-family: "IBM Plex Mono", monospace; font-size: .66rem; letter-spacing: 1.5px; text-transform: uppercase; color: var(--p-sec); }
+    .ds-fila { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
+    .ds-fila--centro { gap: 1.25rem; flex-wrap: nowrap; }
+    .ds-btn { display: inline-flex; align-items: center; height: 36px; padding: 0 1rem; border-radius: 14px; font-size: 14px; font-weight: 500; white-space: nowrap; }
+    .ds-btn--primary { background: var(--p-accent); color: #fff; box-shadow: 0 4px 12px -2px rgba(22,27,38,.18); }
+    .ds-ui--atenea .ds-btn { height: 40px; font-weight: 600; }
+    .ds-ui--atenea .ds-btn--primary { box-shadow: 0 6px 16px -2px rgba(127,119,221,.3); }
+    .ds-btn--outline { border: 1px solid var(--p-border); background: var(--p-surface); color: var(--p-soft); }
+    .ds-btn--secondary { border: 1.5px solid var(--p-accent); background: #fff; color: var(--p-brand); }
+    .ds-btn--octo { background: var(--p-octo); color: #fff; }
+    .ds-badge { display: inline-flex; align-items: center; border-radius: 6px; padding: .1rem .5rem; font-size: 12px; font-weight: 500; line-height: 20px; }
+    .ds-badge--pill { border-radius: 999px; padding: .2rem .65rem; }
+    .ds-badge--ok { background: var(--p-okl); color: var(--p-ok); }
+    .ds-badge--brand { background: var(--p-plight); color: var(--p-brand); }
+    .ds-badge--neutral { background: var(--p-subtle); color: var(--p-soft); }
+    .ds-badge--bad { background: var(--p-badl); color: var(--p-bad); }
+    .ds-tarjeta, .ds-recurso, .ds-kpi { background: var(--p-surface); border-radius: 12px; box-shadow: 0 1px 3px rgba(0,0,0,.03), 0 4px 14px rgba(0,0,0,.05); }
+    .ds-tarjeta { padding: 1rem; display: grid; gap: .8rem; }
+    .ds-tarjeta__fila { display: flex; align-items: center; gap: .75rem; }
+    .ds-tarjeta__quien { display: flex; flex-direction: column; min-width: 0; flex: 1; }
+    .ds-tarjeta__quien small, .ds-recurso small, .ds-kpi small { color: var(--p-sec); font-size: 12px; }
+    .ds-avatar { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 999px; background: var(--p-plight); color: var(--p-brand); font-size: 12px; font-weight: 600; flex-shrink: 0; }
+    .ds-num { font-family: "Space Grotesk", sans-serif; font-weight: 500; font-size: 28px; line-height: 1; color: var(--p-ok); }
+    .ds-barras { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: .4rem .75rem; align-items: center; font-size: 12px; color: var(--p-soft); }
+    .ds-barras i, .ds-seg i { display: block; height: 6px; border-radius: 999px; background: var(--p-track); }
+    .ds-barras b { display: block; height: 100%; border-radius: inherit; background: var(--p-ok); }
+    .ds-progreso { justify-items: start; }
+    .ds-progreso svg text { fill: var(--p-text); font: 600 13px "Space Grotesk", sans-serif; text-anchor: middle; dominant-baseline: central; }
+    .ds-seg-wrap { flex: 1; display: grid; gap: .5rem; font-size: 13px; min-width: 0; }
+    .ds-seg { display: flex; gap: 6px; }
+    .ds-seg i { flex: 1; }
+    .ds-seg i.on { background: var(--p-accent); }
+    .ds-dos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; }
+    .ds-recurso { display: flex; align-items: center; gap: .75rem; padding: .75rem; background: var(--p-subtle); box-shadow: none; min-width: 0; }
+    .ds-recurso > span:first-child { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 6px; background: var(--p-plight); color: var(--p-brand); font-size: 12px; font-weight: 600; flex-shrink: 0; }
+    .ds-recurso > span:nth-child(2) { display: flex; flex-direction: column; min-width: 0; flex: 1; }
+    .ds-recurso b { font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .ds-recurso > i { color: var(--p-accent); }
+    .ds-kpi { position: relative; overflow: hidden; border: 1px solid var(--p-border); box-shadow: none; padding: 1.1rem 1rem .9rem; display: flex; flex-direction: column; }
+    .ds-kpi > i { position: absolute; inset: 0 0 auto; height: 3px; background: var(--p-accent); }
+    .ds-kpi .ds-num { color: var(--p-text); margin: .25rem 0; }
+    @media (max-width: 767.98px) {
+      .ds-grid, .ds-modos, .ds-dos { grid-template-columns: minmax(0, 1fr); }
+      .ds-swatches { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
   </style>
 </head>
@@ -674,21 +796,48 @@
         </p>
 
         <h3 class="h5 fw-semibold mb-3">El equipo de agentes</h3>
-        <div class="cs-table-wrap mb-3">
-          <table class="cs-table">
-            <thead><tr><th>Agente</th><th>Rol</th><th>Qué hace</th></tr></thead>
-            <tbody>
-              <tr><td><strong>Octo</strong></td><td>Asistente de la operación</td><td>Chat que consulta vacantes, candidatos, clientes, notas y Bandeja, orquesta al resto y ejecuta acciones con tu confirmación</td></tr>
-              <tr><td><strong>Lupa</strong></td><td>Lectura de CVs</td><td>Convierte un CV (PDF o Word) en un perfil estructurado; clasifica el seniority en seis niveles y deja en blanco lo que el CV no dice</td></tr>
-              <tr><td><strong>Radar</strong></td><td>Match y screening</td><td>Puntúa de 0 a 100 frente a cada vacante, con evidencia y brechas, y propone la acción siguiente</td></tr>
-              <tr><td><strong>Ábaco</strong></td><td>Análisis</td><td>Compara periodos y explica qué cambió y por qué; crea reportes personalizados conversando</td></tr>
-              <tr><td><strong>Pluma</strong></td><td>Redacción</td><td>Escribe la vacante desde un brief o un correo, la guía de entrevista, los resúmenes para el cliente y los borradores de seguimiento</td></tr>
-              <tr><td><strong>Faro</strong></td><td>Redescubrimiento</td><td>Encuentra en el banco de talento a quienes hoy sí calzan</td></tr>
-              <tr><td><strong>Sonda</strong></td><td>Perfilamiento</td><td>Arma el formulario que pregunta lo que el CV no dice</td></tr>
-              <tr><td><strong>Prisma</strong></td><td>Lectura de pruebas</td><td>Describe en lenguaje claro lo que midió una prueba; no diagnostica ni recomienda. Apagado por defecto</td></tr>
-            </tbody>
-          </table>
-        </div>
+        <ul class="cs-equipo mb-3">
+          <li class="cs-agente" data-agente="octo" style="--c:#c2106e">
+            <div class="cs-agente__mascota"><svg viewBox="0 0 200 170" aria-hidden="true" focusable="false"><ellipse cx="100" cy="166" rx="46" ry="3" fill="#262624" opacity="0.1"/><g class="octo-sway" style="transform-origin:82px 98px"><path d="M82 98C74 118 62 130 70 154" fill="none" stroke="#c2106e" stroke-width="13" stroke-linecap="round"/></g><g class="octo-sway octo-sway-b" style="transform-origin:100px 100px"><path d="M100 100C100 122 105 136 99 158" fill="none" stroke="#c2106e" stroke-width="13" stroke-linecap="round"/></g><g class="octo-sway" style="transform-origin:118px 98px"><path d="M118 98C126 118 138 130 130 154" fill="none" stroke="#c2106e" stroke-width="13" stroke-linecap="round"/></g><g class="octo-wave" style="transform-origin:64px 92px"><path d="M64 92C36 98 20 86 24 64" fill="none" stroke="#c2106e" stroke-width="13" stroke-linecap="round"/><g transform="translate(24 52) rotate(-8)"><rect x="-13" y="-13" width="26" height="26" rx="7" fill="#458067"/><path d="M-6 6V0M0 6V-6M6 6V-2" stroke="#fff" stroke-width="3" stroke-linecap="round"/></g></g><g class="octo-wave octo-wave-b" style="transform-origin:136px 92px"><path d="M136 92C164 98 180 86 176 64" fill="none" stroke="#c2106e" stroke-width="13" stroke-linecap="round"/><g transform="translate(176 52) rotate(8)"><rect x="-13" y="-13" width="26" height="26" rx="7" fill="#b4664c"/><path d="M-5 4V-1a5 5 0 0 1 10 0V4ZM-2.5 7.5h5" fill="#fff" stroke="#fff" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></g></g><g class="octo-bob"><path d="M138 30L160 12L152 44Z" fill="#c2106e"/><ellipse cx="100" cy="58" rx="56" ry="48" fill="#c2106e"/><rect x="62" y="40" width="76" height="40" rx="20" fill="#fff" fill-opacity="0.94"/><circle class="agent-eye" cx="84" cy="54" r="4.6" fill="#262624"/><circle class="agent-eye" cx="116" cy="54" r="4.6" fill="#262624"/><circle class="octo-dot" cx="90" cy="68" r="2.6" fill="#c2106e"/><circle class="octo-dot octo-dot-b" cx="100" cy="68" r="2.6" fill="#c2106e"/><circle class="octo-dot octo-dot-c" cx="110" cy="68" r="2.6" fill="#c2106e"/></g></svg></div>
+            <div class="cs-agente__quien"><h4>Octo</h4><p>Asistente de la operación</p></div>
+            <div class="cs-agente__que"><p>Chat que consulta vacantes, candidatos, clientes, notas y Bandeja, orquesta al resto y ejecuta acciones con tu confirmación</p><p class="cs-agente__frase">«Si hay que cambiar algo, te pido confirmación primero.»</p></div>
+          </li>
+          <li class="cs-agente" data-agente="lupa" style="--c:#3f8398">
+            <div class="cs-agente__mascota"><svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><ellipse cx="32" cy="62" rx="14" ry="2" fill="#262624" opacity=".1"/><circle cx="32" cy="34" r="22" fill="#3f8398"/><path d="M47 50l9 9" stroke="#262624" stroke-width="4.5" stroke-linecap="round"/><circle cx="32" cy="34" r="14.5" fill="#fff" fill-opacity=".94" stroke="#262624" stroke-width="3"/><g class="agent-look"><circle cx="32" cy="34" r="6.5" fill="#262624"/><circle cx="34.5" cy="31.5" r="2.2" fill="#fff"/></g></svg></div>
+            <div class="cs-agente__quien"><h4>Lupa</h4><p>Lectura de CVs</p></div>
+            <div class="cs-agente__que"><p>Convierte un CV (PDF o Word) en un perfil estructurado; clasifica el seniority en seis niveles y deja en blanco lo que el CV no dice</p><p class="cs-agente__frase">«Yo leo, no invento: lo que el CV no dice, lo dejo en blanco.»</p></div>
+          </li>
+          <li class="cs-agente" data-agente="radar" style="--c:#458067">
+            <div class="cs-agente__mascota"><svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><ellipse cx="32" cy="62" rx="14" ry="2" fill="#262624" opacity=".1"/><rect class="agent-leg agent-leg-a" x="22" y="50" width="7" height="11" rx="3.5" fill="#458067"/><rect class="agent-leg agent-leg-b" x="36" y="50" width="7" height="11" rx="3.5" fill="#458067"/><rect x="30.5" y="15" width="3" height="10" rx="1.5" fill="#458067"/><circle cx="11" cy="41" r="4.5" fill="#458067"/><circle cx="53" cy="41" r="4.5" fill="#458067"/><rect x="12" y="22" width="40" height="32" rx="16" fill="#458067"/><rect x="17" y="29" width="30" height="18" rx="9" fill="#fff" fill-opacity=".94"/><g class="agent-eye"><circle cx="26" cy="37" r="3.8" fill="#262624"/><circle cx="27.4" cy="35.6" r="1.3" fill="#fff"/></g><g class="agent-eye"><circle cx="38" cy="37" r="3.8" fill="#262624"/><circle cx="39.4" cy="35.6" r="1.3" fill="#fff"/></g><circle cx="21.5" cy="42.5" r="2.4" fill="#ff8fb1" opacity="0.7"/><circle cx="42.5" cy="42.5" r="2.4" fill="#ff8fb1" opacity="0.7"/><path d="M29.5 42q2.5 2.8 5 0" fill="none" stroke="#262624" stroke-width="1.7" stroke-linecap="round"/><g class="agent-dish"><path d="M19 8q13 16 26 0z" fill="#458067" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></g><g fill="none" stroke="#458067" stroke-width="2.2" stroke-linecap="round"><path class="agent-wave" d="M52 6a8 8 0 0 1 4 7"/><path class="agent-wave agent-wave-b" d="M52 -1a15 15 0 0 1 8 14"/></g></svg></div>
+            <div class="cs-agente__quien"><h4>Radar</h4><p>Match y screening</p></div>
+            <div class="cs-agente__que"><p>Puntúa de 0 a 100 frente a cada vacante, con evidencia y brechas, y propone la acción siguiente</p><p class="cs-agente__frase">«Pip, pip. Te explico de dónde sale cada número.»</p></div>
+          </li>
+          <li class="cs-agente" data-agente="abaco" style="--c:#788a46">
+            <div class="cs-agente__mascota"><svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><ellipse cx="32" cy="62" rx="14" ry="2" fill="#262624" opacity=".1"/><rect class="agent-leg agent-leg-a" x="19" y="50" width="7" height="11" rx="3.5" fill="#788a46"/><rect class="agent-leg agent-leg-b" x="38" y="50" width="7" height="11" rx="3.5" fill="#788a46"/><circle cx="6" cy="36" r="4.5" fill="#788a46"/><circle cx="58" cy="36" r="4.5" fill="#788a46"/><rect x="8" y="8" width="48" height="46" rx="16" fill="#788a46"/><rect x="13" y="13" width="38" height="15" rx="7.5" fill="#fff" fill-opacity=".94"/><g class="agent-eye"><circle cx="25" cy="19.5" r="3.4" fill="#262624"/><circle cx="26.3" cy="18.2" r="1.2" fill="#fff"/></g><g class="agent-eye"><circle cx="39" cy="19.5" r="3.4" fill="#262624"/><circle cx="40.3" cy="18.2" r="1.2" fill="#fff"/></g><circle cx="19.5" cy="24.2" r="2.2" fill="#ff8fb1" opacity="0.7"/><circle cx="44.5" cy="24.2" r="2.2" fill="#ff8fb1" opacity="0.7"/><path d="M29.5 23.6q2.5 2.6 5 0" fill="none" stroke="#262624" stroke-width="1.6" stroke-linecap="round"/><g stroke="#262624" stroke-width="1.6" stroke-linecap="round" opacity="0.5"><path d="M14 36h36M14 42.5h36M14 49h36"/></g><g fill="#fff" fill-opacity="0.95"><circle cx="19" cy="36" r="2.7"/><circle cx="25" cy="36" r="2.7"/><circle cx="46" cy="36" r="2.7"/><circle cx="22" cy="42.5" r="2.7"/><circle cx="40" cy="42.5" r="2.7"/><circle cx="46" cy="42.5" r="2.7"/><circle cx="19" cy="49" r="2.7"/><circle cx="25" cy="49" r="2.7"/><circle cx="31" cy="49" r="2.7"/><circle class="agent-bead" cx="33" cy="36" r="2.7"/></g></svg></div>
+            <div class="cs-agente__quien"><h4>Ábaco</h4><p>Análisis</p></div>
+            <div class="cs-agente__que"><p>Compara periodos y explica qué cambió y por qué; crea reportes personalizados conversando</p><p class="cs-agente__frase">«Esta etapa tarda el doble que el mes pasado. Aquí está el dato.»</p></div>
+          </li>
+          <li class="cs-agente" data-agente="pluma" style="--c:#a8607c">
+            <div class="cs-agente__mascota"><svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><ellipse cx="32" cy="62" rx="14" ry="2" fill="#262624" opacity=".1"/><path d="M32 2C53 14 55 42 32 59C9 42 11 14 32 2Z" fill="#a8607c"/><g stroke="#fff" stroke-opacity="0.4" stroke-width="2" stroke-linecap="round"><path d="M32 9V22M32 46V63"/><path d="M32 14l-9-5M32 14l9-5M32 50l-9 5M32 50l9 5" stroke-width="1.6"/></g><g class="agent-blink-slow" fill="none" stroke="#262624" stroke-width="2.4" stroke-linecap="round" ><path d="M20 32q4.5-5 9 0"/><path d="M35 32q4.5-5 9 0"/></g><path d="M28 40q4 3 8 0" fill="none" stroke="#262624" stroke-width="2" stroke-linecap="round"/></svg></div>
+            <div class="cs-agente__quien"><h4>Pluma</h4><p>Redacción</p></div>
+            <div class="cs-agente__que"><p>Escribe la vacante desde un brief o un correo, la guía de entrevista, los resúmenes para el cliente y los borradores de seguimiento</p><p class="cs-agente__frase">«Yo escribo; tú decides qué se envía.»</p></div>
+          </li>
+          <li class="cs-agente" data-agente="faro" style="--c:#a8823c">
+            <div class="cs-agente__mascota"><svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><ellipse cx="32" cy="62" rx="14" ry="2" fill="#262624" opacity=".1"/><path d="M23 56L27 22H37L41 56Z" fill="#a8823c"/><path d="M26 30H38L39 38H25Z" fill="#fff" fill-opacity="0.55"/><path d="M25 44H39L40 51H24Z" fill="#fff" fill-opacity="0.55"/><rect x="21" y="53" width="22" height="7" rx="3.5" fill="#262624" opacity="0.85"/><rect x="24" y="12" width="16" height="11" rx="3" fill="#fff" fill-opacity=".94" stroke="#262624" stroke-width="2.4"/><path d="M22 12L32 4L42 12Z" fill="#a8823c"/><circle class="agent-eye" cx="29" cy="17.5" r="1.8" fill="#262624"/><circle class="agent-eye" cx="35" cy="17.5" r="1.8" fill="#262624"/><g fill="none" stroke="#a8823c" stroke-width="2.2" stroke-linecap="round"><path class="agent-wave" d="M46 14H55"/><path class="agent-wave agent-wave-b" d="M45 20L53 24"/><path class="agent-wave agent-wave-b" d="M18 14H9"/><path class="agent-wave" d="M19 20L11 24"/></g></svg></div>
+            <div class="cs-agente__quien"><h4>Faro</h4><p>Redescubrimiento</p></div>
+            <div class="cs-agente__que"><p>Encuentra en el banco de talento a quienes hoy sí calzan</p><p class="cs-agente__frase">«Esta persona ya pasó por aquí y hoy sí calza con tu vacante.»</p></div>
+          </li>
+          <li class="cs-agente" data-agente="sonda" style="--c:#458a83">
+            <div class="cs-agente__mascota"><svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><ellipse cx="32" cy="62" rx="14" ry="2" fill="#262624" opacity=".1"/><path d="M32 18V9" stroke="#262624" stroke-width="2.6" stroke-linecap="round"/><circle cx="32" cy="7" r="4.5" fill="#458a83" stroke="#262624" stroke-width="2.4"/><g fill="none" stroke="#458a83" stroke-width="2.2" stroke-linecap="round"><path class="agent-wave" d="M42 6Q46 7 49 4"/><path class="agent-wave agent-wave-b" d="M22 6Q18 7 15 4"/></g><rect x="10" y="18" width="44" height="40" rx="18" fill="#458a83"/><rect x="15" y="22" width="34" height="14" rx="7" fill="#fff" fill-opacity=".94"/><circle class="agent-eye" cx="26" cy="29" r="2.6" fill="#262624"/><circle class="agent-eye" cx="38" cy="29" r="2.6" fill="#262624"/><path d="M27.5 43.5Q27.5 38.5 32 38.5Q36.5 38.5 36.5 43Q36.5 46 32 48V50.5" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/><circle cx="32" cy="54" r="1.8" fill="#fff"/></svg></div>
+            <div class="cs-agente__quien"><h4>Sonda</h4><p>Perfilamiento</p></div>
+            <div class="cs-agente__que"><p>Arma el formulario que pregunta lo que el CV no dice</p><p class="cs-agente__frase">«Cinco preguntas bien puestas valen más que veinte de relleno.»</p></div>
+          </li>
+          <li class="cs-agente" data-agente="prisma" style="--c:#84649a">
+            <div class="cs-agente__mascota"><svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><ellipse cx="32" cy="62" rx="14" ry="2" fill="#262624" opacity=".1"/><g fill="none" stroke-width="2.4" stroke-linecap="round"><path class="agent-wave" d="M44 30L57 22" stroke="#b4664c"/><path class="agent-wave agent-wave-b" d="M45 36L58 36" stroke="#a8823c"/><path class="agent-wave" d="M44 42L57 50" stroke="#458a83"/></g><path d="M6 33H16" stroke="#262624" stroke-width="2.6" stroke-linecap="round"/><path d="M30 7Q32 5 34 7L51 50Q52 54 48 54H16Q12 54 13 50Z" fill="#84649a" stroke="#84649a" stroke-width="3" stroke-linejoin="round"/><rect x="22" y="30" width="20" height="10" rx="5" fill="#fff" fill-opacity=".94"/><circle class="agent-eye" cx="28" cy="35" r="1.9" fill="#262624"/><circle class="agent-eye" cx="36" cy="35" r="1.9" fill="#262624"/><path d="M28 45Q32 48 36 45" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></svg></div>
+            <div class="cs-agente__quien"><h4>Prisma</h4><p>Lectura de pruebas</p></div>
+            <div class="cs-agente__que"><p>Describe en lenguaje claro lo que midió una prueba; no diagnostica ni recomienda. Apagado por defecto</p><p class="cs-agente__frase">«Describo lo que midió la prueba. No diagnostico ni recomiendo.»</p></div>
+          </li>
+        </ul>
         <p class="text-muted cs-lead mb-5">
           Además hay piezas de IA sin mascota: un <strong class="text-white">clasificador de correo</strong> (etiqueta
           cada correo entrante y nunca bloquea que se guarde), un <strong class="text-white">Octo consultivo en el
@@ -833,6 +982,30 @@
           <div class="col-md-6 col-lg-4"><div class="cs-card"><span class="cs-card__kicker">PATRÓN 09</span><h3>Decidir tiene marcha atrás</h3><p>Descartar a un candidato o reportar un correo como spam se puede deshacer. Así una decisión rápida no se vuelve un error permanente.</p></div></div>
         </div>
 
+
+        <figure class="ds" aria-labelledby="ds-ats">
+          <figcaption class="ds-cab"><span class="cs-card__kicker">LÁMINA · SISTEMA DE DISEÑO</span><h3 id="ds-ats">Contratacion.pro: tinta azul, en dos capas</h3><p>Una paleta de valores crudos y, encima, tokens con significado de producto. Los componentes solo usan los segundos, así que el modo oscuro redefine los tokens y ningún componente cambia.</p></figcaption>
+          <div class="ds-grid">
+          <section class="ds-panel"><h4>Color</h4><div class="ds-grupo"><h5>Marca · tinta azul</h5><ul class="ds-swatches"><li><span class="ds-chip" style="background:#1e2a44"></span><code>primary</code><span>#1e2a44 · <em>#3d5488</em></span></li><li><span class="ds-chip" style="background:#33456b"></span><code>brand-emphasis</code><span>#33456b · <em>#4c66a0</em></span></li><li><span class="ds-chip" style="background:#4a5f8f"></span><code>accent</code><span>#4a5f8f · <em>#6a85bd</em></span></li><li><span class="ds-chip" style="background:#e6e9f1"></span><code>primary-light</code><span>#e6e9f1 · <em>#232d45</em></span></li></ul></div><div class="ds-grupo"><h5>Neutros fríos</h5><ul class="ds-swatches"><li><span class="ds-chip" style="background:#161b26"></span><code>text</code><span>#161b26 · <em>#e8eaf0</em></span></li><li><span class="ds-chip" style="background:#5c6372"></span><code>text-soft</code><span>#5c6372 · <em>#a3a9b7</em></span></li><li><span class="ds-chip" style="background:#dfe2e8"></span><code>border</code><span>#dfe2e8 · <em>#313845</em></span></li><li><span class="ds-chip" style="background:#f3f4f6"></span><code>canvas</code><span>#f3f4f6 · <em>#12151c</em></span></li></ul></div><div class="ds-grupo"><h5>Estados</h5><ul class="ds-swatches"><li><span class="ds-chip" style="background:#2f7d57"></span><code>success</code><span>#2f7d57 · <em>#3ecf9a</em></span></li><li><span class="ds-chip" style="background:#96671d"></span><code>warning</code><span>#96671d · <em>#e0a13c</em></span></li><li><span class="ds-chip" style="background:#b83a3a"></span><code>danger</code><span>#b83a3a · <em>#f2706f</em></span></li></ul></div><p class="ds-nota">Valor del modo claro · <em>valor del modo oscuro</em></p></section>
+          <section class="ds-panel"><h4>Tipografía</h4><ul class="ds-tipos"><li><span class="ds-t ds-t--display">Un agente en cada etapa</span><code>display · Bricolage Grotesque 600</code><small>Títulos y la landing.</small></li><li><span class="ds-t ds-t--sans">Lupa leyó el CV y llenó el perfil.</span><code>sans · Inter 400 / 500</code><small>Toda la interfaz.</small></li><li><span class="ds-t ds-t--num">92 · 14 d · 3/5</span><code>numeric · Space Grotesk 500</code><small>Puntajes, plazos y conteos.</small></li></ul></section>
+          <section class="ds-panel"><h4>Forma</h4><ul class="ds-radios"><li><span style="border-radius:6px"></span><code>badge</code><small>6 px</small></li><li><span style="border-radius:8px"></span><code>input</code><small>8 px</small></li><li><span style="border-radius:12px"></span><code>card</code><small>12 px</small></li><li><span style="border-radius:14px"></span><code>btn</code><small>14 px</small></li><li><span style="border-radius:16px"></span><code>card-xl</code><small>16 px</small></li><li><span style="border-radius:999px"></span><code>pill</code><small>pill</small></li></ul><ul class="ds-sombras"><li><span style="box-shadow:0 1px 3px rgba(0,0,0,.03),0 4px 14px rgba(0,0,0,.05)"></span><code>card</code></li><li><span style="box-shadow:0 1px 2px rgba(0,0,0,.04),0 2px 8px rgba(0,0,0,.08)"></span><code>float</code></li><li><span style="box-shadow:0 4px 12px -2px rgba(22,27,38,.18)"></span><code>brand</code></li></ul></section>
+          <section class="ds-panel"><h4>Un color por agente</h4><ul class="ds-agentes"><li><span style="background:#c2106e"></span>octo</li><li><span style="background:#3f8398"></span>lupa</li><li><span style="background:#458067"></span>radar</li><li><span style="background:#788a46"></span>abaco</li><li><span style="background:#a8607c"></span>pluma</li><li><span style="background:#a8823c"></span>faro</li><li><span style="background:#458a83"></span>sonda</li><li><span style="background:#84649a"></span>prisma</li><li><span style="background:#b4664c"></span>alerta</li><li><span style="background:#4a74a3"></span>escudo</li><li><span style="background:#99608a"></span>eco</li></ul><p class="ds-nota">Octo tiene además su variante de botón, para que se distinga del rojo de las novedades.</p></section>
+          <section class="ds-panel ds-panel--ancho"><h4>Componentes</h4><div class="ds-modos"><div class="ds-ui ds-ui--ats" style="--p-bg:#f3f4f6;--p-surface:#ffffff;--p-subtle:#eef0f3;--p-text:#161b26;--p-soft:#5c6372;--p-sec:#8d93a1;--p-border:#dfe2e8;--p-accent:#4a5f8f;--p-emph:#33456b;--p-plight:#e6e9f1;--p-brand:#1e2a44;--p-ok:#2f7d57;--p-okl:#e1f5ee;--p-warn:#96671d;--p-warnl:#faeeda;--p-bad:#b83a3a;--p-badl:#ffeaea;--p-octo:#c2106e;--p-track:rgba(22,27,38,.1)" role="img" aria-label="Componentes de Contratacion.pro en modo claro: botones, etiquetas de match y una tarjeta de candidato con su puntaje.">
+              <span class="ds-ui__modo">Modo claro</span>
+              <div class="ds-fila"><span class="ds-btn ds-btn--primary">Publicar vacante</span><span class="ds-btn ds-btn--outline">Cancelar</span><span class="ds-btn ds-btn--octo">Confirmar</span></div>
+              <div class="ds-fila"><span class="ds-badge ds-badge--ok">Alto match</span><span class="ds-badge ds-badge--brand">Posible match</span><span class="ds-badge ds-badge--neutral">Bajo match</span><span class="ds-badge ds-badge--bad">No cumple</span></div>
+              <div class="ds-tarjeta"><div class="ds-tarjeta__fila"><span class="ds-avatar">AT</span><span class="ds-tarjeta__quien"><b>Ana Torres</b><small>Backend Senior · Filtro interno</small></span><span class="ds-num">92</span></div>
+                <div class="ds-barras"><span>Skills técnicas</span><i><b style="width:95%"></b></i><span>Experiencia</span><i><b style="width:90%"></b></i><span>Seniority</span><i><b style="width:88%"></b></i><span>Idioma</span><i><b style="width:80%"></b></i></div></div>
+            </div><div class="ds-ui ds-ui--ats" style="--p-bg:#12151c;--p-surface:#191d26;--p-subtle:#20252f;--p-text:#e8eaf0;--p-soft:#a3a9b7;--p-sec:#878e9d;--p-border:#313845;--p-accent:#6a85bd;--p-emph:#4c66a0;--p-plight:#232d45;--p-brand:#b4c3ea;--p-ok:#3ecf9a;--p-okl:#10302a;--p-warn:#e0a13c;--p-warnl:#33260f;--p-bad:#f2706f;--p-badl:#3a1a1c;--p-octo:#c2106e;--p-track:rgba(232,234,240,.14)" role="img" aria-label="Componentes de Contratacion.pro en modo oscuro: botones, etiquetas de match y una tarjeta de candidato con su puntaje.">
+              <span class="ds-ui__modo">Modo oscuro</span>
+              <div class="ds-fila"><span class="ds-btn ds-btn--primary">Publicar vacante</span><span class="ds-btn ds-btn--outline">Cancelar</span><span class="ds-btn ds-btn--octo">Confirmar</span></div>
+              <div class="ds-fila"><span class="ds-badge ds-badge--ok">Alto match</span><span class="ds-badge ds-badge--brand">Posible match</span><span class="ds-badge ds-badge--neutral">Bajo match</span><span class="ds-badge ds-badge--bad">No cumple</span></div>
+              <div class="ds-tarjeta"><div class="ds-tarjeta__fila"><span class="ds-avatar">AT</span><span class="ds-tarjeta__quien"><b>Ana Torres</b><small>Backend Senior · Filtro interno</small></span><span class="ds-num">92</span></div>
+                <div class="ds-barras"><span>Skills técnicas</span><i><b style="width:95%"></b></i><span>Experiencia</span><i><b style="width:90%"></b></i><span>Seniority</span><i><b style="width:88%"></b></i><span>Idioma</span><i><b style="width:80%"></b></i></div></div>
+            </div></div></section>
+          </div>
+          <p class="ds-pie">Valores tomados del código de la plataforma (<code>globals.css</code> y los componentes de <code>ui/</code>). El candidato es ficticio. La escala de radios y sombras es la misma que la de Atenea.</p>
+        </figure>
         <h3 class="h5 fw-semibold mb-3">Las superficies de trabajo</h3>
         <ul class="text-muted cs-lead mb-4">
           <li><strong class="text-white">Tablero Kanban</strong> con arrastrar y soltar para mover candidatos entre las seis etapas del pipeline.</li>
